@@ -1,1 +1,1 @@
-Welcome to the shamrock wiki!
+Welcome to the Quarkus wiki!
