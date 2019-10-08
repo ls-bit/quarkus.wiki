@@ -69,6 +69,9 @@ If you think some information is outdated, please send an email on the `quarkus-
 |Jackson
 |https://github.com/geoand[Georgios Andrianakis], https://github.com/gsmet[Guillaume Smet]
 
+|JAXB
+|https://github.com/gsmet[Guillaume Smet]
+
 |JDBC - H2
 |https://github.com/Sanne[Sanne Grinovero]
 
@@ -90,6 +93,9 @@ If you think some information is outdated, please send an email on the `quarkus-
 |JSON-B
 |https://github.com/geoand[Georgios Andrianakis], https://github.com/gsmet[Guillaume Smet]
 
+|JSON-P
+|https://github.com/gsmet[Guillaume Smet]
+
 |Kafka Client
 |https://github.com/cescoffier[Clément Escoffier]
 
@@ -102,6 +108,12 @@ If you think some information is outdated, please send an email on the `quarkus-
 |Kotlin
 |https://github.com/geoand[Georgios Andrianakis]
 
+|Kubernetes
+|https://github.com/geoand[Georgios Andrianakis], https://github.com/iocanel[Ioannis Canellos]
+
+|Kubernetes Client
+|https://github.com/geoand[Georgios Andrianakis], https://github.com/gastaldi[Georgios Andrianakis]
+
 |Mailer
 |https://github.com/cescoffier[Clément Escoffier]
 
@@ -111,8 +123,17 @@ If you think some information is outdated, please send an email on the `quarkus-
 |MongoDB with Panache
 |https://github.com/loicmathieu[Loïc Mathieu]
 
+|Narayana JTA
+|https://github.com/Sanne[Sanne Grinovero], https://github.com/gsmet[Guillaume Smet]
+
+|Narayana STM
+|https://github.com/mmusgrov[Michael Musgrove]
+
 |Neo4j
 |https://github.com/michael-simons[Michael Simons]
+
+|Netty
+|https://github.com/stuartwdouglas[Stuart Douglas], https://github.com/cescoffier[Clément Escoffier]
 
 |OIDC (OpenID Connect)
 |https://github.com/sberyozkin[Sergey Beryozkin], https://github.com/stuartwdouglas[Stuart Douglas]
