@@ -39,6 +39,9 @@ If you think some information is outdated, please send an email on the `quarkus-
 |Hibernate Validator
 |https://github.com/gsmet[Guillaume Smet]
 
+|Jackson
+|https://github.com/geoand[Georgios Andrianakis], https://github.com/gsmet[Guillaume Smet]
+
 |JDBC - H2
 |https://github.com/Sanne[Sanne Grinovero]
 
@@ -54,6 +57,9 @@ If you think some information is outdated, please send an email on the `quarkus-
 |JDBC - SQL Server
 |https://github.com/Sanne[Sanne Grinovero]
 
+|JSON-B
+|https://github.com/geoand[Georgios Andrianakis], https://github.com/gsmet[Guillaume Smet]
+
 |Mailer
 |https://github.com/cescoffier[Clément Escoffier]
 
@@ -66,6 +72,14 @@ If you think some information is outdated, please send an email on the `quarkus-
 |RESTEasy
 |https://github.com/patriot1burke[Bill Burke]
 
+|RESTEasy - JAXB
+|https://github.com/gsmet[Guillaume Smet]
+
+|RESTEasy - Jackson
+|https://github.com/geoand[Georgios Andrianakis], https://github.com/gsmet[Guillaume Smet]
+
+|RESTEasy - JSON-B
+|https://github.com/geoand[Georgios Andrianakis], https://github.com/gsmet[Guillaume Smet]
 
 |Spring DI
 |https://github.com/geoand[Georgios Andrianakis]
