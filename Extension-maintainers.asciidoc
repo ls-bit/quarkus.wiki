@@ -27,6 +27,30 @@ If you think some information is outdated, please send an email on the `quarkus-
 |Artemis (Core and JMS)
 |https://github.com/middagj[Jacob Middag]
 
+|Azure Functions HTTP
+|https://github.com/patriot1burke[Bill Burke]
+
+|Caffeine
+|https://github.com/Sanne[Sanne Grinovero]
+
+|Elasticsearch REST Client
+|https://github.com/gsmet[Guillaume Smet]
+
+|Elytron Security
+|https://github.com/sberyozkin[Sergey Beryozkin]
+
+|Elytron Security - OAuth2
+|https://github.com/loicmathieu[Loïc Mathieu]
+
+|Elytron Security - JDBC
+|https://github.com/stuartwdouglas[Stuart Douglas], https://github.com/danielpetisme[Daniel Pétisme]
+
+|Elytron Security - Properties files
+|https://github.com/stuartwdouglas[Stuart Douglas]
+
+|Flyway
+|TODO
+
 |Hibernate ORM
 |https://github.com/Sanne[Sanne Grinovero], https://github.com/gsmet[Guillaume Smet]
 
@@ -38,6 +62,9 @@ If you think some information is outdated, please send an email on the `quarkus-
 
 |Hibernate Validator
 |https://github.com/gsmet[Guillaume Smet]
+
+|Infinispan Client
+|https://github.com/wburns[William Burns], https://github.com/Sanne[Sanne Grinovero]
 
 |Jackson
 |https://github.com/geoand[Georgios Andrianakis], https://github.com/gsmet[Guillaume Smet]
@@ -56,6 +83,9 @@ If you think some information is outdated, please send an email on the `quarkus-
 
 |JDBC - SQL Server
 |https://github.com/Sanne[Sanne Grinovero]
+
+|JGit
+|https://github.com/gastaldi[Georges Gastaldi]
 
 |JSON-B
 |https://github.com/geoand[Georgios Andrianakis], https://github.com/gsmet[Guillaume Smet]
