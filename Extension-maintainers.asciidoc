@@ -156,6 +156,9 @@ If you think some information is outdated, please send an email on the `quarkus-
 |RESTEasy
 |https://github.com/patriot1burke[Bill Burke]
 
+|RESTEasy - Common
+|https://github.com/patriot1burke[Bill Burke], https://github.com/gsmet[Guillaume Smet]
+
 |RESTEasy - JAXB
 |https://github.com/gsmet[Guillaume Smet]
 
@@ -164,6 +167,42 @@ If you think some information is outdated, please send an email on the `quarkus-
 
 |RESTEasy - JSON-B
 |https://github.com/geoand[Georgios Andrianakis], https://github.com/gsmet[Guillaume Smet]
+
+|Scala
+|TODO
+
+|Scheduler
+|TODO
+
+|SmallRye Context Propagation
+|https://github.com/FroMage[Stéphane Épardaud]
+
+|SmallRye Fault Tolerance
+|TODO
+
+|SmallRye Health
+|TODO
+
+|SmallRye Metrics
+|TODO
+
+|SmallRye OpenAPI
+|TODO
+
+|SmallRye OpenTracing
+|TODO
+
+|SmallRye Reactive Messaging
+|https://github.com/cescoffier[Clément Escoffier]
+
+|SmallRye Reactive Messaging - AMQP
+|https://github.com/cescoffier[Clément Escoffier]
+
+|SmallRye Reactive Messaging - Kafka
+|https://github.com/cescoffier[Clément Escoffier]
+
+|SmallRye Reactive Messaging - MQTT
+|https://github.com/cescoffier[Clément Escoffier],https://github.com/michalszynkiewicz[Michał Szynkiewicz]
 
 |Spring DI
 |https://github.com/geoand[Georgios Andrianakis]
@@ -186,6 +225,15 @@ If you think some information is outdated, please send an email on the `quarkus-
 |Undertow Websockets
 |https://github.com/stuartwdouglas[Stuart Douglas]
 
+|Vert.x Core
+|https://github.com/stuartwdouglas[Stuart Douglas], https://github.com/cescoffier[Clément Escoffier]
+
+|Vert.x HTTP
+|https://github.com/stuartwdouglas[Stuart Douglas], https://github.com/cescoffier[Clément Escoffier]
+
 |Vert.x
+|https://github.com/cescoffier[Clément Escoffier]
+
+|Vert.x Web
 |https://github.com/cescoffier[Clément Escoffier]
 |===
