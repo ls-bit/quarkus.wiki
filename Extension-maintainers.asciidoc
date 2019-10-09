@@ -49,7 +49,7 @@ If you think some information is outdated, please send an email on the `quarkus-
 |https://github.com/stuartwdouglas[Stuart Douglas]
 
 |Flyway
-|TODO
+|https://github.com/gastaldi[George Gastaldi]
 
 |Hibernate ORM
 |https://github.com/Sanne[Sanne Grinovero], https://github.com/gsmet[Guillaume Smet]
@@ -139,7 +139,7 @@ If you think some information is outdated, please send an email on the `quarkus-
 |https://github.com/stuartwdouglas[Stuart Douglas], https://github.com/cescoffier[Clément Escoffier]
 
 |OIDC (OpenID Connect)
-|https://github.com/sberyozkin[Sergey Beryozkin], https://github.com/stuartwdouglas[Stuart Douglas]
+|https://github.com/sberyozkin[Sergey Beryozkin], https://github.com/stuartwdouglas[Stuart Douglas], https://github.com/pedroigor[Pedro Igor]
 
 |Reactive Messaging
 |https://github.com/cescoffier[Clément Escoffier]
@@ -154,7 +154,7 @@ If you think some information is outdated, please send an email on the `quarkus-
 |https://github.com/cescoffier[Clément Escoffier]
 
 |REST Client
-|TODO
+|https://github.com/asoldano[Alessio Soldano], https://github.com/ronsigal[Ron Sigal]
 
 |RESTEasy
 |https://github.com/patriot1burke[Bill Burke]
@@ -181,19 +181,22 @@ If you think some information is outdated, please send an email on the `quarkus-
 |https://github.com/FroMage[Stéphane Épardaud], https://github.com/manovotn[Matěj Novotný]
 
 |SmallRye Fault Tolerance
-|TODO
+|https://github.com/michalszynkiewicz[Michal Szynkiewicz]
 
 |SmallRye Health
-|TODO
+|https://github.com/antoinesd[Antoine Sabot-Durand]
+
+|SmallRye JWT
+|https://github.com/sberyozkin[Sergey Beryozkin]
 
 |SmallRye Metrics
-|TODO
+|https://github.com/jmartisk[Jan Martiska]
 
 |SmallRye OpenAPI
-|TODO
+|https://github.com/EricWittmann[Eric Wittmann]
 
 |SmallRye OpenTracing
-|TODO
+|https://github.com/pavolloffay[Pavol Loffay]
 
 |SmallRye Reactive Messaging
 |https://github.com/cescoffier[Clément Escoffier]
