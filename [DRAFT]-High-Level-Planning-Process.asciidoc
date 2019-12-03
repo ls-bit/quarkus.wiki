@@ -1,10 +1,14 @@
-
 == When should I create an Epic vs a regular issue?
 An Epic should be used for a requirement that is large/significant, needs external visibility and/or requires the focus of the team. An Epic is also typically composable from several smaller tasks. Some of which might result in released code changes.
 
 A regular issue, on the other hand, can represent a piece of work that is important enough to spend time on, yet does not need the level of visibility or tracking that an Epic does. These are the small things that still get done but fit around the bigger tasks (Epics).
 
 This criteria is rather subjective and may not be exactly consistent between people. However, the result should be that the Epics form the basis of the high-level plan providing a clearer view free of the clutter from the (more numerous) small issues.
+
+== How do I see the overall plan at the Epic level?
+Visit https://github.com/orgs/quarkusio/projects/5
+
+Here you can see all the Epics, and where they are in the process from backlog to completion. Also notice that many in-progress Epics have a progress bar showing how many sub-tasks are complete. 
 
 == How do I create an Epic?
 Epics are created similarly to regular issues. However, they have some extra requirements that assist with visibility and planning:
@@ -42,6 +46,8 @@ As the assignee of the Epic you need to do two things to report on the progress 
 When an item in the checklist is completed, you need to tick the associated box in the checklist. You do this by clicking on the box when viewing the Epic (no need to edit). Unfortunately, this does not happen automatically when the linked issue is closed.
 
 === Move the Epic card through the stages
+See the Planning project here: https://github.com/orgs/quarkusio/projects/5
+
 As the work progresses you will also need to ensure the Epic proceeds through the stages on the project board. The Stages are defined as follows:
 
 . _Backlog._ This is for work that is not in progress or planned for the next few releases. In general this work should not be started without checking with @emmanuelbernard or @n1hility first.
