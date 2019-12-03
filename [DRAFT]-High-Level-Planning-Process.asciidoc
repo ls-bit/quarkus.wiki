@@ -1,0 +1,18 @@
+
+== When should I create an Epic vs a regular issue?
+An Epic should be used for a requirement that is large/significant, needs external visibility and/or requires the focus of the team. An Epic is also typically composable from several smaller tasks. Some of which might result in released code changes.
+
+A regular issue, on the other hand, can represent a piece of work that is important enough to spend time on, yet does not need the level of visibility or tracking that an Epic does. These are the small things that still get done but fit around the bigger tasks (Epics).
+
+This criteria is rather subjective and may not be exactly consistent between people. However, the result should be that the Epics form the basis of the high-level plan providing a clearer view free of the clutter from the (more numerous) small issues.
+
+== How do I create an Epic?
+Epics are created similarly to regular issues. However, they have some extra requirements that assist with visibility and planning:
+
+. Visit https://github.com/quarkusio/quarkus/issues/new/choose
+. Select the "Epic" issue type.
+. Fill out the description based on the template. At this point you might not have an analysis docs or subtasks to add. This is OK, they can come later.
+. Notice that the 'Epic' label is already set (leave it).
+. Add the Epic to the Roadmap project. It should default to the 'Backlog' stage.
+
+
