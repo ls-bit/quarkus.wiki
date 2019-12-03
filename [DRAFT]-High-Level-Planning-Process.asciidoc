@@ -13,9 +13,27 @@ Epics are created similarly to regular issues. However, they have some extra req
 . Select the "Epic" issue type.
 . Fill out the description based on the template. At this point you might not have an analysis docs or subtasks to add. This is OK, they can come later.
 . Notice that the 'Epic' label is already set (leave it).
-. Add the Epic to the Roadmap project. It should default to the 'Backlog' stage.
+. Add the Epic to the Roadmap project, by clicking on the 'projects' item in the right-hand side-bar and selecting the roadmap project. See: 
 
+image::https://user-images.githubusercontent.com/51681/70060046-bbbc7c80-15d9-11ea-903a-4521644704b1.png[Adding Epic to roadmap project]
 
 
 == I've been assigned an Epic, what do I need to do?
+Each Epic has a lead/assignee. The Epic lead is the person who is organising the work. It's not necessarily the person doing the bulk of it. It provides a point of contact when an update is needed. It also ensures a single person is responsible for fleshing out the tasks in the Epic, driving it forward and generally being an advocate for the work
+
+In particular you also need to doing the following with the Epic:
+
+. Ensure the description reflects the work to be done
+. Provide links to any design/analysis documents or any other supporting content that is related to the work. 
+. Populate the task list and keep it updated with the status of the work. Typically the task list will consist of a checklist of links (with description) to other issues. When those issues are completed the checkbox needs manually checking. This ensures that the progress of the Epic is kept up-to-date.
+
+For example:
+
+image::https://user-images.githubusercontent.com/51681/70061122-a5172500-15db-11ea-932d-3ac0d99d282d.png[Example Epic]
+
+GitHub will use the checklist to display the overall progress off the Epic on the project board(s). See:
+
+image::https://user-images.githubusercontent.com/51681/70061294-f1fafb80-15db-11ea-9cd3-cece2ab4c265.png[Epic progress example]
+
+
 
