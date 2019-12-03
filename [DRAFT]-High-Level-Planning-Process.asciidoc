@@ -16,3 +16,6 @@ Epics are created similarly to regular issues. However, they have some extra req
 . Add the Epic to the Roadmap project. It should default to the 'Backlog' stage.
 
 
+
+== I've been assigned an Epic, what do I need to do?
+
