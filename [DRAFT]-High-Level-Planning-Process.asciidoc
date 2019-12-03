@@ -50,12 +50,12 @@ See the Planning project here: https://github.com/orgs/quarkusio/projects/5
 
 As the work progresses you will also need to ensure the Epic proceeds through the stages on the project board. The Stages are defined as follows:
 
-. _Backlog._ This is for work that is not in progress or planned for the next few releases. In general this work should not be started without checking with @emmanuelbernard or @n1hility first.
-. _Planned._ This work is not in progress, but is planned to be delivered in one of the upcoming releases. Work in this column should typically have an assignee and they should be thinking about how they plan it into their upcoming workload.
-. _In Progress._ The actual work has begun. The issue must now have an assignee and should have the task-list defined (although maybe not complete, especially for more exploratory work). 
-. _In Review._ All the tasks are complete and the Epic is ready for a final review.
-. _Done_. The Epic was completed and will be part of the upcoming release.
-. _Done 1.x_. The Epic is completed and was released as part of the stated release.
+. *Backlog.* This is for work that is not in progress or planned for the next few releases. In general this work should not be started without checking with @emmanuelbernard or @n1hility first.
+. *Planned.* This work is not in progress, but is planned to be delivered in one of the upcoming releases. Work in this column should typically have an assignee and they should be thinking about how they plan it into their upcoming workload.
+. *In Progress.* The actual work has begun. The issue must now have an assignee and should have the task-list defined (although maybe not complete, especially for more exploratory work). 
+. *In Review.* All the tasks are complete and the Epic is ready for a final review.
+. *Done.* The Epic was completed and will be part of the upcoming release.
+. *Done 1.x.* The Epic is completed and was released as part of the stated release.
 
 == Enough of the Epic is complete, but some tasks are outstanding. What should I do?
 There will be times when the initial plan for the Epic is rather optimistic and contains a few nice-to-have items in the checklist. When the important items are done, it could be considered "good enough" to call the Epic done. What happens to the outstanding work?
