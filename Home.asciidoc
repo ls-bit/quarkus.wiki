@@ -1,0 +1,16 @@
+Welcome to the Quarkus wiki!
+
+## Documentation
+
+Our documentation is hosted on our website:
+
+ * Getting started: https://quarkus.io/get-started/
+ * Guides: https://quarkus.io/guides/
+
+## Migration Guide
+
+We collect all the migration notes in our https://github.com/quarkusio/quarkus/wiki/Migration-Guide[Migration Guide].
+
+## Extension maintainers
+
+Looking for the maintainers of a particular extension? Here you go: https://github.com/quarkusio/quarkus/wiki/Extension-maintainers .
