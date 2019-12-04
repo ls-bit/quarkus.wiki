@@ -1,4 +1,4 @@
-# Migration guide
+# Migration Guide
 
 ## 1.1.0
 
