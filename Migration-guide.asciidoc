@@ -1,0 +1,7 @@
+# Migration guide
+
+## 1.1.0
+
+Your item here::
+
+With some details.
