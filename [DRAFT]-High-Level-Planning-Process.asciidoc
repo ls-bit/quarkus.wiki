@@ -1,3 +1,5 @@
+This document describes how to work with the Quarkus high-level planning process. The process is focused around GitHub issues modelled as Epics and tracked on this GitHub project: https://github.com/orgs/quarkusio/projects/5. 
+
 == When should I create an Epic vs a regular issue?
 An Epic should be used for a requirement that is large/significant, needs external visibility and/or requires the focus of the team. An Epic is also typically composable from several smaller tasks. Some of which might result in released code changes, prior to the completion of the overall Epic.
 
