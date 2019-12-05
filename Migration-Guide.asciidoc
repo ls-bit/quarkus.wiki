@@ -2,11 +2,11 @@
 
 ## 1.1.0
 
-Gradle plugin::
+### Gradle plugin
 
 We now recommend using Gradle 6.0.1+. Starting from this version the Gradle plugin is no longer deployed in Maven Central, therefore some minor changes in your Gradle project might be needed. 
 
-### Changes in the `settings.gradle` file
+#### Changes in the `settings.gradle` file
 
 Let's start by changing the `settings.gradle` file. It should be changed from (`rootProject.name` value may vary depending on your project name):
 
@@ -46,7 +46,7 @@ rootProject.name='my-project'
 NOTE:: `plugins{}` are not supported in Gradle 5.x. In this case make sure to explicitly declare the plugin version in the `build.gradle` file.
 
 
-### Changes in the `build.gradle` file
+#### Changes in the `build.gradle` file
 
 Change your `build.gradle` file to use the plugin DSL format, from:
 
