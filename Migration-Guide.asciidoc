@@ -43,7 +43,7 @@ pluginManagement {
 rootProject.name='my-project'
 ```
 
-NOTE:: `plugins{}` are not supported in Gradle 5.x. In this case make sure to explicitly declare the plugin version in the `build.gradle` file.
+NOTE:: the `plugins{}` method is not supported in Gradle 5.x. In this case make sure to explicitly declare the plugin version in the `build.gradle` file.
 
 
 #### Changes in the `build.gradle` file
