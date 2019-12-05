@@ -2,6 +2,77 @@
 
 ## 1.1.0
 
-Your item here::
+Gradle plugin::
 
-With some details.
+We now recommend using Gradle 6.0.1+. Starting from this version the Gradle plugin is no longer deployed in Maven Central, therefore some minor changes in your Gradle project might be needed. 
+
+### Changes in the `settings.gradle` file
+
+Let's start by changing the `settings.gradle` file. It should be changed from (`rootProject.name` value may vary depending on your project name):
+
+```gradle
+pluginManagement {
+    repositories {
+        mavenLocal()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == 'io.quarkus') {
+                useModule("io.quarkus:quarkus-gradle-plugin:1.0.1.Final")
+            }
+        }
+    }
+}
+
+rootProject.name='my-project'
+```
+to: 
+```gradle
+pluginManagement {
+    repositories {
+        mavenLocal()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    plugins {
+      id 'io.quarkus' version "${quarkusPluginVersion}"
+    }
+}
+rootProject.name='my-project'
+```
+
+NOTE:: `plugins{}` are not supported in Gradle 5.x. In this case make sure to explicitly declare the plugin version in the `build.gradle` file.
+
+
+### Changes in the `build.gradle` file
+
+Change your `build.gradle` file to use the plugin DSL format, from:
+
+```gradle
+// this block is necessary to make enforcedPlatform work for Quarkus plugin available
+// only locally (snapshot) that is also importing the Quarkus BOM
+buildscript {
+    repositories {
+        mavenLocal()
+    }
+    dependencies {
+        classpath "io.quarkus:quarkus-gradle-plugin:${quarkusPluginVersion}"
+    }
+}
+
+plugins {
+    id 'java'
+}
+
+apply plugin: 'io.quarkus'
+```
+to: 
+```gradle
+plugins {
+   id 'java'
+   id 'io.quarkus'
+}
+
+```
