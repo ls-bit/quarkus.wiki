@@ -76,3 +76,15 @@ plugins {
 }
 
 ```
+
+### Extension framework
+
+#### New groupId for substitution artifact
+
+The `com.oracle.substratevm:svm` artifact has been moved to `org.graalvm.nativeimage:svm`.
+
+If you are using substitutions, there is a good chance you will need to update your `pom.xml`.
+
+#### GizmoAdaptor
+
+The `GizmoAdaptor` class has been renamed to `GeneratedClassGizmoAdaptor`, due to the introduction of `GeneratedBeanGizmoAdaptor`.
