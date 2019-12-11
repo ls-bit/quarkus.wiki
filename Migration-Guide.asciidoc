@@ -1,6 +1,18 @@
 # Migration Guide
 
-## 1.1.0
+## 1.1.0.CR1
+
+### Hibernate Search + Elasticsearch (preview)
+
+`quarkus.hibernate-search.elasticsearch.automatic-indexing.synchronization.strategy` has been renamed to `quarkus.hibernate-search.automatic-indexing.synchronization.strategy`.
+
+If you are using our Hibernate Search + Elasticsearch extension, there's a good chance you will need to adjust your configuration.
+
+### Native images and GraalVM
+
+We have upgraded to GraalVM 19.3.0. GraalVM 19.2.x won't work anymore: upgrade is required.
+
+We only support the Java 8 flavor of GraalVM 19.3 and are actively working on the JDK 11 support (which is still in preview in GraalVM).
 
 ### Gradle plugin
 
@@ -43,8 +55,7 @@ pluginManagement {
 rootProject.name='my-project'
 ```
 
-NOTE:: the `plugins{}` method is not supported in Gradle 5.x. In this case make sure to explicitly declare the plugin version in the `build.gradle` file.
-
+NOTE: the `plugins{}` method is not supported in Gradle 5.x. In this case make sure to explicitly declare the plugin version in the `build.gradle` file.
 
 #### Changes in the `build.gradle` file
 
@@ -78,6 +89,12 @@ plugins {
 ```
 
 ### Extension framework
+
+#### Updated configuration framework
+
+Our configuration framework got a big update to fix a number of issues all around.
+
+The main consequence of this change is that you will need to mark optional collections and maps as `Optional` in your config classes (that means `Optional<List<String>>` for instance).
 
 #### New groupId for substitution artifact
 
