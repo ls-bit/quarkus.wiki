@@ -1,5 +1,7 @@
 # Migration Guide
 
+:toc:
+
 ## 1.1.0.CR1
 
 ### Hibernate Search + Elasticsearch (preview)
