@@ -24,6 +24,10 @@ If you are using substitutions, there is a good chance you will need to update y
 
 If you are using our Hibernate Search + Elasticsearch extension, there's a good chance you will need to adjust your configuration.
 
+### Neo4j (Preview)
+
+The Neo4j driver was updated to the Final 4.0 version and they have renamed a few classes, most notably `org.neo4j.driver.reactive.RxResult.RxStatementResult` has been renamed to `org.neo4j.driver.reactive.RxResult`.
+
 ### Gradle plugin
 
 We now recommend using Gradle 6.0.1+. Starting from this version the Gradle plugin is no longer deployed in Maven Central, therefore some minor changes in your Gradle project might be needed. 
