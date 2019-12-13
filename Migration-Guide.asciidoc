@@ -1,20 +1,28 @@
 # Migration Guide
 
-:toc:
-
-## 1.1.0.CR1
-
-### Hibernate Search + Elasticsearch (preview)
-
-`quarkus.hibernate-search.elasticsearch.automatic-indexing.synchronization.strategy` has been renamed to `quarkus.hibernate-search.automatic-indexing.synchronization.strategy`.
-
-If you are using our Hibernate Search + Elasticsearch extension, there's a good chance you will need to adjust your configuration.
+## master (will be 1.2)
 
 ### Native images and GraalVM
 
 We have upgraded to GraalVM 19.3.0. GraalVM 19.2.x won't work anymore: upgrade is required.
 
 We only support the Java 8 flavor of GraalVM 19.3 and are actively working on the JDK 11 support (which is still in preview in GraalVM).
+
+### Extension framework
+
+#### New groupId for substitution artifact
+
+The `com.oracle.substratevm:svm` artifact has been moved to `org.graalvm.nativeimage:svm`.
+
+If you are using substitutions, there is a good chance you will need to update your `pom.xml`.
+
+## 1.1.0.CR1
+
+### Hibernate Search + Elasticsearch (Preview)
+
+`quarkus.hibernate-search.elasticsearch.automatic-indexing.synchronization.strategy` has been renamed to `quarkus.hibernate-search.automatic-indexing.synchronization.strategy`.
+
+If you are using our Hibernate Search + Elasticsearch extension, there's a good chance you will need to adjust your configuration.
 
 ### Gradle plugin
 
@@ -97,12 +105,6 @@ plugins {
 Our configuration framework got a big update to fix a number of issues all around.
 
 The main consequence of this change is that you will need to mark optional collections and maps as `Optional` in your config classes (that means `Optional<List<String>>` for instance).
-
-#### New groupId for substitution artifact
-
-The `com.oracle.substratevm:svm` artifact has been moved to `org.graalvm.nativeimage:svm`.
-
-If you are using substitutions, there is a good chance you will need to update your `pom.xml`.
 
 #### GizmoAdaptor
 
