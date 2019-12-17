@@ -16,7 +16,7 @@ The `com.oracle.substratevm:svm` artifact has been moved to `org.graalvm.nativei
 
 If you are using substitutions, there is a good chance you will need to update your `pom.xml`.
 
-## 1.1.0.CR1
+## 1.1.0.Final
 
 ### Hibernate Search + Elasticsearch (Preview)
 
