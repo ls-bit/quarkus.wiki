@@ -46,6 +46,10 @@ The `com.oracle.substratevm:svm` artifact has been moved to `org.graalvm.nativei
 
 If you are using substitutions, there is a good chance you will need to update your `pom.xml`.
 
+### Test framework
+
+The `quarkus-vault-test` artifact has been renamed to `quarkus-test-vault` to be more consistent with our other test framework artifacts.
+
 ## 1.1.0.Final
 
 ### Hibernate Search + Elasticsearch (Preview)
