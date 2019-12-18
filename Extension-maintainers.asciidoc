@@ -88,6 +88,9 @@ If you think some information is outdated, please send an email to the `quarkus-
 |JGit
 |https://github.com/gastaldi[George Gastaldi]
 
+|JSch
+|https://github.com/gastaldi[George Gastaldi]
+
 |JSON-B
 |https://github.com/geoand[Georgios Andrianakis], https://github.com/gsmet[Guillaume Smet]
 
