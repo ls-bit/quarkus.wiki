@@ -9,7 +9,7 @@ Our documentation is hosted on our website:
 
 ## Migration Guide
 
-We collect all the migration notes in our https://github.com/quarkusio/quarkus/wiki/Migration-Guide[Migration Guide].
+We collect all the migration notes in our https://github.com/quarkusio/quarkus/wiki/Migration-Guides[Migration Guides].
 
 ## Extension maintainers
 
