@@ -52,7 +52,7 @@ The `quarkus-vault-test` artifact has been renamed to `quarkus-test-vault` to be
 
 ## 1.1.0.Final
 
-[[1.1-hibernate-search]]
+[#1.1-hibernate-search]
 ### Hibernate Search + Elasticsearch (Preview)
 
 `quarkus.hibernate-search.elasticsearch.automatic-indexing.synchronization.strategy` has been renamed to `quarkus.hibernate-search.automatic-indexing.synchronization.strategy`.
