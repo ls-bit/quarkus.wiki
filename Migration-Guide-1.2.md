@@ -45,3 +45,24 @@ If you are using substitutions, there is a good chance you will need to update y
 ## Test framework
 
 The `quarkus-vault-test` artifact has been renamed to `quarkus-test-vault` to be more consistent with our other test framework artifacts.
+
+## @ConfigProperties
+
+In previous versions of Quarkus, `@ConfigProperties` made the assumption that the name of the class fields (or method names when talking about interfaces) would exactly match to the property name.
+For example:
+
+```
+@ConfigProperties
+public class SomeConfig {
+    public String fooBar;
+}
+```
+
+meant that setting `fooBar` would require the `some.fooBar` property.
+
+This behavior is unintuitive however, so we have changed it to use kebab-case properties instead, which means that you now need to set the `some.foo-bar` property.
+
+If keeping the old behavior is desired, there are two options:
+
+* Set `@ConfigProperties(namingStrategy=NamingStrategy.VERBATIM)` for each class that uses `ConfigProperties` and for which the old behavior is desired
+* Set the `quarkus.arc.config-properties-default-naming-strategy=verbatim` property. This makes the old behavior the default for `@ConfigProperties` classes.
