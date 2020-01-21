@@ -1,3 +1,14 @@
+## Hibernate ORM
+
+In Quarkus, the bytecode enhancement of Hibernate ORM is always on.
+We used to enable the automatic association management but there are cases where it doesn't work well.
+
+It is now disabled. You have to manage both sides of an association manually from now on (as with a classic configuration of Hibernate ORM).
+
+## MongoDB
+
+We switched from `mongo-java-driver` to `mongodb-driver-sync` which means that the legacy `com.mongodb.MongoClient` is not there anymore and should be replaced by `com.mongodb.client.MongoClient`.
+
 ## Native images and GraalVM
 
 You can either use:
