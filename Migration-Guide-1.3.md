@@ -1,3 +1,7 @@
+## JUnit
+
+You need JUnit 5.6+. It's included in our BOM but if you specify the version manually, you need to ugprade.
+
 ## Native images and GraalVM
 
 19.3.1 is now the only version supported for GraalVM.
