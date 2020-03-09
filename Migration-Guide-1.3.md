@@ -16,6 +16,13 @@ The class loading model for dev and test mode has changed, which should fix a nu
 
 Both JDK 8 and JDK 11 should work but keep in mind that GraalVM JDK 11 is a tech preview.
 
+## Hibernate ORM and Hibernate ORM with Panache
+
+Bytecode-enhanced bi-directional association management is no longer activated.
+It was not comprehensive and we decided to embrace the principle of least surprise and disable it.
+Make sure to update both sides of your relationships explicitly in your code.
+
+[Some info about Bytecode-enhanced bi-directional association management](https://docs.jboss.org/hibernate/orm/5.4/userguide/html_single/Hibernate_User_Guide.html#BytecodeEnhancement-dirty-tracking-bidirectional)
 
 ## Hibernate Search + Elasticsearch (Preview)
 
