@@ -109,3 +109,54 @@ quarkus.hibernate-search.automatic_indexing.synchronization.strategy = sync
 ```
 
 See [this section of the reference documentation](https://docs.jboss.org/hibernate/search/6.0/reference/en-US/html_single/#mapper-orm-indexing-automatic-synchronization) for more information about synchronization strategies.
+
+## Kubernetes
+
+In 1.3, the configuration properties of the Kubernetes extension have changed in the following ways:
+
+* They are now prefixed with `quarkus.`
+* Nested property arrays have been converted to maps.
+
+
+For example the old property `kubernetes.replicas` is now
+`quarkus.kubernetes.replicas`. This applies to all properties starting with
+`kubernetes`, `openshift` and `knative`. For compatibility reasons the old properties will still work but the new ones will always take precedence.
+
+The other change affects properties that contained nested arrays,
+like `env-vars` and `labels`:
+
+For example, labels used to be configured like:
+
+```
+kubernetes.labels[0].name=foo
+kubernetes.labels[0].value=bar
+```
+
+But the new properties are configured like:
+
+```
+quarkus.kubernetes.labels.foo=bar
+```
+
+The same applies to complex objects too:
+
+```
+kubernetes.env-vars[0].name=FOO_
+kubernetes.env-vars[0].value=BAR
+
+kubernetes.env-vars[0].name=FOO2
+kubernetes.env-vars[0].secret=bar-secert
+
+kubernetes.env-vars[0].name=FOO3
+kubernetes.env-vars[0].config-map=bar-cfg
+```
+
+They can now be configured:
+
+```
+quarkus.kubernetes.env-vars.foo.value
+
+quarkus.kubernetes.env-vars.foo2.secret=bar-secret
+
+quarkus.kubernetes.env-vars.foo3.secret=bar-cfg
+```
