@@ -4,7 +4,11 @@ You need to upgrade Maven to 3.6.2+ due to a bug in Maven resolver.
 
 ## JUnit
 
-You need JUnit 5.6+. It's included in our BOM but if you specify the version manually, you need to ugprade.
+You need JUnit 5.6+. It's included in our BOM but if you specify the version manually, you need to upgrade.
+
+## Class Loading
+
+The class loading model for dev and test mode has changed, which should fix a number of issues around class loading that have been reported. Most applications should continue to work as normal with no changes required, however there are some changes that may effect testing. The most visible change is that `@BeforeAll` methods are now always run after Quarkus has started, so they can't be used to start resources Quarkus needs before boot. If you need to start resources before Quarkus has booted you can use the `@QuarkusTestResource` annotation to specify a `QuarkusTestResourceLifecycleManager` that can start and stop the resources.
 
 ## Native images and GraalVM
 
