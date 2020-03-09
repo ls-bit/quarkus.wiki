@@ -12,6 +12,7 @@ You need JUnit 5.6+. It's included in our BOM but if you specify the version man
 
 Both JDK 8 and JDK 11 should work but keep in mind that GraalVM JDK 11 is a tech preview.
 
+
 ## Hibernate Search + Elasticsearch (Preview)
 
 ### Search DSL
