@@ -76,3 +76,29 @@ quarkus.hibernate-search.automatic_indexing.synchronization.strategy = sync
 ```
 
 See [this section of the reference documentation](https://docs.jboss.org/hibernate/search/6.0/reference/en-US/html_single/#mapper-orm-indexing-automatic-synchronization) for more information about synchronization strategies.
+
+## Reactive Messaging
+
+The `Emitter` interface has slightly changed. First, the interface has moved to `org.eclipse.microprofile.reactive.messaging.Emitter`, as the interface is now part of the Reactive Messaging specification.
+
+Also, sending `Message` has changed. The Emitter generic parameter is the payload type and cannot be the `Message` type:
+
+```
+// Before
+@Inject @Channel("channel") Emitter<Message<String>> emitter;
+
+// Now
+@Inject @Channel("channel") Emitter<String> emitter;
+emitter.send("foo");
+emitter.send(Message.of("foo"));
+```
+
+Sending a payload returns a `CompletionStage` completed when the message is acknowledged. 
+
+## Reactive Messaging Kafka Message -> Record 
+
+The `KafkaMessage` class has been renamed into `KafkaRecord` to be closer to the Kafka lingo.
+
+## Mutiny
+
+In 1.3, a new reactive programming API has been introduced. This API named Mutiny (https://smallrye.io/smallrye-mutiny/) replaces the Axle and Reactive Streams Operators models (Reactive Streams and Completion Stage). The previous models are still functional, but deprecated and will be removed in the future. Refer to the various guide to show the differences and use the new API.
