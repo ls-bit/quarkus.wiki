@@ -1,3 +1,15 @@
+## Deprecated classes removed
+
+The following unused and long-time deprecated classes were deleted from the codebase:
+
+* `io.quarkus.test.junit.SubstrateTest`(Replaced with `io.quarkus.test.junit.NativeImageTest`)
+* `io.quarkus.test.junit.DisabledOnSubstrate` (Replaced with `io.quarkus.test.junit.DisabledOnNativeImage`)
+* `io.quarkus.test.junit.DisabledOnSubstrateCondition` (Replaced with `io.quarkus.test.junit.DisabledOnNativeImageCondition`)
+* `io.quarkus.infinispan.client.runtime.Remote`
+*  All classes in package `io.quarkus.deployment.builditem.substrate` (Replaced with `io.quarkus.deployment.builditem.nativeimage`)
+
+More information: https://github.com/quarkusio/quarkus/pull/5596
+
 ## Maven
 
 You need to upgrade Maven to 3.6.2+ due to a bug in Maven resolver.
