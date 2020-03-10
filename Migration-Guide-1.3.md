@@ -6,6 +6,20 @@ You need to upgrade Maven to 3.6.2+ due to a bug in Maven resolver.
 
 You need JUnit 5.6+. It's included in our BOM but if you specify the version manually, you need to upgrade.
 
+## REST Assured
+
+REST Assured was updated to 4.2.
+
+If you are tuning the Jackson `ObjectMapper`, you need to change:
+```java
+RestAssured.objectMapper(objectMapper);
+```
+to:
+```java
+RestAssured.config().getObjectMapperConfig().defaultObjectMapper(objectMapper);
+```
+as they removed the shortcut.
+
 ## Class Loading
 
 The class loading model for dev and test mode has changed, which should fix a number of issues around class loading that have been reported. Most applications should continue to work as normal with no changes required, however there are some changes that may effect testing. The most visible change is that `@BeforeAll` methods are now always run after Quarkus has started, so they can't be used to start resources Quarkus needs before boot. If you need to start resources before Quarkus has booted you can use the `@QuarkusTestResource` annotation to specify a `QuarkusTestResourceLifecycleManager` that can start and stop the resources.
@@ -45,6 +59,8 @@ Sending a payload returns a `CompletionStage` completed when the message is ackn
 ## Reactive Messaging Kafka Message -> Record 
 
 The `KafkaMessage` class has been renamed into `KafkaRecord` to be closer to the Kafka lingo.
+
+The `@Stream` annotation has been replaced by the `@Channel` annotation.
 
 ## Mutiny
 
