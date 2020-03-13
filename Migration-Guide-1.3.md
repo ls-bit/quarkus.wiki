@@ -173,7 +173,7 @@ kubernetes.env-vars[0].name=FOO_
 kubernetes.env-vars[0].value=BAR
 
 kubernetes.env-vars[0].name=FOO2
-kubernetes.env-vars[0].secret=bar-secert
+kubernetes.env-vars[0].secret=bar-secret
 
 kubernetes.env-vars[0].name=FOO3
 kubernetes.env-vars[0].config-map=bar-cfg
