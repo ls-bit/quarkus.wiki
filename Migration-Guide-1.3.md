@@ -182,9 +182,7 @@ kubernetes.env-vars[0].config-map=bar-cfg
 They can now be configured:
 
 ```
-quarkus.kubernetes.env-vars.foo.value
-
+quarkus.kubernetes.env-vars.foo=value
 quarkus.kubernetes.env-vars.foo2.secret=bar-secret
-
-quarkus.kubernetes.env-vars.foo3.secret=bar-cfg
+quarkus.kubernetes.env-vars.foo3.config-map=bar-cfg
 ```
