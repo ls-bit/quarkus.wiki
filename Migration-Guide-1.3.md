@@ -30,6 +30,12 @@ The class loading model for dev and test mode has changed, which should fix a nu
 
 Both JDK 8 and JDK 11 should work but keep in mind that GraalVM JDK 11 is a tech preview.
 
+## Hibernate Validator
+
+If you use Hibernate Validator in a multi-module project with constrained beans being in a library module, you need to be sure this library module is included in the bean archive index by adding a `src/main/resources/META-INF/beans.xml` empty file.
+
+Otherwise your constraints will be ignored.
+
 ## Hibernate ORM and Hibernate ORM with Panache
 
 Bytecode-enhanced bi-directional association management is no longer activated.
