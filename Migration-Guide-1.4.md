@@ -39,3 +39,8 @@ tasks.withType(QuarkusDev) {
     jvmArgs = ["-Djavax.net.ssl.keyStore=/path/to/keystores/keystore.jks", "-Djavax.net.ssl.keyStorePassword=password"]
 }
 ```
+
+### Task `buildNative` is now deprecated
+
+We have deprecated the `./gradlew buildNative` task in favor of `./gradlew build -Dquarkus.package.type=native`. If your build still uses `buildNative` you should see a warning message.
+
