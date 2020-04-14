@@ -42,5 +42,9 @@ tasks.withType(QuarkusDev) {
 
 ### Task `buildNative` is now deprecated
 
-We have deprecated the `./gradlew buildNative` task in favor of `./gradlew build -Dquarkus.package.type=native`. If your build still uses `buildNative` you should see a warning message.
+We have deprecated the `./gradlew buildNative` task in favor of `./gradlew build -Dquarkus.package.type=native`. If your build still uses `buildNative` you should see the following warning message: 
+
+```
+The 'buildNative' task has been deprecated in favor of 'build -Dquarkus.package.type=native'
+```
 
