@@ -1,3 +1,30 @@
+## Gradle plugin
+
+### JVM Arguments parameter is now a List
+
+If you are specifying extra JVM arguments in `quarkusDev` task, you need to change from:
+
+```gradle
+tasks.withType(QuarkusDev) {
+    jvmArgs = "-Djavax.net.ssl.keyStore=/path/to/keystores/keystore.jks -Djavax.net.ssl.keyStorePassword=password"
+}
+``` 
+
+to:
+```gradle
+tasks.withType(QuarkusDev) {
+    jvmArgs = ["-Djavax.net.ssl.keyStore=/path/to/keystores/keystore.jks", "-Djavax.net.ssl.keyStorePassword=password"]
+}
+```
+
+### Task `buildNative` is now deprecated
+
+We have deprecated the `./gradlew buildNative` task in favor of `./gradlew build -Dquarkus.package.type=native`. If your build still uses `buildNative` you should see the following warning message: 
+
+```
+The 'buildNative' task has been deprecated in favor of 'build -Dquarkus.package.type=native'
+```
+
 ## Kogito
 
 The Kogito extension has been moved out of the Core repository: it is now part of the Quarkus Platform.
@@ -25,32 +52,4 @@ is now `quarkus.hibernate-search.elasticsearch.index_defaults.schema_management.
 
 Also related: you can now use [`SearchSchemaManager` APIs](https://docs.jboss.org/hibernate/search/6.0/reference/en-US/html_single/#mapper-orm-schema-management-manager)
 to trigger schema management operations at the time of your choosing (not just on startup).
-
-
-## Gradle plugin
-
-### JVM Arguments parameter is now a List
-
-If you are specifying extra JVM arguments in `quarkusDev` task, you need to change from:
-
-```gradle
-tasks.withType(QuarkusDev) {
-    jvmArgs = "-Djavax.net.ssl.keyStore=/path/to/keystores/keystore.jks -Djavax.net.ssl.keyStorePassword=password"
-}
-``` 
-
-to:
-```gradle
-tasks.withType(QuarkusDev) {
-    jvmArgs = ["-Djavax.net.ssl.keyStore=/path/to/keystores/keystore.jks", "-Djavax.net.ssl.keyStorePassword=password"]
-}
-```
-
-### Task `buildNative` is now deprecated
-
-We have deprecated the `./gradlew buildNative` task in favor of `./gradlew build -Dquarkus.package.type=native`. If your build still uses `buildNative` you should see the following warning message: 
-
-```
-The 'buildNative' task has been deprecated in favor of 'build -Dquarkus.package.type=native'
-```
 
