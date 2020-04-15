@@ -1,3 +1,9 @@
+## Kogito
+
+The Kogito extension has been moved out of the Core repository: it is now part of the Quarkus Platform.
+
+The GA has changed so you should use `org.kie.kogito:kogito-quarkus` instead of `io.quarkus:quarkus-kogito`.
+
 ## Hibernate Search + Elasticsearch (Preview)
 
 Configuration properties relative to Elasticsearch index lifecycle management have changed.
