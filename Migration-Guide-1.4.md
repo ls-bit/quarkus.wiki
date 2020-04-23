@@ -1,3 +1,7 @@
+## MongoDB
+
+We migrated to the MongoDB client 4.
+
 ## Gradle plugin
 
 ### JVM Arguments parameter is now a List
