@@ -1,6 +1,6 @@
 ## MongoDB
 
-We migrated to the MongoDB client version 4.
+We upgraded to the MongoDB client version 4.
 
 ## Gradle plugin
 
