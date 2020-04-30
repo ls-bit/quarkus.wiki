@@ -1,3 +1,11 @@
+## Multi-module projects
+
+If your projects have multiple modules, for a number of extensions (Hibernate Validator for instance), we are not considering the combined index anymore (i.e. the one built of all the Jandex indexes present in your modules) but the bean archives index.
+
+This change allows us to consider generated classes for these extensions.
+
+What that means for you is that instead of generating a Jandex index via the Maven plugin in your secondary modules, add an empty `src/main/resources/META-INF/beans.xml`. This will make your classes part of the bean archives index and considered again by these extensions.
+
 ## MongoDB
 
 We upgraded to the MongoDB client version 4.
