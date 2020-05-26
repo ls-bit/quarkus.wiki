@@ -1,5 +1,6 @@
 
- * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-1.5[master, will be 1.5]
+ * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-1.6[master, will be 1.6]
+ * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-1.5[1.5]
  * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-1.4[1.4] - released on Apr 27th 2020
  * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-1.3[1.3] - released on Mar 19th 2020
  * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-1.2[1.2] - released on Jan 28th 2020
