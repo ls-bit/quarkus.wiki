@@ -55,7 +55,7 @@ And we want to favor a decentralized model (release cycle independence, multiple
 Instead, just release the extension on GitHub in your user space or organisation space.
  +
 Exceptions might be considered to include new simple extensions when there is a significant benefit to have it
-in the platform, such as when other existing platform extensions needing to depend on it.
+in the platform, such as when other existing platform extensions need to depend on it.
 --
 
 WARNING: TODO: Do we ask *not* to use `io.quarkus` as package name nor `quarkus-*` as prefix for the extension artifact id?
