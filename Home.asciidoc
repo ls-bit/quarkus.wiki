@@ -11,6 +11,10 @@ Our documentation is hosted on our website:
 
 We collect all the migration notes in our https://github.com/quarkusio/quarkus/wiki/Migration-Guides[Migration Guides].
 
+## Release Planning
+
+Release planning information is collected https://github.com/quarkusio/quarkus/wiki/Release-Planning[here].
+
 ## Extension maintainers
 
 Looking for the maintainers of a particular extension? Here you go: https://github.com/quarkusio/quarkus/wiki/Extension-maintainers .
