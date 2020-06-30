@@ -13,8 +13,12 @@ We collect all the migration notes in our https://github.com/quarkusio/quarkus/w
 
 ## Release Planning
 
-Release planning information is collected https://github.com/quarkusio/quarkus/wiki/Release-Planning[here].
+Release planning information (dates, rules, etc) is collected https://github.com/quarkusio/quarkus/wiki/Release-Planning[here].
 
 ## Extension maintainers
 
 Looking for the maintainers of a particular extension? Here you go: https://github.com/quarkusio/quarkus/wiki/Extension-maintainers .
+
+## Design conversations
+
+https://github.com/quarkusio/quarkus/wiki/dropping-java8[Why dropping Java 8]
