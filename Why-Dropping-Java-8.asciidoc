@@ -29,3 +29,24 @@ So far we didn't identify many strong reasons. Please edit and add!
 
 ___
 
+### ServiceLoader API
+
+The serviceLoader API often requires a different use in JDK11. It's a minor thing but it's a recurring pain, and enforcing Java 8 compatibility on all libraries of our platform extends this pain to all, and yet they can't use a shared solution.
+
+### More efficient Collection
+
+All new helpers such as `Set.of(..)` are a small improvement, but collections are used very extensively across all libraries. Such small benefits supposedly should add up.
+
+### Improved Stream helpers
+
+I don't remember the details, but it seems to be another regular "would be far nicer if we had Java11".
+
+### Concurrency
+
+The `java.util.concurrent.*` tools have had many improvements which are of high interest to people writing highly efficient and highly performant code. Sadly I don't know of a specific single case which makes a strong example [please edit?], and as often the case it seems we all prefer to use the slightly less efficient alternatives rather than getting in compatibility troubles. Again, such small paper cuts will add up and we're holding back all libraries in the platform.
+
+### Classpath cleanup
+
+With some modules being removed from the JDK in Java 11 (e.g. `javax.xml.bind` and `javax.annotation`) it leads to complex puzzles in dependency tree management, including occasionally dangerous duplications.
+
+We all strife to make reasonable defaults, but dependency management isn't currently able to deal on a per-platform dependency switch.
