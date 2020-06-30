@@ -49,4 +49,6 @@ The `java.util.concurrent.*` tools have had many improvements which are of high 
 
 With some modules being removed from the JDK in Java 11 (e.g. `javax.xml.bind` and `javax.annotation`) it leads to complex puzzles in dependency tree management, including occasionally dangerous duplications.
 
+e.g. see also https://twitter.com/lukaseder/status/1277535901812436994[Lukas on Twitter complaining about his favourite ORM ;)]
+
 We all strife to make reasonable defaults, but dependency management isn't currently able to deal on a per-platform dependency switch.
