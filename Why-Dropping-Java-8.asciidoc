@@ -15,11 +15,17 @@ We are specifically exploring reasons to _require_ Java 11 as base, which would 
 In many cases it is possible to craft code to actually use minor improvements coming from the Java 11 (or later) SDKs, such as using multi-release jars or other tricks. 
 
 We're aware that such options exist, but they come at a complexity cost:
+
 * more complex implementation
 * much harder to support
 * harder to maintain
 
 So the benefit of using such workarounds can only be justified on specific high-value cases, and more generally is dubious and we still want to explore the option of simply require Java 11 instead.
 
+# Good reasons to require Java 11
 
+___
+So far we didn't identify many strong reasons. Please edit and add!
+
+___
 
