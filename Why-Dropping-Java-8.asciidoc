@@ -45,6 +45,10 @@ I don't remember the details, but it seems to be another regular "would be far n
 
 The `java.util.concurrent.*` tools have had many improvements which are of high interest to people writing highly efficient and highly performant code. Sadly I don't know of a specific single case which makes a strong example [please edit?], and as often the case it seems we all prefer to use the slightly less efficient alternatives rather than getting in compatibility troubles. Again, such small paper cuts will add up and we're holding back all libraries in the platform.
 
+### HTTP Client
+
+Various Quarkus extensions use Apache HttpClient (or other clients). By requiring Java 11, we could drop such dependencies and therefore lower the runtime footprint of these extensions.
+
 ### Classpath cleanup
 
 With some modules being removed from the JDK in Java 11 (e.g. `javax.xml.bind` and `javax.annotation`) it leads to complex puzzles in dependency tree management, including occasionally dangerous duplications.
