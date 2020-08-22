@@ -17,3 +17,11 @@ Starting with 1.7, we only support the JDK 11 flavor of GraalVM 20.1 for native 
 ### S2I image
 
 The default S2I image is now a Java 11 image based on UBI: `registry.access.redhat.com/ubi8/openjdk-11`.
+
+## SmallRye Reactive messaging extension health checks are enabled by default
+
+SmallRye Reactive messaging extensions (eg. `io.quarkus:quarkus-smallrye-reactive-messaging-kafka`) automatically registers a Health Check for their respective messaging server (when `io.quarkus:quarkus-smallrye-health` is present). To disable this behavior, simply add the following to your `application.properties`:
+
+```properties
+quarkus.reactive-messaging.health.enabled=false
+``` 
