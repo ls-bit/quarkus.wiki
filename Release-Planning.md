@@ -1,8 +1,12 @@
-## 1.8 (Proposed schedule)
+## 1.8
 
 - Core CR1 on September 2nd
 - Core Final on September 9th
 - Full Platform release (and official announcement) on September 15th
+
+## 1.7.2
+
+- Full Platform release (and official announcement) on September 9th
 
 ## 1.7
 
