@@ -4,7 +4,7 @@
 - Core Final on September 9th
 - Full Platform release (and official announcement) on September 15th
 
-## 1.7.2
+## 1.7.3
 
 - Full Platform release (and official announcement) on September 9th
 
