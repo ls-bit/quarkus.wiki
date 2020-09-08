@@ -1,3 +1,9 @@
+## Quartz
+
+The configuration for Quartz extension points (job listeners, trigger listeners, plugins) has changed.
+
+If you are using this advanced feature, please refer to the [updated Quarz configuration reference](https://quarkus.io/guides/quartz#quartz-configuration-reference) to migrate your existing configuration.
+
 ## Hibernate Search + Elasticsearch (Preview)
 
 * Configuration properties for index defaults can no longer include the `.index-defaults` component. For example,  `quarkus.hibernate-search.elasticsearch.index-defaults.schema-management.required-status` should now be written simply as `quarkus.hibernate-search.elasticsearch.schema-management.required-status`.
