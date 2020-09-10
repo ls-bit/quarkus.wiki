@@ -17,7 +17,7 @@ Release planning information (dates, rules, etc) is collected https://github.com
 
 ## Extension maintainers
 
-Looking for the maintainers of a particular extension? Here you go: https://github.com/quarkusio/quarkus/wiki/Extension-maintainers .
+Looking for the maintainers of a particular extension? Here you go: https://github.com/quarkusio/quarkus/blob/master/MAINTAINERS.adoc .
 
 ## Design conversations
 
