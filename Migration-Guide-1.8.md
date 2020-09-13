@@ -14,3 +14,7 @@ If you are using this advanced feature, please refer to the [updated Quarz confi
 ## Kubernetes Config
 
 * When setting `quarkus.kubernetes-config.secrets.enabled=true`, it is now no longer necessary to also set `quarkus.kubernetes-config.enabled=true` in order to read Secrets.
+
+## Jib
+
+* The quarkus-container-image-jib extension no longer sets the `quarkus.http.host` System Property to `0.0.0.0` because Quarkus defaults to `0.0.0.0` (which has been the case for a very long time). This change means that if `quarkus.http.host` is set in `application.properties`, then the container image created by Jib **will** honor the value - as opposed the previous behavior, which was that value being overriden by the `quarkus.http.host` System Property.
