@@ -1,4 +1,8 @@
-## 1.8
+## 1.8.1
+
+- Full Platform release (and official announcement) on September 30th
+
+## 1.8.0.Final
 
 - Core CR1 on September 2nd
 - Core Final on September 9th
