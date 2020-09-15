@@ -1,3 +1,9 @@
+## Datasource configuration
+
+This is the last call to migrate your deprecated datasource configuration to the new one before it gets removed in Quarkus 1.9 - the new datasource configuration was introduced in Quarkus 1.3.
+
+So if you are still using `quarkus.datasource.url` or `quarkus.datasource.driver`, please refer to [the datasource guide](https://quarkus.io/guides/datasource) to migrate your configuration.
+
 ## Quartz
 
 The configuration for Quartz extension points (job listeners, trigger listeners, plugins) has changed.
