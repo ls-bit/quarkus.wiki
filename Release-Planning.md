@@ -1,6 +1,6 @@
 ## 1.8.1
 
-- Full Platform release (and official announcement) on September 30th
+- Full Platform release (and official announcement) on September 18th
 
 ## 1.8.0.Final
 
