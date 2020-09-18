@@ -1,6 +1,6 @@
 ## 1.9.0.Final - Proposal
 
-- Core CR1 on October 7th
+- Core CR1 + Platform CR1 on October 7th (we will release a CR1 of the Platform to test BOM generation changes)
 - Core Final on October 14th
 - Full Platform release (and official announcement) on October 20th
 
