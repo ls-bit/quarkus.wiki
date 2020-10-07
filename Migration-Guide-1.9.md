@@ -17,3 +17,12 @@ The following configuration properties have been deprecated:
 
 And they are all configurable via the `quarkus.redis.hosts` property using the a connection string in following format.
 `redis://[username:password@][host][:port][/database]`.
+
+## Spring Boot @ConfigProperties
+
+The verbatim naming strategy previously used with Spring Boot properties extension is now replaced by the one defined in quarkus.arc.config-properties-default-naming-strategy property (with `kebab` being the default).
+
+To keep your application operating as before, perform one of the following changes:
+
+* Set `quarkus.arc.config-properties-default-naming-strategy=verbatim` in the `application.(yml|properties)`
+* Or replace the properties from verbatim style to kebab (default) or the one defined in quarkus.arc.config-properties-default-naming-strategy property.
