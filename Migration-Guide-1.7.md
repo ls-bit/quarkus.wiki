@@ -1,3 +1,7 @@
+## Infinispan Embedded
+
+The Infinispan Embedded extension has been discontinued with no replacement.
+
 ## Native executables
 
 ### file.encoding set to UTF-8
