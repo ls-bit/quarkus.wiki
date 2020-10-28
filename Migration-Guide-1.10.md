@@ -1,3 +1,7 @@
+## Hibernate ORM
+
+* `quarkus.hibernate-orm.log.bind-param` is deprecated and has been renamed `quarkus.hibernate-orm.log.bind-parameters`. The former will be removed at a later stage.
+
 ## Hibernate Search ORM + Elasticsearch (Preview)
 
 * You should update your Maven/Gradle dependencies: replace any occurrence of the artifact ID `hibernate-search-elasticsearch` with `hibernate-search-orm-elasticsearch`
