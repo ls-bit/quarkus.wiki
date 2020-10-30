@@ -15,7 +15,7 @@ The following configuration properties have been deprecated:
 - `quarkus.redis.database`,
 - `quarkus.redis.password`
 
-And they are all configurable via the `quarkus.redis.hosts` property using the a connection string in following format.
+And they are all configurable via the `quarkus.redis.hosts` property using a connection string in the following format:
 `redis://[username:password@][host][:port][/database]`.
 
 ## Spring Boot @ConfigProperties
@@ -26,3 +26,8 @@ To keep your application operating as before, perform one of the following chang
 
 * Set `quarkus.arc.config-properties-default-naming-strategy=verbatim` in the `application.(yml|properties)`
 * Or replace the properties from verbatim style to kebab (default) or the one defined in quarkus.arc.config-properties-default-naming-strategy property.
+
+## Reactive Messaging - Kafka
+
+* Kafka auto-commit is now disabled by default - you can re-enabled it using: `mp.messaging.incoming.my-channel.enable.auto.commit=true`. Enabling auto-commit sets the commit-strategy to _ignore_ (auto-commit will do the work, not the connector) 
+* The default commit-strategy is `latest` - you may want to switch to `throttled` to improve the consumption rate. Set it with: `mp.messaging.incoming.my-channel.commit-strategy=throttled`
