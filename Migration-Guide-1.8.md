@@ -4,6 +4,14 @@ This is the last call to migrate your deprecated datasource configuration to the
 
 So if you are still using `quarkus.datasource.url` or `quarkus.datasource.driver`, please refer to [the datasource guide](https://quarkus.io/guides/datasource) to migrate your configuration.
 
+## Hibernate ORM
+
+If you are using a `persistence.xml` to define your persistence units and want to enable entity class scanning, you need to add:
+```
+<property name="hibernate.archive.autodetection" value="class" />
+```
+to your `persistence.xml`.
+
 ## Quartz
 
 The configuration for Quartz extension points (job listeners, trigger listeners, plugins) has changed.
