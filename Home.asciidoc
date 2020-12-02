@@ -21,4 +21,4 @@ Looking for the maintainers of a particular extension? Here you go: https://gith
 
 ## Design conversations
 
-https://github.com/quarkusio/quarkus/wiki/dropping-java8[Why dropping Java 8]
+https://github.com/quarkusio/quarkus/wiki/Why-Dropping-Java-8[Why dropping Java 8]
