@@ -1,3 +1,9 @@
+## 1.11.0.Final
+
+- Core CR1 on January 6th
+- Core Final on January 13th
+- Full Platform release (and official announcement) on January 19th
+
 ## 1.10.0.Final
 
 - Core CR1 on November 10th
