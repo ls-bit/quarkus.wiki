@@ -1,4 +1,4 @@
-## 1.11.0.Final
+## 1.11.0.Final (Proposal)
 
 - Core CR1 on January 6th
 - Core Final on January 13th
