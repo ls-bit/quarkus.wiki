@@ -17,9 +17,9 @@ are now logged at the `TRACE` level instead of the `DEBUG` level.
 
 ## GraalVM 20.3
 
-We upgraded to GraalVM 20.3 as the base container image.
+We upgraded the base container image to build native executables to GraalVM 20.3.
 
 However, we hit a regression in the ImageIO support so if you are using ImageIO and seeing errors such as `UnsatisfiedLinkError: no awt in java.library.path`, your options are:
 
-* Go back to GraalVM 20.2: `quarkus.native.builder-image=quay.io/quarkus/ubi-quarkus-native-image:20.2.0-java11`
+* Go back to GraalVM 20.2 until GraalVM 21 is released: `quarkus.native.builder-image=quay.io/quarkus/ubi-quarkus-native-image:20.2.0-java11`
 * Use [Mandrel](https://github.com/graalvm/mandrel/releases) in which we backported some additional ImageIO support from GraalVM master: `quarkus.native.builder-image=quay.io/quarkus/ubi-quarkus-mandrel:20.3-java11`
