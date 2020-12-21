@@ -4,7 +4,7 @@ The default `ObjectMapper` obtained via CDI and consumed by the Quarkus extensio
 
 See https://quarkus.io/guides/rest-json#jackson for more details about how to go back to the previous behavior.
 
-## Hibernate Search ORM + Elasticsearch (Preview)
+## Hibernate Search ORM + Elasticsearch
 
 * The default required status for Elasticsearch indexes is now `yellow`. If you have specific requirements and need to wait for indexes to be `green` on startup, set `quarkus.hibernate-search.elasticsearch.schema-management.required-status` to `green`.
 * [Queries](https://docs.jboss.org/hibernate/search/6.0/reference/en-US/html_single/#troubleshooting-logging-query)
@@ -14,3 +14,12 @@ are now logged at the `TRACE` level instead of the `DEBUG` level.
 ## MongoDB Panache
 
 * A recent change was made to MongoDB panache to bring it in to conformity with the Hibernate Panache behavior.  Public field accesses on `MongoEntity` and `ReactiveMongoEntity` types are now wrapped with the appropriate `get` or `set` methods.  In general, you will like not see any difference in your application.  However, if you have written a custom `get` or `set` method you may notice a change in behavior if those custom methods deviate from the standard `get`/`set` paradigm.  See [this issue](https://github.com/quarkusio/quarkus-quickstarts/pull/726) for an example of something you might run in to.
+
+## GraalVM 20.3
+
+We upgraded to GraalVM 20.3 as the base container image.
+
+However, we hit a regression in the ImageIO support so if you are using ImageIO and seeing errors such as `UnsatisfiedLinkError: no awt in java.library.path`, your options are:
+
+* Go back to GraalVM 20.2: `quarkus.native.builder-image=quay.io/quarkus/ubi-quarkus-native-image:20.2.0-java11`
+* Use [Mandrel](https://github.com/graalvm/mandrel/releases) in which we backported some additional ImageIO support from GraalVM master: `quarkus.native.builder-image=quay.io/quarkus/ubi-quarkus-mandrel:20.3-java11`
