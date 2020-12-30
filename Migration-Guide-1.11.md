@@ -23,3 +23,7 @@ However, we hit a regression in the ImageIO support so if you are using ImageIO 
 
 * Go back to GraalVM 20.2 until we upgrade to GraalVM 20.3.1: `quarkus.native.builder-image=quay.io/quarkus/ubi-quarkus-native-image:20.2.0-java11`
 * Use [Mandrel](https://github.com/graalvm/mandrel/releases) in which we backported some additional ImageIO support from GraalVM master: `quarkus.native.builder-image=quay.io/quarkus/ubi-quarkus-mandrel:20.3-java11`
+
+## Kubernetes Client
+
+The Kubernetes Client was updated to 5.0.0, check out the full changes in the [migration guide from 4.x](https://github.com/fabric8io/kubernetes-client/blob/master/doc/MIGRATION-v5.md)
