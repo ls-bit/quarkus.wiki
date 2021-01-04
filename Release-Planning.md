@@ -1,5 +1,7 @@
 The [COMMITTERS guide](https://github.com/quarkusio/quarkus/blob/master/COMMITTERS.adoc#release-schedule) contains useful information about the release schedule.
 
+**Everything that needs to be in a release needs to be merged the day before the release date.**
+
 ## 1.11.0.Final (Proposal)
 
 - Core CR1 on January 6th
