@@ -4,6 +4,10 @@ The default `ObjectMapper` obtained via CDI and consumed by the Quarkus extensio
 
 See https://quarkus.io/guides/rest-json#jackson for more details about how to go back to the previous behavior.
 
+## Kubernetes Client
+
+We upgraded the Kubernetes Client to version 5. Please refer to the [Kubernetes Client migration guide](https://github.com/fabric8io/kubernetes-client/blob/master/doc/MIGRATION-v5.md) for more information.
+
 ## Hibernate Search ORM + Elasticsearch
 
 * The default required status for Elasticsearch indexes is now `yellow`. If you have specific requirements and need to wait for indexes to be `green` on startup, set `quarkus.hibernate-search.elasticsearch.schema-management.required-status` to `green`.
