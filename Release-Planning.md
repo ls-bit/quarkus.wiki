@@ -7,8 +7,8 @@ Discussions about the release planning in relation to the Quarkus Platform are t
 ## 1.11.0.Final
 
 - Core CR1 on January 6th
-- Core Final on January 13th
-- Full Platform release (and official announcement) on January 19th
+- Core Final on January 14th
+- Full Platform release (and official announcement) on January 20th
 
 ## 1.10.0.Final
 
