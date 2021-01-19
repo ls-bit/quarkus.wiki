@@ -1,3 +1,9 @@
+## Log min-level
+
+If you are using DEBUG or TRACE log levels, we made an important change in our logging layer: a new build-time `min-level` configuration property was introduced that sets the minimum log level you will be able to use at runtime.
+
+So if you are logging at DEBUG level for some loggers, setting `min-level` to DEBUG (or TRACE) is required.
+
 ## Jackson
 
 The default `ObjectMapper` obtained via CDI and consumed by the Quarkus extensions now ignores unknown properties (by disabling the `DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES` feature).
@@ -27,7 +33,3 @@ However, we hit a regression in the ImageIO support so if you are using ImageIO 
 
 * Go back to GraalVM 20.2 until we upgrade to GraalVM 20.3.1: `quarkus.native.builder-image=quay.io/quarkus/ubi-quarkus-native-image:20.2.0-java11`
 * Use [Mandrel](https://github.com/graalvm/mandrel/releases) in which we backported some additional ImageIO support from GraalVM master: `quarkus.native.builder-image=quay.io/quarkus/ubi-quarkus-mandrel:20.3-java11`
-
-## Kubernetes Client
-
-The Kubernetes Client was updated to 5.0.0, check out the full changes in the [migration guide from 4.x](https://github.com/fabric8io/kubernetes-client/blob/master/doc/MIGRATION-v5.md)
