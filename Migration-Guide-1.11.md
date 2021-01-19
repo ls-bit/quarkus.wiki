@@ -4,6 +4,13 @@ If you are using DEBUG or TRACE log levels, we made an important change in our l
 
 So if you are logging at DEBUG level for some loggers, setting `min-level` to DEBUG (or TRACE) is required.
 
+## Non application endpoints moved to `/q/` namespace
+
+Quarkus exposes some technical endpoints that are not part of your application (for example, the Health endpoints).
+
+To avoid conflicts with your application endpoints, they have all been moved to the `/q/` namespace (which is configurable).
+Redirects have been added to redirect the old URL to the new ones.
+
 ## Jackson
 
 The default `ObjectMapper` obtained via CDI and consumed by the Quarkus extensions now ignores unknown properties (by disabling the `DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES` feature).
