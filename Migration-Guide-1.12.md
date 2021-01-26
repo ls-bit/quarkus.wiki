@@ -4,4 +4,4 @@
 
 ## Vert.x
 
-* The Axle and RX Java API from Vert.x are no more exposed. These features were deprecated since February 2020. 
+* The Axle and RX Java API from Vert.x are no more exposed, use the Mutiny API instead. These features were deprecated since February 2020. 
