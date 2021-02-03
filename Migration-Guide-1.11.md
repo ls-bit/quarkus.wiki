@@ -34,8 +34,7 @@ are now logged at the `TRACE` level instead of the `DEBUG` level.
 
 ## quarkus-smallrye-jwt-build
 
-A new `quarkus-smallrye-jwt-build` extension has been introduced allowing users to generate JWT tokens without having to depend on `quarkus-smallrye-jwt` extension which is used for verifying JWT tokens. 
-Please note that the `quarkus-smallrye-jwt` endpoints which have been using JWT Build API to generate new tokens now need to have the `quarkus-smallrye-jwt-build` dependency added directly.
+A new `quarkus-smallrye-jwt-build` extension has been introduced allowing users to generate JWT tokens without having to depend on `quarkus-smallrye-jwt` extension which is used for verifying JWT tokens.
 
 ## GraalVM 20.3
 
