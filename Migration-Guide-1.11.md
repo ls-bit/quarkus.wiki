@@ -32,6 +32,11 @@ are now logged at the `TRACE` level instead of the `DEBUG` level.
 
 * A recent change was made to MongoDB panache to bring it in to conformity with the Hibernate Panache behavior.  Public field accesses on `MongoEntity` and `ReactiveMongoEntity` types are now wrapped with the appropriate `get` or `set` methods.  In general, you will like not see any difference in your application.  However, if you have written a custom `get` or `set` method you may notice a change in behavior if those custom methods deviate from the standard `get`/`set` paradigm.  See [this issue](https://github.com/quarkusio/quarkus-quickstarts/pull/726) for an example of something you might run in to.
 
+## quarkus-smallrye-jwt-build
+
+A new `quarkus-smallrye-jwt-build` extension has been introduced allowing users to generate JWT tokens without having to depend on `quarkus-smallrye-jwt` extension which is used for verifying JWT tokens. 
+Please note that the `quarkus-smallrye-jwt` endpoints which have been using JWT Build API to generate new tokens now need to have the `quarkus-smallrye-jwt-build` dependency added directly.
+
 ## GraalVM 20.3
 
 We upgraded the base container image to build native executables to GraalVM 20.3.
