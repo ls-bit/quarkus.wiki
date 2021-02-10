@@ -11,6 +11,10 @@ Quarkus exposes some technical endpoints that are not part of your application (
 To avoid conflicts with your application endpoints, they have all been moved to the `/q/` namespace (which is configurable).
 Redirects have been added to redirect the old URL to the new ones.
 
+Retaining the previous behavior can be achieved by setting `quarkus.http.non-application-root-path` to `/` and `quarkus.http.redirect-to-non-application-root-path` to `false`.
+
+The default '/q' endpoint root can be customized by setting `quarkus.http.non-application-root-path` to an alternative path.
+
 ## Jackson
 
 The default `ObjectMapper` obtained via CDI and consumed by the Quarkus extensions now ignores unknown properties (by disabling the `DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES` feature).
