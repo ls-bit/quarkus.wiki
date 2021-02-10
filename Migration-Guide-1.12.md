@@ -36,3 +36,10 @@ Note that if you want all your applications to be consistent, you can just updat
 ## Vert.x
 
 * The Axle and RX Java API from Vert.x are no more exposed, use the Mutiny API instead. These features were deprecated since February 2020. 
+
+## HTTP 
+
+A couple of the default file upload settings have changed.
+
+`quarkus.http.body.delete-uploaded-files-on-end` now defaults to `true` (the reason being that no uploaded files should be left over on the server by default).
+`quarkus.http.body.uploads-directory` now defaults to `${java.io.tmpdir}/uploads` (the reason being that some application might not have the permissions to write to the current working directory)
