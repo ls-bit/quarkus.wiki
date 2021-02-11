@@ -2,7 +2,7 @@
 
 The goal `native-image` of `quarkus-maven-plugin` had long been deprecated and the plugin had been logging a warning since `1.11.1.Final`.
 
-It has finally now been removed in 1.13. Please remove the plugin execution from your `pom.xml` and simply add the following property to your native profile:
+It has now finally been removed in 1.13. Please remove the plugin execution from your `pom.xml` and simply add the following property to your native profile:
 
 ```xml
 <properties>
