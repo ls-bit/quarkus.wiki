@@ -1,8 +1,8 @@
 ## Log min-level
 
-If you are using DEBUG or TRACE log levels, we made an important change in our logging layer: a new build-time `min-level` configuration property was introduced that sets the minimum log level you will be able to use at runtime.
+If you are using TRACE (or DEBUG too if using 1.11.0.Final or 1.11.1.Final - changed in 1.11.2.Final) log level, we made an important change in our logging layer: a new build-time `min-level` configuration property was introduced that sets the minimum log level you will be able to use at runtime.
 
-So if you are logging at DEBUG level for some loggers, setting `min-level` to DEBUG (or TRACE) is required.
+So if you are logging at TRACE level for some loggers, setting `min-level` to TRACE is required.
 
 ## Non application endpoints moved to `/q/` namespace
 
