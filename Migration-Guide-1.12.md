@@ -68,3 +68,7 @@ A couple of the default file upload settings have changed.
 ## Version of distroless image
 
 If you are using the distroless image, please not that it now has an immutable version so you might have to update your Dockerfiles to use: `quay.io/quarkus/quarkus-distroless-image:1.0` instead of `quay.io/quarkus/quarkus-distroless-image:20.3-java11`.
+
+## RestClient Exceptions
+
+If you are using `quarkus-rest-client` then please be aware that MP REST Client or JAX-RS Client invocation exceptions will no longer have JAX-RS `Response` available by default to avoid leaking some potentially sensitive downstream endpoint data such as cookies. You can set `resteasy.original.webapplicationexception.behavior=true` if you need to access the exception `Response`.
