@@ -5,14 +5,17 @@ Fast-jar is a new Quarkus application packaging format that is faster to boot, c
 ### Starting the application
 
 The biggest change here is that to start your Quarkus application, you should now use:
+
 ```bash
 java -jar target/quarkus-app/quarkus-run.jar
 ```
+
 (instead of using the versioned `-runner` jar)
 
 This change will concern all your applications as soon as you have upgraded them to 1.12.
 
 For those who want to stick to the legacy jar packaging, they can go back to the previous behavior by adding the following property to the `application.properties`:
+
 ```properties
 quarkus.package.type=legacy-jar
 ```
@@ -20,10 +23,12 @@ quarkus.package.type=legacy-jar
 ### Dockerfiles
 
 For existing applications, you have two Dockerfiles:
+
 - `Dockerfile.jvm`: this is the one for the `legacy-jar` packaging
 - `Dockerfile.fast-jar`: this is the one for `fast-jar` packaging (so the new default)
 
 For newly generated applications, the situation is a bit different:
+
 - `Dockerfile.jvm`: this is the one for the `fast-jar` packaging (so the new default)
 - `Dockerfile.legacy-jar`: this is the one for `legacy-jar`
 
@@ -32,6 +37,7 @@ Note that if you want all your applications to be consistent, you can just updat
 ## Quarkus Maven Plugin
 
 We cleaned up a few things in the Quarkus Maven Plugin. Make sure the `quarkus-maven-plugin` section of the `pom.xml` of your project looks like:
+
 ```xml
 <plugin>
   <groupId>io.quarkus</groupId>
