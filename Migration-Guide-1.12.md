@@ -56,6 +56,23 @@ We cleaned up a few things in the Quarkus Maven Plugin. Make sure the `quarkus-m
 </plugin>
 ```
 
+## Mutiny 
+
+Mutiny has deprecated a few APIs. The deprecated APIs are still available and would work, but are planned for removal. 
+
+Changed APIs are:
+
+* `multi.collectItems()` -> `multi.collect()`
+* `multi.groupItems()` -> `multi.group()`
+* `multi.transform().first/test/filter` -> `multi.select()` and `multi.skip()`
+* `multi.transform().toHotStream()` -> `multi.toHotStream()`
+
+Mutiny removes two methods (deprecated for 11 months):
+
+* `uni.subscribeOn` -> `uni.runSubscriptionOn()`
+* `multi.subscribeOn` -> `multi.runSubscriptionOn()`
+
+
 ## Mailer
 
 * The `MailTemplateInstance` now returns a `Uni<Void>` instead of `CompletionStage<Void>`. To convert a `Uni` to a `CompletionStage`, call `.subscribeAsCompletionStage()`.
