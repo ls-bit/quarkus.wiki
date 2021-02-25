@@ -14,6 +14,8 @@ java -jar target/quarkus-app/quarkus-run.jar
 
 This change will concern all your applications as soon as you have upgraded them to 1.12.
 
+When deploying your application, make sure to deploy the entire `quarkus-app` directory.
+
 For those who want to stick to the legacy jar packaging, they can go back to the previous behavior by adding the following property to the `application.properties`:
 
 ```properties
