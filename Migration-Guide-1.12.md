@@ -68,8 +68,9 @@ Changed APIs are:
 
 * `multi.collectItems()` -> `multi.collect()`
 * `multi.groupItems()` -> `multi.group()`
-* `multi.transform().first/test/filter` -> `multi.select()` and `multi.skip()`
+* `multi.transform().byTakingFirstItems(long)/byTestingItemsWith()/byFilteringItemsWith()` -> `multi.select().first(long)`, `multi.select().when(Function<T, Uni<?>>)`, `multi.select().where(Predicate<T>)`
 * `multi.transform().toHotStream()` -> `multi.toHotStream()`
+* `multi.transform().bySkippingFirstItems(long)` -> `multi.skip().first(long)`
 
 Mutiny removes two methods (deprecated for 11 months):
 
