@@ -18,7 +18,7 @@ Disable the Quarkus non-application endpoints by setting the non-application end
 
 You can customize the root used for non-application endpoints by setting `quarkus.http.non-application-root-path` to an alternative path. 
 
-As of 1.11.5, leading slashes in configured paths are significant. Please see [Path resolution in Quarkus](https://quarkus.io/blog/path-resolution-in-quarkus/) for more details and examples.
+As of 1.11.5.Final, leading slashes in configured paths are significant. Please see [Path resolution in Quarkus](https://quarkus.io/blog/path-resolution-in-quarkus/) for more details and examples.
 
 ## Jackson
 
