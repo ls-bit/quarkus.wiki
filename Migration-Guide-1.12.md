@@ -93,6 +93,21 @@ A couple of the default file upload settings have changed.
 `quarkus.http.body.delete-uploaded-files-on-end` now defaults to `true` (the reason being that no uploaded files should be left over on the server by default).
 `quarkus.http.body.uploads-directory` now defaults to `${java.io.tmpdir}/uploads` (the reason being that some application might not have the permissions to write to the current working directory)
 
+
+[Path resolution for configurable endpoints](https://quarkus.io/blog/path-resolution-in-quarkus/) changed in this release.  
+
+By default, non-application endpoints, like health and metrics, are now grouped under `/q`.
+
+Convenience redirects from previous URLs to new namespaced URLs can be enabled and disabled by setting:  
+`quarkus.http.redirect-to-non-application-root-path=false`
+
+Disable the Quarkus non-application endpoints by setting the non-application endpoint root to be the same as the http root: 
+`quarkus.http.non-application-root-path=${quarkus.http.root-path}`
+
+You can customize the root used for non-application endpoints by setting `quarkus.http.non-application-root-path` to an alternative path. 
+
+As of 1.12.1.Final, leading slashes in configured paths are significant. Please see [Path resolution in Quarkus](https://quarkus.io/blog/path-resolution-in-quarkus/) for more details and examples.
+
 ## Rest Client Exceptions
 
 If you are using `quarkus-rest-client` then please be aware that MP REST Client or JAX-RS Client invocation exceptions will no longer have JAX-RS `Response` available by default to avoid leaking some potentially sensitive downstream endpoint data such as cookies. You can set `resteasy.original.webapplicationexception.behavior=true` in `application.properties` if you need to access the exception `Response`.
