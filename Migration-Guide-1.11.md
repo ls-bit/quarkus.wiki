@@ -4,16 +4,21 @@ If you are using TRACE (or DEBUG too if using 1.11.0.Final or 1.11.1.Final - cha
 
 So if you are logging at TRACE level for some loggers, setting `min-level` to TRACE is required.
 
-## Non application endpoints moved to `/q/` namespace
+## Non-application endpoints moved to their own namespace
 
-Quarkus exposes some technical endpoints that are not part of your application (for example, the Health endpoints).
+[Path resolution for configurable endpoints](https://quarkus.io/blog/path-resolution-in-quarkus/) changed in this release. This transition was a little rough. There are some differences in behavior between 1.11.0.Final, when this was introduced, and 1.11.5.Final, when issues were resolved. 
 
-To avoid conflicts with your application endpoints, they have all been moved to the `/q/` namespace (which is configurable).
-Redirects have been added to redirect the old URL to the new ones.
+By default, non-application endpoints, like health and metrics, are now grouped under `/q`.
 
-Retaining the previous behavior can be achieved by setting `quarkus.http.non-application-root-path` to `/` and `quarkus.http.redirect-to-non-application-root-path` to `false`.
+Convenience redirects from previous URLs to new namespaced URLs can be enabled and disabled by setting:  
+`quarkus.http.redirect-to-non-application-root-path=false`
 
-The default '/q' endpoint root can be customized by setting `quarkus.http.non-application-root-path` to an alternative path.
+Disable the Quarkus non-application endpoints by setting the non-application endpoint root to be the same as the http root: 
+`quarkus.http.non-application-root-path=${quarkus.http.root-path}`
+
+You can customize the root used for non-application endpoints by setting `quarkus.http.non-application-root-path` to an alternative path. 
+
+As of 1.11.5, leading slashes in configured paths are significant. Please see [Path resolution in Quarkus](https://quarkus.io/blog/path-resolution-in-quarkus/) for more details and examples.
 
 ## Jackson
 
