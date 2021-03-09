@@ -116,3 +116,12 @@ Please see https://docs.jboss.org/resteasy/docs/4.5.9.Final/userguide/html/Excep
 ## Version of distroless image
 
 If you are using the distroless image, please note that it now has an immutable version so you might have to update your Dockerfiles to use: `quay.io/quarkus/quarkus-distroless-image:1.0` instead of `quay.io/quarkus/quarkus-distroless-image:20.3-java11`.
+
+
+## Kafka Health Check
+
+Readiness health checks for _incoming_ Kafka channel may report _DOWN_ if they are consumed lazily (like using SSE). To avoid this, disable the readiness health check:
+
+```
+mp.messaging.incoming.your-topic.health-readiness-enabled=false
+```
