@@ -35,3 +35,14 @@ As a replacement, add `quarkus.package.type=uber-jar` to your `application.prope
 ## New methods signatures in `AuthenticationRequest`
 
 New methods signatures have been added to the `AuthenticationRequest` interface to allow transportation of additional context information with the request such as context path, HTTP header or query parameter values. If you were implementing this interface before, you can now extend `BaseAuthenticationRequest` in 1.13 without having to implement the new methods.
+
+## Kafka
+
+Kafka `group.id` now defaults to application name (as configured by `quarkus.application.name`).
+Only if the application name isn't set, a random string is used.
+
+Automatic generation of a random string is merely a development convenience.
+You shouldn't rely on it in production.
+
+If you require application instances to have a unique Kafka `group.id`, you should ensure that explicitly.
+For example, you can set the `KAFKA_GROUP_ID` environment variable.
