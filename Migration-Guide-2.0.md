@@ -39,3 +39,7 @@ The deprecated annotations from the `io.quarkus.qute.api` package were removed. 
 Checked templates require type-safe expressions by default, i.e. expressions that can be validated at build time. It's possible to use `@CheckedTemplate(requireTypeSafeExpressions = false)` to relax this requirement.
 
 Multiple ``NamespaceResolver`` instances can be registered for the same namespace provided that each declares a different priority.
+
+## Quartz
+
+The deprecated `quarkus.quartz.force-start` property was removed. Use `quarkus.quartz.start-mode=forced` instead.
