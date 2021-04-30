@@ -25,3 +25,11 @@ The value `app.quarkus.io/vcs-url` is no longer converted to an `http` url and w
 
 Services that are exposing http ports are now automatically mapped to port `80`. The change makes the generated `Service` easier to consume by external tools, or services as knowledge of the actual container port is no longer needed by consumers.
 This may affect services that were using the service dns name and container port combination to communicate with each other.
+
+## Qute
+
+The deprecated annotations from the `io.quarkus.qute.api` package were removed. All occurrences of `@io.quarkus.qute.api.CheckedTemplate` should be replaced with `@io.quarkus.qute.CheckedTemplate` and occurrences of `@io.quarkus.qute.api.ResourcePath` should be replaced with `@io.quarkus.qute.Location`.
+
+Checked templates require type-safe expressions by default, i.e. expressions that can be validated at build time. It's possible to use `@CheckedTemplate(requireTypeSafeExpressions = false)` to relax this requirement.
+
+Multiple ``NamespaceResolver`` instances can be registered for the same namespace provided that each declares a different priority.
