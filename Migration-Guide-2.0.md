@@ -26,6 +26,12 @@ The value `app.quarkus.io/vcs-url` is no longer converted to an `http` url and w
 Services that are exposing http ports are now automatically mapped to port `80`. The change makes the generated `Service` easier to consume by external tools, or services as knowledge of the actual container port is no longer needed by consumers.
 This may affect services that were using the service dns name and container port combination to communicate with each other.
 
+## gRPC
+
+The `io.quarkus.grpc.runtime.annotations.GrpcService` annotation was renamed to `io.quarkus.grpc.GrpcClient`. Furthermore, the `@GrpcClient.value()` is optional and the service name can be derived from the annotated element.
+
+Users are also encouraged to use the `@io.quarkus.grpc.GrpcService` CDI stereotype to mark a gRPC service class (instead of `@javax.inject.Singleton`).
+
 ## Qute
 
 The deprecated annotations from the `io.quarkus.qute.api` package were removed. All occurrences of `@io.quarkus.qute.api.CheckedTemplate` should be replaced with `@io.quarkus.qute.CheckedTemplate` and occurrences of `@io.quarkus.qute.api.ResourcePath` should be replaced with `@io.quarkus.qute.Location`.
