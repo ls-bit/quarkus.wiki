@@ -22,3 +22,4 @@ An ADR can have the following states:
 == ADR
 
 * https://github.com/quarkusio/quarkus/wiki/%5B000%5D-template[000 - ADR template]
+* https://github.com/quarkusio/quarkus/wiki/%5B001%5D--HTTP-Client-in-Quarkus-Core-Extensions[001 - HTTP Client in Quarkus Core Extensions]
