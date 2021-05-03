@@ -20,3 +20,5 @@ An ADR can have the following states:
 **IMPORTANT:** Once _accepted_, and ADR is immutable. Only its status can be updated. 
 
 == ADR
+
+* https://github.com/quarkusio/quarkus/wiki/000-template[000 - ADR template]
