@@ -3,7 +3,7 @@
 
 ## Context
 
-Multiple Quarkus extensions need to integrate with a remote HTTP API. For example, the Vault extension relies on the (API exposed by Vault)[https://www.vaultproject.io/api]. Another example is the OIDC extension that orchestrates a series of HTTP-based interactions between the application and an OIDC server.
+Multiple Quarkus extensions need to integrate with a remote HTTP API. For example, the Vault extension relies on the https://www.vaultproject.io/api[API exposed by Vault]. Another example is the OIDC extension that orchestrates a series of HTTP-based interactions between the application and an OIDC server.
 
 Many extensions use various HTTP clients. It creates confusion and also induces a non-negligible cost when compiling to native. Also, most of these client needs tweaks to work correctly in native leading to complexity. Finally, most of these clients do not offer non-blocking APIs or use separate thread pools. Both avoid using the reactive engine of Quarkus.
 
