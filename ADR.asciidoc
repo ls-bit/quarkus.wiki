@@ -1,5 +1,3 @@
-= ADR
-
 https://adr.github.io/[ADR] stands _Architectural Decision Records_  and is a way to capture architectural decisions over time. 
 This page lists the ADR for the Quarkus _Core_ project.
 
