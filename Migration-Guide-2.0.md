@@ -42,4 +42,6 @@ Multiple ``NamespaceResolver`` instances can be registered for the same namespac
 
 ## Quartz
 
-The deprecated `quarkus.quartz.force-start` property was removed. Use `quarkus.quartz.start-mode=forced` instead.
+The deprecated property `quarkus.quartz.force-start` was removed. Use `quarkus.quartz.start-mode=forced` instead.
+
+The deprecated config value `StoreType.DB` was removed. `quarkus.quartz.store-type=db` should be replaced with `quarkus.quartz.store-type=jdbc-cmt`.
