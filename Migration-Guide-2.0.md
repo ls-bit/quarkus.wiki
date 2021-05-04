@@ -30,7 +30,7 @@ This may affect services that were using the service dns name and container port
 
 The `io.quarkus.grpc.runtime.annotations.GrpcService` annotation was renamed to `io.quarkus.grpc.GrpcClient`. Furthermore, the `@GrpcClient.value()` is optional and the service name can be derived from the annotated element.
 
-Users are also encouraged to use the `@io.quarkus.grpc.GrpcService` annotation to mark a gRPC service class (instead of `@javax.inject.Singleton`).
+gRPC service classes now have to be annotated with `@io.quarkus.grpc.GrpcService` instead of `@javax.inject.Singleton`.
 
 ## Qute
 
