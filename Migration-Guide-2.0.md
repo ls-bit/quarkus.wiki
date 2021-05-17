@@ -6,7 +6,7 @@ JDK 8 is not supported anymore.
 
 ## SmallRye JWT
 
-`smallrye.jwt.sign.key-location` has been renamed to `smallrye.jwt.sign.key.location`.
+`smallrye.jwt.sign.key-location` has been renamed to `smallrye.jwt.sign.key.location` and `smallrye.jwt.encrypt.key-location` - to `smallrye.jwt.encrypt.key.location`.
 
 ## Avro
 Avro has been integrated with the Quarkus code generation mechanism. To use it with Maven, make sure you have the `generate-code` 
@@ -45,3 +45,7 @@ Multiple ``NamespaceResolver`` instances can be registered for the same namespac
 The deprecated property `quarkus.quartz.force-start` was removed. Use `quarkus.quartz.start-mode=forced` instead.
 
 The deprecated config value `StoreType.DB` was removed. `quarkus.quartz.store-type=db` should be replaced with `quarkus.quartz.store-type=jdbc-cmt`.
+
+## Keycloak Authorization
+
+Anonymous requests to public resources with no matching Keycloak Authorization policies will now correctly return HTTP `200` status as opposed to `401`. Adding `DISABLED` Keycloak Authorization policies in such cases is no longer necessary.
