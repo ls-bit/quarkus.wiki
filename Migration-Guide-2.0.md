@@ -52,6 +52,8 @@ Anonymous requests to public resources with no matching Keycloak Authorization p
 
 ## Deprecation Removals
 
+In 2.0, we removed some features that were deprecated for a while.
+
 ### Legacy Redirect for non-application endpoints such as `/health`
 
 When we introduced the new `/q` mounting point for `/health`, `/metrics`, and other non-application endpoints,
