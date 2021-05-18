@@ -55,4 +55,6 @@ Anonymous requests to public resources with no matching Keycloak Authorization p
 When we introduced the new `/q` mounting point for `/health`, `/metrics`, and other non-application endpoints,
 the `quarkus.http.redirect-to-non-application-root-path` configuration property was provided to revert back to the previous behavior of not prefixing them with `/q`.
 
-The property was deprecated, and is now removed.
+The property was deprecated and is now removed.
+
+It is possible to achieve the previous behavior by explicitly setting endpoints to be absolute instead of relative. For instance, the Health endpoint can be forced to be available at `/health` instead of `/q/health` by setting `quarkus.smallrye-health.root-path=/health`.
