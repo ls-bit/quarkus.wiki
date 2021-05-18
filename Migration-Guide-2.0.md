@@ -50,7 +50,9 @@ The deprecated config value `StoreType.DB` was removed. `quarkus.quartz.store-ty
 
 Anonymous requests to public resources with no matching Keycloak Authorization policies will now correctly return HTTP `200` status as opposed to `401`. Adding `DISABLED` Keycloak Authorization policies in such cases is no longer necessary.
 
-## Legacy Redirect for non-application endpoints such as `/health`
+## Deprecation Removals
+
+### Legacy Redirect for non-application endpoints such as `/health`
 
 When we introduced the new `/q` mounting point for `/health`, `/metrics`, and other non-application endpoints,
 the `quarkus.http.redirect-to-non-application-root-path` configuration property was provided to revert back to the previous behavior of not prefixing them with `/q`.
