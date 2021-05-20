@@ -60,3 +60,7 @@ the `quarkus.http.redirect-to-non-application-root-path` configuration property 
 The property was deprecated and is now removed.
 
 It is possible to achieve the previous behavior by explicitly setting endpoints to be absolute instead of relative. For instance, the Health endpoint can be forced to be available at `/health` instead of `/q/health` by setting `quarkus.smallrye-health.root-path=/health`.
+
+## Container Image JIB
+
+As of Quarkus 2.0, when `quarkus.container-image.username` and `quarkus.container-image.password` Quarkus no longer uses credentials from other locations (like the docker config on the file system) 
