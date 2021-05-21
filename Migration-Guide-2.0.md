@@ -26,6 +26,12 @@ The value `app.quarkus.io/vcs-url` is no longer converted to an `http` url and w
 Services that are exposing http ports are now automatically mapped to port `80`. The change makes the generated `Service` easier to consume by external tools, or services as knowledge of the actual container port is no longer needed by consumers.
 This may affect services that were using the service dns name and container port combination to communicate with each other.
 
+### Kubernetes Client
+
+The Kubernetes Client has been upgraded to 5.4, which contains some breaking changes.
+
+Please refer to [the release notes](https://github.com/fabric8io/kubernetes-client/releases/tag/v5.4.0) for more details.
+
 ## gRPC
 
 The `io.quarkus.grpc.runtime.annotations.GrpcService` annotation was renamed to `io.quarkus.grpc.GrpcClient`. Furthermore, the `@GrpcClient.value()` is optional and the service name can be derived from the annotated element.
