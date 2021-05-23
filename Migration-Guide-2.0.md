@@ -73,3 +73,9 @@ It is possible to achieve the previous behavior by explicitly setting endpoints 
 ## Container Image JIB
 
 As of Quarkus 2.0, when `quarkus.container-image.username` and `quarkus.container-image.password` Quarkus no longer uses credentials from other locations (like the docker config on the file system) 
+
+## Databases
+
+## Reactive Datasources
+
+The configuration property `datasource.reactive.max-size` is now applied to the whole pool. In previous versions there was a Pool for each thread, leading to applying a separate max limit to each pool in each thread. There is a single Pool shared among all threads now, which is more intuitive to use and configure.
