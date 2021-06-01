@@ -7,6 +7,10 @@ JDK 8 is not supported anymore.
 ## SmallRye Config
 Quarkus `@ConfigProperties` has been deprecated in favour of SmallRye Config `@ConfigMapping`. Please, refer to the [Mapping Configuration to Objects](https://quarkus.io/version/main/guides/config-mappings).
 
+## YAML Configuration
+
+Mapping of YAML Configuration to complex objects has been removed from `io.quarkus.arc.config.ConfigProperties`. Please use a safer `io.smallrye.config.ConfigMapping` instead which is a safer alternative.
+
 ## SmallRye JWT
 
 `smallrye.jwt.sign.key-location` has been renamed to `smallrye.jwt.sign.key.location` and `smallrye.jwt.encrypt.key-location` - to `smallrye.jwt.encrypt.key.location`.
