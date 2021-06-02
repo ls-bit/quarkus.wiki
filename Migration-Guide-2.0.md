@@ -85,3 +85,15 @@ As of Quarkus 2.0, when `quarkus.container-image.username` and `quarkus.containe
 ## Reactive Datasources
 
 The configuration property `datasource.reactive.max-size` is now applied to the whole pool. In previous versions there was a Pool for each thread, leading to applying a separate max limit to each pool in each thread. There is a single Pool shared among all threads now, which is more intuitive to use and configure.
+
+## Vert.x
+
+Quarkus 2.0 uses Vert.x 4.0. If your application relies on Vert.x APIs, check the [Vert.x migration guide](https://vert-x3.github.io/vertx-4-migration-guide/index.html)
+
+## Reactive Routes
+
+The enum of the HTTP _verb_ to configure the `methods` attribute of a `Route` has been moved to `io.quarkus.vertx.web.Route.HttpMethod`.
+
+## Vert.x JSON support
+
+In Quarkus 2.0, Vert.x uses the Jackson Mapper managed by Quarkus. Thus, instead of configuring the JSON object mappers on the `Json` class, customize the Jackson Mapper following the instructions from https://quarkus.io/guides/rest-json#configuring-json-support. 
