@@ -14,9 +14,9 @@ Discussions about the release planning in relation to the Quarkus Platform are t
 
 :warning: July 14th is a National holiday in France so the Final will be released on Thursday instead of Wednesday as I usually do it.
 
-- Core CR1 on July 7th
-- Core Final on July 15th
-- Full Platform release (and official announcement) on July 22th
+- Core CR1 on July 15th
+- Core Final on July 22th
+- Full Platform release (and official announcement) on July 29th
 
 ## 2.0
 
