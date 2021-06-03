@@ -43,7 +43,7 @@ The value `app.quarkus.io/vcs-url` is no longer converted to an `http` url and w
 Services that are exposing http ports are now automatically mapped to port `80`. The change makes the generated `Service` easier to consume by external tools, or services as knowledge of the actual container port is no longer needed by consumers.
 This may affect services that were using the service dns name and container port combination to communicate with each other.
 
-### Kubernetes Client
+## Kubernetes Client
 
 The Kubernetes Client has been upgraded to 5.4, which contains some breaking changes.
 
@@ -96,11 +96,11 @@ The configuration property `datasource.reactive.max-size` is now applied to the 
 
 ## Vert.x
 
-Quarkus 2.0 uses Vert.x 4.0. If your application relies on Vert.x APIs, check the [Vert.x migration guide](https://vert-x3.github.io/vertx-4-migration-guide/index.html)
+Quarkus 2.0 uses Vert.x 4.0. If your application relies on Vert.x APIs, check the [Vert.x migration guide](https://vert-x3.github.io/vertx-4-migration-guide/index.html).
 
 ### Reactive Routes
 
-The enum of the HTTP _verb_ to configure the `methods` attribute of a `Route` has been moved to `io.quarkus.vertx.web.Route.HttpMethod`.
+The enum of the HTTP _verb_ to configure the `methods` attribute of a `@Route` has been moved to `io.quarkus.vertx.web.Route.HttpMethod`.
 
 ### Vert.x JSON support
 
