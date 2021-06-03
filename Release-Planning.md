@@ -12,7 +12,7 @@ Discussions about the release planning in relation to the Quarkus Platform are t
 
 ## 2.1 (Proposal)
 
-:warning: July 14th is a National holiday in France so the Final will be released on Thursday instead of Wednesday as I usually do it.
+:warning: July 14th is a National holiday in France so the CR1/Final will be released on Thursday instead of Wednesday as I usually do it.
 
 - Core CR1 on July 15th
 - Core Final on July 22th
