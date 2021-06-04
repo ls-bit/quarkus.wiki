@@ -105,3 +105,7 @@ The enum of the HTTP _verb_ to configure the `methods` attribute of a `@Route` h
 ### Vert.x JSON support
 
 In Quarkus 2.0, Vert.x uses the Jackson Mapper managed by Quarkus. Thus, instead of configuring the JSON object mappers on the `Json` class, customize the Jackson Mapper following the instructions from https://quarkus.io/guides/rest-json#configuring-json-support. 
+
+## Neo4j
+
+The `quarkus.neo4j.pool.metrics-enabled` property that enables Neo4j metrics was renamed to `quarkus.neo4j.pool.metrics.enabled` to make the naming more consistent with similar properties in other extensions.
