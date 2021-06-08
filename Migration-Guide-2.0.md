@@ -109,3 +109,17 @@ In Quarkus 2.0, Vert.x uses the Jackson Mapper managed by Quarkus. Thus, instead
 ## Neo4j
 
 The `quarkus.neo4j.pool.metrics-enabled` property that enables Neo4j metrics was renamed to `quarkus.neo4j.pool.metrics.enabled` to make the naming more consistent with similar properties in other extensions.
+
+## Kafka
+
+Accessing the default configuration of the Kafka broker must use the `@Identifier` annotation, instead of `@Named`:
+
+```java
+@ApplicationScoped
+public class KafkaProviders {
+
+    @Inject
+    @Identifier("default-kafka-broker") // was @Named before
+    Map<String, Object> config;
+}
+```
