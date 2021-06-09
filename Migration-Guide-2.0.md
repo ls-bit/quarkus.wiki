@@ -19,8 +19,6 @@ Quarkus `@ConfigProperties` has been deprecated in favour of SmallRye Config `@C
 
 Mapping of YAML Configuration to complex objects has been removed from `io.quarkus.arc.config.ConfigProperties`. Please use `io.smallrye.config.ConfigMapping` instead which is a safer alternative.
 
-`Jordy Versmissen`'s help with explaining the possible side-effects of this no longer existing feature is appreciated.
-
 ## SmallRye JWT
 
 `smallrye.jwt.sign.key-location` has been renamed to `smallrye.jwt.sign.key.location` and `smallrye.jwt.encrypt.key-location` - to `smallrye.jwt.encrypt.key.location`.
