@@ -121,3 +121,19 @@ public class KafkaProviders {
     Map<String, Object> config;
 }
 ```
+
+## MongoDB
+
+The old `io.quarkus.mongodb.runtime.MongoClientName` annotation that has been deprecated five release ago is now removed, please use `io.quarkus.mongodb.MongoClientName` instead.
+
+## Reactive MongoDB with Panache
+
+The `persist()`, `update()` and `persistOrUpdate()` methods now return an `Uni<T extends PanacheMongoEntityBase>` instead of an `Uni<Void>` to allow chainning the methods. The same has been done for the Kotlin variant as well.
+
+## Hibernate ORM with Panache
+
+The `getEntityManager()` and the `flush()` methods of `PanacheEntityBase` are now static methods. The same has been done for the Kotlin variant, those methods are now in the PanacheEntityBase companion object.
+
+## Hibernate reactive with Panache
+
+The `persist()` and `persistAndFlush()` methods now return an `Uni<T extends PanacheEntityBase>` instead of an `Uni<Void>` to allow chainning the methods.
