@@ -30,6 +30,12 @@ For Gradle no specific task is required.
 
 This replaces the need to use Avro plugin, such as the `avro-maven-plugin`, for projects that use Avro.
 
+## Apicurio Registry + Avro
+A new extension for Apicurio Registry 2.x client libraries for Avro is present: `quarkus-apicurio-registry-avro`.
+If you use Apicurio Registry 2.x client libraries for Avro, you have to use this extension now (otherwise application build will fail).
+
+Support for Apicurio Registry 1.x client libraries for Avro, as well as Confluent Schema Registry libraries for Avro, is not affected.
+
 ## Kubernetes / Openshift
 
 ### VCS annotations
