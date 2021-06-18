@@ -128,6 +128,10 @@ public class KafkaProviders {
 }
 ```
 
+The `KafkaClientService.getProducer()` method no longer returns `org.apache.kafka.clients.producer.Producer`.
+Instead, it returns `io.smallrye.reactive.messaging.kafka.KafkaProducer`, which exposes the most common producer methods with a `Uni`-based interface.
+The underlying reason is that the Kafka connector in SmallRye Reactive Messaging now sends all records to the Kafka broker on an extra thread, to guarantee fully non-blocking behavior.
+
 ## MongoDB
 
 The old `io.quarkus.mongodb.runtime.MongoClientName` annotation that has been deprecated five release ago is now removed, please use `io.quarkus.mongodb.MongoClientName` instead.
