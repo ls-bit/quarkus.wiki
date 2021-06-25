@@ -147,3 +147,19 @@ The `getEntityManager()` and the `flush()` methods of `PanacheEntityBase` are no
 ## Hibernate reactive with Panache
 
 The `persist()` and `persistAndFlush()` methods now return an `Uni<T extends PanacheEntityBase>` instead of an `Uni<Void>` to allow chainning the methods.
+
+## OpenTracing JDBC instrumentation
+
+In Quarkus 2.0, we updated the version of the OpenTracing JDBC driver to a version that uses dynamic proxies, so not compatible by default with native image.
+
+So, if you're using the OpenTracing JDBC driver to instrument JDBC calls, **and deploys your application as a native image**, the easiest way to make it work is to downgrade to version 0.2.4 inside your `pom.xml`:
+
+```xml
+<dependency>
+      <groupId>io.opentracing.contrib</groupId>
+     <artifactId>opentracing-jdbc</artifactId>
+     <version>0.2.4</version>
+</dependency>
+```
+
+You can also try to register the dynamic proxy usage for native image, see the details in the following issue: https://github.com/quarkusio/quarkus/issues/18033
