@@ -4,6 +4,11 @@ The minimal JDK version supported by Quarkus 2.0 is JDK 11.
 
 JDK 8 is not supported anymore.
 
+## Maven 3.8
+
+Maven 3.8.1 is the new minimum Maven version.
+It fixes an important CVE so, in any case, it is highly recommended to upgrade to it.
+
 ## Jandex upgrade
 
 We fixed some issues related to the Jandex indexer.
