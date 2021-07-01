@@ -4,13 +4,13 @@ Discussions about the release planning in relation to the Quarkus Platform are t
 
 **Everything that needs to be in a release needs to be merged the day before the release date.**
 
-## 2.2 - Hardening release (Proposal)
+## 2.2 - Hardening release
 
 - Core CR1 on August 18th
 - Core Final on August 25th
 - Full Platform release (and official announcement) on August 31st
 
-## 2.1 (Proposal)
+## 2.1
 
 :warning: July 14th is a National holiday in France so the CR1/Final will be released on Thursday instead of Wednesday as I usually do it.
 
