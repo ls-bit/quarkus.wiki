@@ -121,6 +121,9 @@ The `quarkus.neo4j.pool.metrics-enabled` property that enables Neo4j metrics was
 
 ## Kafka
 
+
+### Accessing the configuration
+
 Accessing the default configuration of the Kafka broker must use the `@Identifier` annotation, instead of `@Named`:
 
 ```java
@@ -136,6 +139,11 @@ public class KafkaProviders {
 The `KafkaClientService.getProducer()` method no longer returns `org.apache.kafka.clients.producer.Producer`.
 Instead, it returns `io.smallrye.reactive.messaging.kafka.KafkaProducer`, which exposes the most common producer methods with a `Uni`-based interface.
 The underlying reason is that the Kafka connector in SmallRye Reactive Messaging now sends all records to the Kafka broker on an extra thread, to guarantee fully non-blocking behavior.
+
+### Dev Mode - Connecting to localhost:9092
+
+By default, the Kafka client was connecting to localhost:9092 if the broker location was not configured. 
+In 2.0, Dev Services will start a broker and connect to this one. If you need to connect to a broker running on localhost:9092, you need to set `kafka.bootstrap.servers=localhost:9092`.
 
 ## MongoDB
 
