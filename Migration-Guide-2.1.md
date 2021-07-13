@@ -1,4 +1,6 @@
-### OpenShift - Java command and arguments mapping
+## OpenShift
+
+### Java command and arguments mapping
 
 When deploying a Quarkus application into OpenShift, by default the container configuration to run the application looked like:
 
