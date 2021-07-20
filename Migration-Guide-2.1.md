@@ -1,3 +1,16 @@
+## Config
+The `@WithName` annotation for `@ConfigMapping` now correctly used the name as is to map the configuration name and not a transformed version. Example:
+
+```java
+@ConfigMapping
+interface Server {
+ @WithName("theHost")
+ String server();
+}
+```
+
+In Quarkus `2.x`, the `theHost` name would map to the `the-host` configuration. Starting with Quarkus `2.1` it now maps with the exact name of `theHost`.
+
 ## OpenShift
 
 ### Java command and arguments mapping
