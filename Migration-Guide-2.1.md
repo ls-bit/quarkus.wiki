@@ -1,3 +1,11 @@
+## Panache split packages
+
+To avoid split packages:
+
+* `ProjectedFieldName` has been moved from `io.quarkus.hibernate.orm.panache` to `io.quarkus.hibernate.orm.panache.common`.
+
+The original, now deprecated, classes haven been kept in 2.1 and will be removed in 2.2.
+
 ## Config
 The `@WithName` annotation for `@ConfigMapping` now correctly used the name as is to map the configuration name and not a transformed version. Example:
 
