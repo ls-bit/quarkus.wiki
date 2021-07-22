@@ -1,8 +1,19 @@
-## Panache split packages
+## Hibernate with Panache split packages
 
 To avoid split packages:
 
 * `ProjectedFieldName` has been moved from `io.quarkus.hibernate.orm.panache` to `io.quarkus.hibernate.orm.panache.common`.
+
+The original, now deprecated, classes haven been kept in 2.1 and will be removed in 2.2.
+
+## MongoDB with Panache split packages
+
+To avoid split packages:
+
+* `MongoEntity` has been moved from `io.quarkus.mongodb.panache` to `io.quarkus.mongodb.panache.common`.
+* `ProjectionFor` has been moved from `io.quarkus.mongodb.panache` to `io.quarkus.mongodb.panache.common`.
+* `PanacheUpdate` has been moved from `io.quarkus.mongodb.panache` to `io.quarkus.mongodb.panache.common`.
+* `ReactivePanacheUpdate` has been moved from `io.quarkus.mongodb.panache.reactive` to `io.quarkus.mongodb.panache.common.reactive`.
 
 The original, now deprecated, classes haven been kept in 2.1 and will be removed in 2.2.
 
