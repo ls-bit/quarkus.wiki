@@ -104,7 +104,7 @@ the `endpoints` declaration.
 
 ## Container Image JIB
 
-As of Quarkus 2.0, when `quarkus.container-image.username` and `quarkus.container-image.password` Quarkus no longer uses credentials from other locations (like the docker config on the file system) 
+As of Quarkus 2.0, when the `quarkus.container-image.username` and `quarkus.container-image.password` properties are set, credentials from other locations (like the docker config on the file system) will be ignored
 
 ## Databases
 
