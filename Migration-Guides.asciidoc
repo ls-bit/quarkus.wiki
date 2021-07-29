@@ -1,4 +1,5 @@
- * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-2.1[main, will be 2.1]
+ * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-2.2[main, will be 2.2]
+ * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-2.1[2.1] - released on Jul 29th 2021
  * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-2.0[2.0] - released on Jun 30th 2021
  * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-1.13[1.13] - released on Mar 30th 2021
  * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-1.12[1.12] - released on Feb 23rd 2021
