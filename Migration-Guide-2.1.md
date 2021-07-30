@@ -86,3 +86,5 @@ In the Quarkus 2.1.0.Final release the `io.quarkus:quarkus-universe-bom` typical
 The platform member-specific BOMs above are actually fragments of the legacy `io.quarkus:quarkus-universe-bom` and so it doesn't matter in which order they are imported in applications. The main advantage is that instead of enforcing all the dependency version constraints from the Quarkus "universe" BOM, applications may import only those constraints that are actually relevant to them. You can read more about this change in [the blog post introducing this change](https://quarkus.io/blog/quarkus-2x-platform-quarkiverse-registry/).
 
 NOTE: that the Quarkus dev tools, including [code.quarkus.io](https://code.quarkus.io), will now be generating projects importing the BOMs that are relevant to the extensions selected for the project to be created.
+
+The `io.quarkus:quarkus-universe-bom` is still going to be released in the upcoming versions of the Quarkus platform in addition to the member-specific BOMs to give time for the existing applications to migrate to the new BOMs.
