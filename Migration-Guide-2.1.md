@@ -67,3 +67,22 @@ Now, users can use the `quarkus.openshift.arguments` property to append their cu
 Quarkus 2.1 updates SmallRye Fault Tolerance to version 5.2, which introduces a special mode, **not compatible** with the MicroProfile Fault Tolerance specification. In this mode, methods with fault tolerance annotations are automatically treated as non-blocking if they have an asynchronous return type (`CompletionStage` or `Uni`), even if they don't have any asynchronous annotation (`@Asynchronous`, `@Blocking`, `@NonBlocking`). If an annotation is present, it is of course still honored.
 
 Quarkus enables this non-compatible mode by default. If you need strict compatibility with MicroProfile Fault Tolerance, you can set `smallrye.faulttolerance.mp-compatibility=true`. For more information, see https://smallrye.io/docs/smallrye-fault-tolerance/5.2.1/usage/extra.html#_non_compatible_mode
+
+## Quarkus Universe BOM is deprecated
+
+In the Quarkus 2.1.0.Final release the `io.quarkus:quarkus-universe-bom` typically imported by Quarkus applications is deprecated in favor of the Quarkus platform member-specific BOMs:
+
+* io.quarkus.platform:quarkus-bom:2.1.0.Final
+* io.quarkus.platform:quarkus-optaplanner-bom:2.1.0.Final
+* io.quarkus.platform:quarkus-kogito-bom:2.1.0.Final
+* io.quarkus.platform:quarkus-qpid-jms-bom:2.1.0.Final
+* io.quarkus.platform:quarkus-cassandra-bom:2.1.0.Final
+* io.quarkus.platform:quarkus-camel-bom:2.1.0.Final
+* io.quarkus.platform:quarkus-hazelcast-client:2.1.0.Final
+* io.quarkus.platform:quarkus-debezium-bom:2.1.0.Final
+* io.quarkus.platform:quarkus-blaze-persistence-bom:2.1.0.Final
+* io.quarkus.platform:quarkus-google-cloud-services-bom:2.1.0.Final
+
+The platform member-specific BOMs above are actually fragments of the legacy `io.quarkus:quarkus-universe-bom` and so it doesn't matter in which order they are imported in applications. The main advantage is that instead of enforcing all the dependency version constraints from the Quarkus "universe" BOM, applications may import only those constraints that are actually relevant to them. You can read more about this change in [the blog post introducing this change](https://quarkus.io/blog/quarkus-2x-platform-quarkiverse-registry/).
+
+NOTE: that the Quarkus dev tools, including [code.quarkus.io](https://code.quarkus.io), will now be generating projects importing the BOMs that are relevant to the extensions selected for the project to be created.
