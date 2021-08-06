@@ -30,6 +30,14 @@ interface Server {
 
 In Quarkus `2.x`, the `theHost` name would map to the `the-host` configuration. Starting with Quarkus `2.1` it now maps with the exact name of `theHost`.
 
+## Hibernate Reactive
+
+Hibernate Reactive needs to run on the Vert.x eventloop. Running it on other threads has never been supported and would likely lead to subtle to identify problems caused by unintended concurrency, but it wasn't checked.
+
+Since Quarkus 2.1 there is an active guard protecting users from this mistake, so you'll see a runtime exception if you attemp to use it from the wrong thread.
+
+We strongly recommend trying to design Reactive applications to stick to the pure event loop as that is the most efficient and best performing solution for a reactive app. If this doesn't apply to you, please consider using the classic version of Hibernate ORM which is more suited for applications which are not running on the eventloop.
+
 ## OpenShift
 
 ### Java command and arguments mapping
