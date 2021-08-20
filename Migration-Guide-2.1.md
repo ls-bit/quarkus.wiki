@@ -75,7 +75,7 @@ Now, users can use the `quarkus.openshift.arguments` property to append their cu
 
 The Kubernetes Client has been upgraded to 5.6, which contains some minor breaking API changes.
 
-Please refer to the release notes of for version [5.6](https://github.com/fabric8io/kubernetes-client/releases/tag/v5.6.0) and [5.5](https://github.com/fabric8io/kubernetes-client/releases/tag/v5.5.0) for more details.
+Please refer to the release notes for versions [5.6](https://github.com/fabric8io/kubernetes-client/releases/tag/v5.6.0) and [5.5](https://github.com/fabric8io/kubernetes-client/releases/tag/v5.5.0) for more details.
 
 ## SmallRye Fault Tolerance
 
