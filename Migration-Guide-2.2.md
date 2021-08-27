@@ -1,3 +1,7 @@
+## SmallRye Config
+
+SmallRye Config `@ConfigMapping` can now only be used on interfaces. Using it on classes results in a build-time exception.
+
 ## Kubernetes Client
 
 The Kubernetes Client has been upgraded to 5.7, which contains some breaking changes.
