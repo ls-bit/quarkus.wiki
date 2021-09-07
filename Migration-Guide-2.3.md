@@ -1,3 +1,10 @@
+## Dev Mode Working Directory
+
+The working directory for dev mode has been changed from the build directory (`target/`) to the root of the project.
+This makes the execution of the tests with continuous testing consistent with the tests executed via Surefire.
+
+To restore the previous behavior, you can define `<workingDir>${project.build.directory}</workingDir>` in the Quarkus Maven plugin configuration.
+
 ## gRPC Server Interceptors
 Global gRPC server interceptors have to be annotated with `@io.quarkus.grpc.GlobalInterceptor` since 2.3.
 
