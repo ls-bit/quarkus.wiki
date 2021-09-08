@@ -30,3 +30,9 @@ class MyBean {
    }
 }
 ```
+
+## Deprecated methods in OIDC TokenStateManager
+
+`io.quarkus.oidc.TokenStateManager` has had its `String createTokenState(RoutingContext, OidcTenantConfig, AuthorizationCodeTokens)`, `AuthorizationCodeTokens getTokens(RoutingContext, OidcTenantConfig, String)` and `void deleteTokens(RoutingContext, OidcTenantConfig, String)` methods deprecated and these methods will be removed soon.
+
+Please use `Uni<String> createTokenState(RoutingContext, OidcTenantConfig, AuthorizationCodeTokens, CreateTokenStateRequestContext)`, `Uni<AuthorizationCodeTokens> getTokens(RoutingContext, OidcTenantConfig, String, GetTokensRequestContext)` and `Uni<Void> deleteTokens(RoutingContext, OidcTenantConfig, String, DeleteTokensRequestContext)` instead, where the request contexts can be used to run the blocking tasks.
