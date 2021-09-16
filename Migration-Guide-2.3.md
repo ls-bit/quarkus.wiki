@@ -39,7 +39,7 @@ Please use `Uni<String> createTokenState(RoutingContext, OidcTenantConfig, Autho
 
 ## Reactive Routes
 
-The extension artifact id was changed from `quarkus-vertx-web` to `quarkus-reactive-routes`, i.e. you need to add the following dependency in your `pom.xml`:
+The extension artifact id was changed from `quarkus-vertx-web` to `quarkus-reactive-routes`, i.e. you should add the following dependency in your `pom.xml`:
 
 ```
 <dependency>
@@ -48,3 +48,4 @@ The extension artifact id was changed from `quarkus-vertx-web` to `quarkus-react
 </dependency>
 ```
 
+NOTE: The original artifact `io.quarkus:quarkus-vertx-web` is automatically relocated to this new dependency. However, users are encouraged to update the dependency as soon as possible.
