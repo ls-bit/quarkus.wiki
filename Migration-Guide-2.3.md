@@ -49,3 +49,40 @@ The extension artifact id was changed from `quarkus-vertx-web` to `quarkus-react
 ```
 
 NOTE: The original artifact `io.quarkus:quarkus-vertx-web` is automatically relocated to this new dependency. However, users are encouraged to update the dependency as soon as possible.
+
+## New `@PersistenceUnitExtension` qualifier for `TenantResolver`/`TenantConnectionResolver`
+
+Multi-tenancy support in Hibernate ORM relies on user-provided `TenantResolver` beans, and optionally `TenantConnectionResolver` beans.
+
+Starting with Quarkus 2.3, you should always use the `@PersistenceUnitExtension` CDI qualifier for such bean definitions, even when targeting the default persistence unit, and you should never use the `@PersistenceUnit` CDI qualifier for such bean definitions.
+
+In short, add a `@PersistenceUnitExtension` annotation for `TenantResolver` or `TenantConnectionResolver` beans targeting the default persistence unit:
+
+```diff
++ @PersistenceUnitExtension("nameOfMyPersistenceUnit")
+  @RequestScoped
+  public class CustomTenantResolver implements TenantResolver {
+      @Override
+      public String resolveTenantId() {
+          // ...
+      }
+  }
+```
+
+And replace the `@PersistenceUnit` annotation with a `@PersistenceUnitExtension` annotation for `TenantResolver` or `TenantConnectionResolver` beans targeting a named persistence unit:
+
+```diff
+- @PersistenceUnit("nameOfMyPersistenceUnit")
++ @PersistenceUnitExtension("nameOfMyPersistenceUnit")
+  @RequestScoped
+  public class CustomTenantResolver implements TenantResolver {
+      @Override
+      public String resolveTenantId() {
+          // ...
+      }
+  }
+```
+
+Old bean definitions with the old qualifiers will continue to work for now, but such support will be removed in a later version of Quarkus.
+
+Note that `@PersistenceUnit` is still a valid annotation for injecting `EntityManager`/`EntityManagerFactory` in your components; it just shouldn't be used as a CDI qualifier for `TenantResolver`/`TenantConnectionResolver` beans.
