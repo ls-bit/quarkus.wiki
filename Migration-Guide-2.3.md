@@ -86,3 +86,7 @@ And replace the `@PersistenceUnit` annotation with a `@PersistenceUnitExtension`
 Old bean definitions with the old qualifiers will continue to work for now, but such support will be removed in a later version of Quarkus.
 
 Note that `@PersistenceUnit` is still a valid annotation for injecting `EntityManager`/`EntityManagerFactory` in your components; it just shouldn't be used as a CDI qualifier for `TenantResolver`/`TenantConnectionResolver` beans.
+
+## REST Data with Panache, Spring Web and Spring Data REST
+
+The REST Data with Panache, Spring Web and Spring Data REST modules now depend on RESTEasy Reactive instead of RESTEasy.
