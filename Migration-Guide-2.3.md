@@ -11,7 +11,7 @@ Global gRPC server interceptors have to be annotated with `@io.quarkus.grpc.Glob
 Prior to Quarkus 2.3, all the CDI beans implementing `io.grpc.ServerInterceptor` where considered global interceptors, i.e. applied to all gRPC services. 
 Since 2.3, it is possible to make a service-specific interceptor, by adding `@io.quarkus.grpc.RegisterInterceptor(MyInterceptor.class)` on a gRPC service implementation. To easily distinguish between per-service interceptors and global ones, the aforementioned `@GlobalInterceptor` annotation has been introduced.
 
-## CDI `@PreDestroy` and `@PostContruct` methods on bean classes
+## CDI `@PreDestroy` and `@PostConstruct` methods on bean classes
 Fixed a bug where `@PreDestroy` and `@PostConstruct` methods declared on bean classes were considered business methods which violated [CDI specification rules](https://jakarta.ee/specifications/cdi/2.0/cdi-spec-2.0.html#biz_method). Therefore, starting with 2.3, an invocation of these methods will no longer be intercepted by any `@AroundInvoke` interceptors declared on the bean class and/or on these lifecycle methods.
 
 This means that if you previously leveraged this scenario (for example to apply `@Transactional` to post construct callback), you will need to change your code. Here is an example of an approach that will still work:
