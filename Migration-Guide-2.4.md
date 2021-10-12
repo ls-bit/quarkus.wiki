@@ -11,6 +11,6 @@ to open a new `Mutiny`.`Session` from a `Mutiny`.`SessionFactory` you now have:
 
 N.B. the difference: they no longer return a `Mutiny.Session` directly but a Uni of such object.
 
-We considered giving these a new name, and deprecate the existing name, but since it's an experimental component and we really like this name we decoded breaking the API was the better choice, for the long term benefits.
+We considered giving these a new name, and deprecate the existing name, but since it's an experimental component and we really like this name we decided breaking the API was the better choice, for the long term benefits.
 
 A similar change was applied to the `Stage`.`SessionFactory`: all methods opening a `Stage`.`Session` are now returning a `CompletionStage<Session>`.
