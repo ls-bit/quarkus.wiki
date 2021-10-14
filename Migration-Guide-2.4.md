@@ -1,3 +1,7 @@
+## MicroProfile Config
+
+Injection points targeting beans annotated with `org.eclipse.microprofile.config.inject.ConfigProperties`, require to be annotated with the `org.eclipse.microprofile.config.inject.ConfigProperties` qualifier as stated in the MicroProfile specification. Previous versions Quarkus versions were only requiring a simple `@Inject`. 
+
 ## Hibernate Reactive API changes
 
 This version of Quarkus updated to Hibernate Reactive `1.0.0.CR10`, in which a frequently used API changed signature;
