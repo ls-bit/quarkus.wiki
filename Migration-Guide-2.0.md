@@ -7,7 +7,7 @@ JDK 8 is not supported anymore.
 ## Maven 3.8
 
 Maven 3.8.1 is the new minimum Maven version.
-It fixes an important CVE so, in any case, it is highly recommended to upgrade to it.
+It fixes [an important CVE](https://maven.apache.org/docs/3.8.1/release-notes.html) so, in any case, it is highly recommended to upgrade to it.
 
 ## Jandex upgrade
 
