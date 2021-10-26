@@ -86,3 +86,21 @@ And replace the `@PersistenceUnit` annotation with a `@PersistenceUnitExtension`
 Old bean definitions with the old qualifiers will continue to work for now, but such support will be removed in a later version of Quarkus.
 
 Note that `@PersistenceUnit` is still a valid annotation for injecting `EntityManager`/`EntityManagerFactory` in your components; it just shouldn't be used as a CDI qualifier for `TenantResolver`/`TenantConnectionResolver` beans.
+
+## Change of Default Key Encryption Algorithm for quarkus-smallrye-jwt-build
+
+Please note that the default key encryption algorithm for `quarkus-smallrye-jwt-build` has been changed from `RSA-OAEP-256` to `RSA-OAEP` to align with the `MP JWT 1.2` specification.
+
+If you need to continue using `RSA-OAEP-256` for encrypting the key encryption keys then set it like this:
+
+```java
+// Encrypt the token
+Jwt.upn("some identifier").jwe().keyAlgorithm(KeyEncryptionAlgorithm.RSA_OAEP_256).encrypt();
+```
+
+or
+
+```java
+// Inner Sign and Encrypt the token
+Jwt.upn("some identifier").innerSign().keyAlgorithm(KeyEncryptionAlgorithm.RSA_OAEP_256).encrypt();
+```
