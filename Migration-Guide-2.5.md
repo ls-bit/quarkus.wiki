@@ -28,3 +28,26 @@ To avoid split packages, the following classes was deprecated in 2.1 and are now
 
 The `quarkus-vertx` extension no longer depends on the `quarkus-jackson` extension.
 As a result, if your application depends on `quarkus-vertx` and makes use of the `io.vertx.core.json.JsonObject.mapFrom()` or the `io.vertx.core.json.JsonObject.mapTo()` methods then the `quarkus-jackson` extension should be added (either manually or as a transient dependency) to the project dependencies.
+
+## Qute
+
+### Scanning
+
+The `templates` directories are also scanned in all application archives and in extension runtime modules.
+Previously, only the `templates` directory from the application root was considered.
+Note that it's possible to exclude any file from any `templates` directory via the `quarkus.qute.template-path-exclude` configuration property. 
+Excluded files are neither parsed nor validated during build and are not automatically available at runtime.
+
+### Iteration Metadata Prefix
+
+The keys used to access the iteration metadata inside a loop cannot be used directly anymore.
+Instead, a prefix is used to avoid possible collisions with variables from the outer scope.
+By default, the alias of an iterated element suffixed with an underscore is used as a prefix.
+For example, the `hasNext` key must be prefixed with `it_` inside an `{#each}` section: `{it_hasNext}`.
+And must be used in a form of `{item_hasNext}` inside a `{#for}` section with the `item` element alias.
+
+The prefix is configurable either via `EngineBuilder.iterationMetadataPrefix()` for standalone Qute or via the `quarkus.qute.iteration-metadata-prefix` configuration property in a Quarkus application. Three special constants can be used: 
+
+1. `<alias_>` - the alias of an iterated element suffixed with an underscore is used (default); e.g. `{item_hasNext}`
+2. `<alias?>` - the alias of an iterated element suffixed with a question mark is used; e.g. `{item?hasNext}`
+3. `<none>` - no prefix is used - the default behavior in previous versions; e.g. `{hasNext}`
