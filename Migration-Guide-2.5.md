@@ -29,6 +29,74 @@ To avoid split packages, the following classes was deprecated in 2.1 and are now
 The `quarkus-vertx` extension no longer depends on the `quarkus-jackson` extension.
 As a result, if your application depends on `quarkus-vertx` and makes use of the `io.vertx.core.json.JsonObject.mapFrom()` or the `io.vertx.core.json.JsonObject.mapTo()` methods then the `quarkus-jackson` extension should be added (either manually or as a transient dependency) to the project dependencies.
 
+
+Quarkus 2.5 uses Vert.x 4.2.1. This release contains a few breaking changes. While some of them have been mitigated, you may use removed APIs:
+
+#### Incompatible changes in vertx-json-schema
+
+| Element | Classification | Description |
+| ------- | :------------- | :---------- |
+| `SchemaRouter SchemaRouter::create(HttpClient, FileSystem, SchemaRouterOptions)` | BREAKING | The number of parameters of the method have changed. |
+
+
+#### Incompatible changes in vertx-redis-client
+
+If you use the Quarkus Redis extension, these changes have been mitigated. However, the underlying Redis client contains the following breaking changes:
+
+| Element | Classification | Description |
+| ------- | :------------- | :---------- |
+| `Uni<Response> RedisAPI::lpop(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
+| `Response RedisAPI::lpopAndAwait(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
+| `void RedisAPI::lpopAndForget(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 
+'List<String>'. |
+| `Uni<Response> RedisAPI::psync(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
+| `Response RedisAPI::psyncAndAwait(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
+| `void RedisAPI::psyncAndForget(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
+| `Uni<Response> RedisAPI::rpop(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
+| `Response RedisAPI::rpopAndAwait(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
+| `void RedisAPI::rpopAndForget(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
+| `void io.vertx.mutiny.redis.client.RedisConnection::close()` | BREAKING | The return type changed from 'void' to  `Uni<Void>`.
+
+
+#### Incompatible changes in vertx-auth-oauth2
+
+| Element | Classification | Description |
+| ------- | :------------- | :---------- |
+| class `AccessToken` | BREAKING | The class has been removed |
+| class `KeycloakHelper` | BREAKING | The class has been removed |
+| class `OAuth2RBAC` | BREAKING | The class has been removed |
+| class `OAuth2Response` | BREAKING | The class has been removed |
+| class `KeycloakRBAC` | BREAKING | The class has been removed |
+| class `MicroProfileRBAC` | BREAKING | The class has been removed |
+| `OAuth2FlowType OAuth2Auth::getFlowType()` | BREAKING | Method was removed |
+| `OAuth2FlowType OAuth2Auth::introspectToken(String)` | BREAKING | Method was removed |
+| `Uni<AccessToken> OAuth2Auth::introspectToken(String, String)` | Method was removed |
+| `Uni<AccessToken> OAuth2Auth::introspectToken(String)` | Method was removed |
+| `AccessToken OAuth2Auth::introspectTokenAndAwait(String, String)` | Method was removed |
+| `AccessToken OAuth2Auth::introspectTokenAndAwait(String)` | Method was removed |
+| `OAuth2Auth OAuth2Auth::introspectTokenAndForget(String, String)` | Method was removed |
+| `OAuth2Auth OAuth2Auth::introspectTokenAndForget(String)` | Method was removed |
+| `Uni<Void> OAuth2Auth::loadJWK(String)` | Method was removed |
+| `void OAuth2Auth::loadJWKAndAwait(String)` | Method was removed |
+| `OAuth2Auth OAuth2Auth::loadJWKAndForget(String)` | Method was removed |
+| `OAuth2Auth OAuth2Auth::rbacHandler(OAuth2RBAC)` | Method was removed |
+
+
+#### Incompatible changes in vertx-web-validation
+
+| Element | Classification | Description |
+| ------- | :------------- | :---------- |
+| `ValidationHandlerBuilder ValidationHandler::builder(SchemaParser)` | BREAKING | The return type changed from 'io.vertx.ext.web.validation.builder.ValidationHandlerBuilder' to  'io.vertx.mutiny.ext.web.validation.builder.ValidationHandlerBuilder'.|
+
+#### Incompatible changes in vertx-core
+
+| Element | Classification | Description |
+| ------- | :------------- | :---------- |
+| `Uni<MessageConsumer<T>> MessageConsumer<T>::registration()` | BREAKING | Method was removed.|
+| `MessageConsumer<T> MessageConsumer<T>::registrationAndAwait()` | BREAKING | Method was removed.|
+| `MessageConsumer<T> MessageConsumer<T>::registrationAndForget()` | BREAKING | Method was removed.|
+
+
 ## Qute
 
 ### Scanning
