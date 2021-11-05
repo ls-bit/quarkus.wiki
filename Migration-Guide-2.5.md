@@ -32,6 +32,15 @@ As a result, if your application depends on `quarkus-vertx` and makes use of the
 
 Quarkus 2.5 uses Vert.x 4.2.1. This release contains a few breaking changes. While some of them have been mitigated, you may use removed APIs:
 
+#### Incompatible changes in vertx-core
+
+| Element | Classification | Description |
+| ------- | :------------- | :---------- |
+| `Uni<MessageConsumer<T>> MessageConsumer<T>::registration()` | BREAKING | Method was removed.|
+| `MessageConsumer<T> MessageConsumer<T>::registrationAndAwait()` | BREAKING | Method was removed.|
+| `MessageConsumer<T> MessageConsumer<T>::registrationAndForget()` | BREAKING | Method was removed.|
+
+
 #### Incompatible changes in vertx-json-schema
 
 | Element | Classification | Description |
@@ -54,7 +63,7 @@ If you use the Quarkus Redis extension, these changes have been mitigated. Howev
 | `Uni<Response> RedisAPI::rpop(===String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
 | `Response RedisAPI::rpopAndAwait(===String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
 | `void RedisAPI::rpopAndForget(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
-| `void io.vertx.mutiny.redis.client.RedisConnection::close()` | BREAKING | The return type changed from 'void' to  `Uni<Void>`. |
+| `void RedisConnection::close()` | BREAKING | The return type changed from 'void' to  `Uni<Void>`. |
 
 
 #### Incompatible changes in vertx-auth-oauth2
@@ -86,14 +95,6 @@ If you use the Quarkus Redis extension, these changes have been mitigated. Howev
 | Element | Classification | Description |
 | ------- | :------------- | :---------- |
 | `ValidationHandlerBuilder ValidationHandler::builder(SchemaParser)` | BREAKING | The return type changed from 'io.vertx.ext.web.validation.builder.ValidationHandlerBuilder' to  'io.vertx.mutiny.ext.web.validation.builder.ValidationHandlerBuilder'.|
-
-#### Incompatible changes in vertx-core
-
-| Element | Classification | Description |
-| ------- | :------------- | :---------- |
-| `Uni<MessageConsumer<T>> MessageConsumer<T>::registration()` | BREAKING | Method was removed.|
-| `MessageConsumer<T> MessageConsumer<T>::registrationAndAwait()` | BREAKING | Method was removed.|
-| `MessageConsumer<T> MessageConsumer<T>::registrationAndForget()` | BREAKING | Method was removed.|
 
 
 ## Qute
