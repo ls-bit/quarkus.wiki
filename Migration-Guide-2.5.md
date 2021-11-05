@@ -45,17 +45,16 @@ If you use the Quarkus Redis extension, these changes have been mitigated. Howev
 
 | Element | Classification | Description |
 | ------- | :------------- | :---------- |
-| `Uni<Response> RedisAPI::lpop(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
-| `Response RedisAPI::lpopAndAwait(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
-| `void RedisAPI::lpopAndForget(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 
-'List<String>'. |
-| `Uni<Response> RedisAPI::psync(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
-| `Response RedisAPI::psyncAndAwait(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
-| `void RedisAPI::psyncAndForget(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
-| `Uni<Response> RedisAPI::rpop(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
-| `Response RedisAPI::rpopAndAwait(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
+| `Uni<Response> RedisAPI::lpop(===String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
+| `Response RedisAPI::lpopAndAwait(===String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
+| `void RedisAPI::lpopAndForget(===String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
+| `Uni<Response> RedisAPI::psync(===String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
+| `Response RedisAPI::psyncAndAwait(===String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
+| `void RedisAPI::psyncAndForget(===String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
+| `Uni<Response> RedisAPI::rpop(===String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
+| `Response RedisAPI::rpopAndAwait(===String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
 | `void RedisAPI::rpopAndForget(===java.lang.String===)` |  BREAKING | The type of the parameter changed from 'String' to 'List<String>'. |
-| `void io.vertx.mutiny.redis.client.RedisConnection::close()` | BREAKING | The return type changed from 'void' to  `Uni<Void>`.
+| `void io.vertx.mutiny.redis.client.RedisConnection::close()` | BREAKING | The return type changed from 'void' to  `Uni<Void>`. |
 
 
 #### Incompatible changes in vertx-auth-oauth2
@@ -70,16 +69,16 @@ If you use the Quarkus Redis extension, these changes have been mitigated. Howev
 | class `MicroProfileRBAC` | BREAKING | The class has been removed |
 | `OAuth2FlowType OAuth2Auth::getFlowType()` | BREAKING | Method was removed |
 | `OAuth2FlowType OAuth2Auth::introspectToken(String)` | BREAKING | Method was removed |
-| `Uni<AccessToken> OAuth2Auth::introspectToken(String, String)` | Method was removed |
-| `Uni<AccessToken> OAuth2Auth::introspectToken(String)` | Method was removed |
-| `AccessToken OAuth2Auth::introspectTokenAndAwait(String, String)` | Method was removed |
-| `AccessToken OAuth2Auth::introspectTokenAndAwait(String)` | Method was removed |
-| `OAuth2Auth OAuth2Auth::introspectTokenAndForget(String, String)` | Method was removed |
-| `OAuth2Auth OAuth2Auth::introspectTokenAndForget(String)` | Method was removed |
-| `Uni<Void> OAuth2Auth::loadJWK(String)` | Method was removed |
-| `void OAuth2Auth::loadJWKAndAwait(String)` | Method was removed |
-| `OAuth2Auth OAuth2Auth::loadJWKAndForget(String)` | Method was removed |
-| `OAuth2Auth OAuth2Auth::rbacHandler(OAuth2RBAC)` | Method was removed |
+| `Uni<AccessToken> OAuth2Auth::introspectToken(String, String)` | BREAKING | Method was removed |
+| `Uni<AccessToken> OAuth2Auth::introspectToken(String)` | BREAKING | Method was removed |
+| `AccessToken OAuth2Auth::introspectTokenAndAwait(String, String)` | BREAKING | Method was removed |
+| `AccessToken OAuth2Auth::introspectTokenAndAwait(String)` | BREAKING | Method was removed |
+| `OAuth2Auth OAuth2Auth::introspectTokenAndForget(String, String)` | BREAKING | Method was removed |
+| `OAuth2Auth OAuth2Auth::introspectTokenAndForget(String)` | BREAKING | Method was removed |
+| `Uni<Void> OAuth2Auth::loadJWK(String)` | BREAKING | Method was removed |
+| `void OAuth2Auth::loadJWKAndAwait(String)` | BREAKING | Method was removed |
+| `OAuth2Auth OAuth2Auth::loadJWKAndForget(String)` | BREAKING | Method was removed |
+| `OAuth2Auth OAuth2Auth::rbacHandler(OAuth2RBAC)` | BREAKING | Method was removed |
 
 
 #### Incompatible changes in vertx-web-validation
