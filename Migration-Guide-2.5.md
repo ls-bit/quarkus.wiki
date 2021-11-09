@@ -119,3 +119,9 @@ The prefix is configurable either via `EngineBuilder.iterationMetadataPrefix()` 
 1. `<alias_>` - the alias of an iterated element suffixed with an underscore is used (default); e.g. `{item_hasNext}`
 2. `<alias?>` - the alias of an iterated element suffixed with a question mark is used; e.g. `{item?hasNext}`
 3. `<none>` - no prefix is used - the default behavior in previous versions; e.g. `{hasNext}`
+
+
+## REST Data Panache
+
+`quarkus-hibernate-orm-rest-data-panache`, `quarkus-spring-data-rest` and `quarkus-mongodb-rest-data-panache` can now work with both RESTEasy Classic (i.e. `quarkus-resteasy`) and RESTEasy Reactive (i.e. `quarkus-resteasy-reactive`) and this no longer have a hard dependency on `quarkus-resteasy`.
+Users of these dependencies will now have to explicitly add `quarkus-resteasy` or `quarkus-resteasy-reactive` to their application.
