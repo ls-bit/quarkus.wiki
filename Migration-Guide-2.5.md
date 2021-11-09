@@ -124,4 +124,9 @@ The prefix is configurable either via `EngineBuilder.iterationMetadataPrefix()` 
 ## REST Data Panache
 
 `quarkus-hibernate-orm-rest-data-panache`, `quarkus-spring-data-rest` and `quarkus-mongodb-rest-data-panache` can now work with both RESTEasy Classic (i.e. `quarkus-resteasy`) and RESTEasy Reactive (i.e. `quarkus-resteasy-reactive`) and this no longer have a hard dependency on `quarkus-resteasy`.
-Users of these dependencies will now have to explicitly add `quarkus-resteasy` or `quarkus-resteasy-reactive` to their application.
+Users of these dependencies will now have to explicitly add `quarkus-resteasy` or `quarkus-resteasy-reactive` to their applications.
+
+## Spring Web
+
+`quarkus-spring-web` an now work with both RESTEasy Classic (i.e. `quarkus-resteasy`) and RESTEasy Reactive (i.e. `quarkus-resteasy-reactive`) and this no longer have a hard dependency on `quarkus-resteasy-jackson`.
+Users of `quarkus-spring-web` will now have to explicitly add `quarkus-resteasy-jackson` or `quarkus-resteasy-reactive-jackson` to their applications.
