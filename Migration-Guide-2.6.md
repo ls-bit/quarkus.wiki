@@ -37,3 +37,31 @@ public class CustomOidcSecurityIdentityAugmentor implements SecurityIdentityAugm
 ```
 
 The old way of accessing `RoutingContext` as an OIDC `IdTokenCredential` or `AccessTokenCredential` property prevents the use of OIDC tokens for running the background tasks when no `RoutingContext` is available.
+
+
+## Reactive Routes _produces_ changes
+
+The `produces` attribute of the `@Route` annotation was only used for content negotiation.
+Starting Quarkus 2.6, it is also used to indicate how `Multi` instances need to be serialized in the HTTP response. 
+
+When a route returns a `Multi<T>`, it can:
+
+* send the item one by one, without any modification (_raw_ stream)
+* wrap the `Multi` as a JSON Array, where each item is sent one by one
+* produce a server-sent-event stream 
+* produce JSON (also named ND-JSON) stream
+
+Before Quarkus 2.6, to express the three last possibilities you had to wrap the produced `Multi` using `ReactiveRoutes.asJsonArray`, `ReactiveRoutes.asEventStream` and `ReactiveRoutes.asJsonStream`. Unfortunately, this approach does not work when Quarkus security is enabled. 
+
+To work around that problem, starting Quarkus 2.6, you can indicate the serialization you need using the `produces` attribute of `@Route`. If the first value of the `produces` array is `application/json`, `text/event-stream`, `application/x-ndjson` (or `application/stream+json`), the associated serialization is used.
+
+So, instead of:
+
+1. returning `ReactiveRoutes.asJsonArray(multi)`, return `multi` directly and set `produces="application/json"`
+2. returning `ReactiveRoutes.asEventStream(multi)`, return `multi` directly and set `produces="text/event-stream"`
+3. returning `ReactiveRoutes.asJsonStream(multi)`, return `multi` directly and set `produces="application/x-ndjson"`
+
+
+
+
+
