@@ -61,7 +61,10 @@ So, instead of:
 2. returning `ReactiveRoutes.asEventStream(multi)`, return `multi` directly and set `produces="text/event-stream"`
 3. returning `ReactiveRoutes.asJsonStream(multi)`, return `multi` directly and set `produces="application/x-ndjson"`
 
+## Native image builder changes
 
+The native image builders `ubi-quarkus-native-image` and `ubi-quarkus-mandrel` are now based on [ubi-micro:8.5](https://catalog.redhat.com/software/containers/ubi8/ubi-micro/5ff3f50a831939b08d1b832a) (instead of ubi-micro:8.4).
+In addition, both images provide the [upx](https://upx.github.io/) tool which can be used to compress native executable.
 
 
 
