@@ -77,5 +77,18 @@ So, instead of:
 The native image builders `ubi-quarkus-native-image` and `ubi-quarkus-mandrel` are now based on [ubi-micro:8.5](https://catalog.redhat.com/software/containers/ubi8/ubi-micro/5ff3f50a831939b08d1b832a) (instead of ubi-micro:8.4).
 In addition, both images provide the [upx](https://upx.github.io/) tool which can be used to compress native executable.
 
+## gRPC Metrics changes
+
+gRPC metrics are now handled by the `quarkus-micrometer` extension.
+gRPC server and clients metrics are automatically enabled when your application depends on the `quarkus-micrometer` extension.
+In the case you do not want to collect these metrics, you can disable them using:
+
+```properties
+quarkus.micrometer.binder.grpc-client.enabled=false
+quarkus.micrometer.binder.grpc-server.enabled=false
+```
+
+The `quarkus.grpc.metrics.enabled` property has no effect anymore. 
+
 
 
