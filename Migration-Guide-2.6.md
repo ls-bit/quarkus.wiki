@@ -90,6 +90,13 @@ quarkus.micrometer.binder.grpc-server.enabled=false
 
 The `quarkus.grpc.metrics.enabled` property has no effect anymore. 
 
+
+## gRPC Client Interceptors
+
+Global gRPC client interceptors must be annotated with `@io.quarkus.grpc.GlobalInterceptor` since 2.6.
+
+Prior to Quarkus 2.6, all the CDI beans implementing `io.grpc.ClientInterceptor` were considered global interceptors, i.e. applied to all injected gRPC clients. Since 2.6, it is possible to make a client-specific interceptor, by annotating the injection point of a gRPC client with the `@io.quarkus.grpc.RegisterClientInterceptor` annotation.
+
 ## Reactive Messaging _split-package_
 
 To avoid having a split package between the `smallrye-reactive-messaging-api` and `smallrye-reactive-messaging-provider`, the classes from `io.smallrye.reactive.messaging` from the `smallrye-reactive-messasing-provider` have been moved to `io.smallrye.reactive.messaging.provider`. These classes are internal / implementation-specific classes and should not have been used directly. 
