@@ -7,7 +7,7 @@ Since then, we have invested a lot in setting up the Quarkiverse Hub infrastruct
 
 The Core repository is very large now and we have started moving extensions outside of it to make it smaller (easier to import in IDEs, faster local builds, shorter CI runs...) and also to lower the barrier to entry to contribute to these extensions: they are in small independent projects, far easier to build and contribute to.
 
-For all these extensions, we put in place relocations so migration should be seamless but in any case you need to adjust your project for the future.
+For all these extensions, we have put in place relocations so migration should be seamless but in any case you need to adjust your project for the future. If you are using one of these moved out extensions, you will see a warning when building your project instructing you how to fix the issue.
 
 If you are a user of these extensions, have a look at their respective project and don't hesitate to contribute to them and provide feedback.
 
@@ -19,28 +19,33 @@ These extensions are not in the Quarkus Platform BOM anymore and you need to def
 
 | Component  | New groupId | Current version | Repository |
 | -----------| ------------| ----------------| ------------|
-| Amazon Alexa | io.quarkiverse.amazonalexa | 1.0.0 | https://github.com/quarkiverse/quarkus-amazon-alexa |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
+| Amazon Alexa | `io.quarkiverse.amazonalexa` | `1.0.0` | https://github.com/quarkiverse/quarkus-amazon-alexa |
+| Artemis | `io.quarkiverse.artemis` | `1.0.1` | https://github.com/quarkiverse/quarkus-artemis |
+| AWS support for Hibernate Search ORM + Elasticsearch | `io.quarkiverse.hibernatesearchextras` | `1.0.0` | https://github.com/quarkiverse/quarkus-hibernate-search-extras |
+| JGit | `io.quarkiverse.jgit` | `1.0.0` | https://github.com/quarkiverse/quarkus-jgit |
+| JSch | `io.quarkiverse.jsch` | `1.0.0` | https://github.com/quarkiverse/quarkus-jsch |
+| Logging Sentry | `io.quarkiverse.loggingsentry` | `1.0.0` | https://github.com/quarkiverse/quarkus-logging-sentry |
+| Neo4j | `io.quarkiverse.neo4j` | `1.0.0` | https://github.com/quarkiverse/quarkus-neo4j |
+| Tika | `io.quarkiverse.tika` | `1.0.1` | https://github.com/quarkiverse/quarkus-tika |
 
+### Extensions included inside the Platform BOM
 
-* Amazon Alexa
-* Artemis
-* Hibernate Search ORM Elasticsearch AWS
-* JGit
-* JSch
-Logging Sentry
-Neo4j
-Tika
+These extensions have been included into the Platform BOM so if you are using the `io.quarkus.platform:quarkus-bom` BOM, you don't need to set the version but you still need to change the groupId.
 
+| Component  | New groupId | New artifactId | Current version | Repository |
+| -----------| ------------| ---------------| ----------------| ------------|
+| Consul Config | `io.quarkiverse.config` | `quarkus-config-consul` | `1.0.0` | https://github.com/quarkiverse/quarkus-config-extensions |
+| Vault | `io.quarkiverse.vault` | _same_ | `1.0.0` | https://github.com/quarkiverse/quarkus-vault |
 
-Amazon Services
+> :warning: The artifactId for the Consul Config extension has changed from `quarkus-consul-config` to `quarkus-config-consul` to be more consistent with the other Config extensions.
 
-Consul Config
-Logging Sentry
-Neo4j
-Vault
+### Extensions with their own BOM
+
+These extensions have their own specific BOM in the Quarkus Platform. If you want to use them, you need to add it to your project.
+
+| Component  | New groupId | BOM | Repository |
+| -----------| ------------| ----| -----------|
+| Amazon Services | `io.quarkiverse.amazonservices` | `io.quarkus.platform:quarkus-amazon-services-bom`:`your quarkus version` | https://github.com/quarkiverse/quarkus-amazon-services |
 
 ## Flyway
 
