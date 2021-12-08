@@ -50,7 +50,9 @@ public class CustomOidcSecurityIdentityAugmentor implements SecurityIdentityAugm
 The old way of accessing `RoutingContext` as an OIDC `IdTokenCredential` or `AccessTokenCredential` property prevents the use of OIDC tokens for running the background tasks when no `RoutingContext` is available.
 
 
-## Reactive Routes _produces_ changes
+## Reactive Routes 
+
+### _produces_ changes
 
 The `produces` attribute of the `@Route` annotation was only used for content negotiation.
 Starting Quarkus 2.6, it is also used to indicate how `Multi` instances need to be serialized in the HTTP response. 
@@ -71,6 +73,15 @@ So, instead of:
 1. returning `ReactiveRoutes.asJsonArray(multi)`, return `multi` directly and set `produces="application/json"`
 2. returning `ReactiveRoutes.asEventStream(multi)`, return `multi` directly and set `produces="text/event-stream"`
 3. returning `ReactiveRoutes.asJsonStream(multi)`, return `multi` directly and set `produces="application/x-ndjson"`
+
+### Bean Validation JSON Format
+
+The format of a JSON response produced when a constraint violation occurs was changed in an incompatible way.
+
+If a parameter of a reactive route method violates the rules defined by Bean Validation then an HTTP 400 response is produced.
+And if the request accepts the JSON payload then the response should follow the [Problem](https://opensource.zalando.com/problem/constraint-violation/) format.
+However, prior to version 2.6 the produced JSON included an incorrect property: `details`.
+The payload now follows the format, i.e. the property is called `detail`.
 
 ## Native image builder changes
 
