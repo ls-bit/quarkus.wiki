@@ -47,7 +47,7 @@ These extensions have their own specific BOM in the Quarkus Platform. If you wan
 | -----------| ------------| ----| -----------|
 | Amazon Services | `io.quarkiverse.amazonservices` | `io.quarkus.platform:quarkus-amazon-services-bom`:`your quarkus version` | https://github.com/quarkiverse/quarkus-amazon-services |
 
-> :information_source: The Amazon Services are the extensions connecting to AWS services such as DynamoDB, IAM, S3...
+> :information_source: The Amazon Services extensions are the extensions connecting to AWS services such as DynamoDB, IAM, S3...
 
 ## Flyway
 
