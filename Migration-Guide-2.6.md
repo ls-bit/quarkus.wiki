@@ -1,3 +1,47 @@
+## Extensions moved to the Quarkiverse Hub
+
+Once upon a time, Quarkus was a young project and we didn't have a lot of infrastructure around it to host extensions.
+Thus all the extensions created then ended up in the main repository (called Core).
+
+Since then, we have invested a lot in setting up the Quarkiverse Hub infrastructure which allows easy collaboration on extensions that live outside of the Core repository.
+
+The Core repository is very large now and we have started moving extensions outside of it to make it smaller (easier to import in IDEs, faster local builds, shorter CI runs...) and also to lower the barrier to entry to contribute to these extensions: they are in small independent projects, far easier to build and contribute to.
+
+For all these extensions, we put in place relocations so migration should be seamless but in any case you need to adjust your project for the future.
+
+If you are a user of these extensions, have a look at their respective project and don't hesitate to contribute to them and provide feedback.
+
+These moved out extensions are not handled the same and there are three categories.
+
+### Extensions moved out of the Quarkus Platform
+
+These extensions are not in the Quarkus Platform BOM anymore and you need to define the version yourself in your build file:
+
+| Component  | New groupId | Current version | Repository |
+| -----------| ------------| ----------------| ------------|
+| Amazon Alexa | io.quarkiverse.amazonalexa | 1.0.0 | https://github.com/quarkiverse/quarkus-amazon-alexa |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+
+* Amazon Alexa
+* Artemis
+* Hibernate Search ORM Elasticsearch AWS
+* JGit
+* JSch
+Logging Sentry
+Neo4j
+Tika
+
+
+Amazon Services
+
+Consul Config
+Logging Sentry
+Neo4j
+Vault
+
 ## Flyway
 
 The SQL Server integration was moved to a separate dependency. See https://flywaydb.org/documentation/database/sqlserver#java-usage. SQL Server users need to add the following dependency from now on:
