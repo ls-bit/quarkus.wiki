@@ -47,6 +47,8 @@ These extensions have their own specific BOM in the Quarkus Platform. If you wan
 | -----------| ------------| ----| -----------|
 | Amazon Services | `io.quarkiverse.amazonservices` | `io.quarkus.platform:quarkus-amazon-services-bom`:`your quarkus version` | https://github.com/quarkiverse/quarkus-amazon-services |
 
+> :information_source: The Amazon Services are the extensions connecting to AWS services such as DynamoDB, IAM, S3...
+
 ## Flyway
 
 The SQL Server integration was moved to a separate dependency. See https://flywaydb.org/documentation/database/sqlserver#java-usage. SQL Server users need to add the following dependency from now on:
