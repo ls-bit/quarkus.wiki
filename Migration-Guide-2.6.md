@@ -26,6 +26,7 @@ These extensions are not in the Quarkus Platform BOM anymore and you need to def
 | JSch | `io.quarkiverse.jsch` | `1.0.0` | https://github.com/quarkiverse/quarkus-jsch |
 | Logging Sentry | `io.quarkiverse.loggingsentry` | `1.0.0` | https://github.com/quarkiverse/quarkus-logging-sentry |
 | Neo4j | `io.quarkiverse.neo4j` | `1.0.0` | https://github.com/quarkiverse/quarkus-neo4j |
+| Reactive Messaging HTTP | `io.quarkiverse.reactivemessaging.http` | `1.0.0` | https://github.com/quarkiverse/quarkus-reactive-messaging-http |
 | Tika | `io.quarkiverse.tika` | `1.0.1` | https://github.com/quarkiverse/quarkus-tika |
 
 ### Extensions included inside the Platform BOM
