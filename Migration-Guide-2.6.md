@@ -20,14 +20,14 @@ These extensions are not in the Quarkus Platform BOM anymore and you need to def
 | Component  | New groupId | Current version | Repository |
 | -----------| ------------| ----------------| ------------|
 | Amazon Alexa | `io.quarkiverse.amazonalexa` | `1.0.0` | https://github.com/quarkiverse/quarkus-amazon-alexa |
-| Artemis | `io.quarkiverse.artemis` | `1.0.1` | https://github.com/quarkiverse/quarkus-artemis |
+| Artemis | `io.quarkiverse.artemis` | `1.0.2` | https://github.com/quarkiverse/quarkus-artemis |
 | AWS support for Hibernate Search ORM + Elasticsearch | `io.quarkiverse.hibernatesearchextras` | `1.0.0` | https://github.com/quarkiverse/quarkus-hibernate-search-extras |
 | JGit | `io.quarkiverse.jgit` | `1.1.0` | https://github.com/quarkiverse/quarkus-jgit |
 | JSch | `io.quarkiverse.jsch` | `1.0.0` | https://github.com/quarkiverse/quarkus-jsch |
 | Logging Sentry | `io.quarkiverse.loggingsentry` | `1.0.0` | https://github.com/quarkiverse/quarkus-logging-sentry |
 | Neo4j | `io.quarkiverse.neo4j` | `1.0.0` | https://github.com/quarkiverse/quarkus-neo4j |
 | Reactive Messaging HTTP | `io.quarkiverse.reactivemessaging.http` | `1.0.0` | https://github.com/quarkiverse/quarkus-reactive-messaging-http |
-| Tika | `io.quarkiverse.tika` | `1.0.1` | https://github.com/quarkiverse/quarkus-tika |
+| Tika | `io.quarkiverse.tika` | `1.0.2` | https://github.com/quarkiverse/quarkus-tika |
 
 ### Extensions included inside the Platform BOM
 
