@@ -29,6 +29,9 @@ These extensions are not in the Quarkus Platform BOM anymore and you need to def
 | Reactive Messaging HTTP | `io.quarkiverse.reactivemessaging.http` | `1.0.0` | https://github.com/quarkiverse/quarkus-reactive-messaging-http |
 | Tika | `io.quarkiverse.tika` | `1.0.2` | https://github.com/quarkiverse/quarkus-tika |
 
+
+> :warning: if you are using the `org.apache.activemq:artemis-server` or `org.apache.activemq:artemis-amqp-protocol` dependencies for your Artemis testing without defining a version, you will have build errors (their versions used to be defined in the Quarkus BOM but they have been removed from there). To solve this issue, you can import `io.quarkiverse.artemis:quarkus-artemis-bom:1.0.2` as a BOM in your project. It will define the versions of these dependencies.
+
 ### Extensions included inside the Platform BOM
 
 These extensions have been included into the Platform BOM so if you are using the `io.quarkus.platform:quarkus-bom` BOM, you don't need to set the version but you still need to change the groupId.
@@ -40,7 +43,7 @@ These extensions have been included into the Platform BOM so if you are using th
 
 > :warning: The artifactId for the Consul Config extension has changed from `quarkus-consul-config` to `quarkus-config-consul` to be more consistent with the other Config extensions.
 
-### Extensions with their own BOM
+### Extensions included inside the Platform with their own BOM
 
 These extensions have their own specific BOM in the Quarkus Platform. If you want to use them, you need to add it to your project.
 
