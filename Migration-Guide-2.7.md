@@ -1,3 +1,14 @@
+## Flyway
+
+The MariaDB/MySQL integration was moved to a separate dependency. See https://flywaydb.org/documentation/database/mysql#java-usage. MariaDB/MySQL users need to add the following dependency from now on:
+
+```xml
+<dependency>
+    <groupId>org.flywaydb</groupId>
+    <artifactId>flyway-mysql</artifactId>
+</dependency>
+```
+
 ## Jib
 
 The `quarkus-container-image-jib` extension now uses a new base image when building a container image for JVM mode.
