@@ -7,7 +7,7 @@ These are the most notable breakages:
 - Watchers now default to request bookmarks, improving 410 exceptions (if supported by API server).
   If you are using the mock framework with explicit URIs, you may need to update your expected watch endpoints to include the parameter `allowWatchBookmarks=true` in your path expectations.
 - `ExecListener` no longer passes the `okhttp3.Response` to `onOpen`.
-  `onFailure` will pass a simplified ExecListener.Response when possible.
+  `onFailure` will pass a simplified `ExecListener.Response` when possible.
 
 You can check the rest on the [Kubernetes Client 5.11.0 release notes](https://github.com/fabric8io/kubernetes-client/blob/master/CHANGELOG.md#note-breaking-changes-in-the-api-1).
 
