@@ -59,7 +59,7 @@ Starting with Quarkus 2.3, you should always use the `@PersistenceUnitExtension`
 In short, add a `@PersistenceUnitExtension` annotation for `TenantResolver` or `TenantConnectionResolver` beans targeting the default persistence unit:
 
 ```diff
-+ @PersistenceUnitExtension("nameOfMyPersistenceUnit")
++ @PersistenceUnitExtension
   @RequestScoped
   public class CustomTenantResolver implements TenantResolver {
       @Override
