@@ -26,3 +26,12 @@ The MariaDB/MySQL integration was moved to a separate dependency. See https://fl
 
 The `quarkus-container-image-jib` extension now uses a new base image when building a container image for JVM mode.
 Where previously `fabric8/java-alpine-openjdk11-jre` was being used, now if the application targets Java 17, `registry.access.redhat.com/ubi8/openjdk-17-runtime:1.10` is used as the base image, otherwise `registry.access.redhat.com/ubi8/openjdk-11-runtime:1.10` is used
+
+## Mutiny
+
+Some 1+ year old deprecated methods have been removed in Mutiny 1.3.0.
+
+- `Multi.groupItems()`: use `Multi.group()` instead.
+- `Multi.transform()`: use `Multi.select()` and `Multi.skip()` instead.
+- `Multi.onOverflow().drop(Consumer)` use `Multi.onOverflow().invoke(Consumer).drop()` instead.
+- `Uni.cache()` use `Uni.memoize()` instead.
