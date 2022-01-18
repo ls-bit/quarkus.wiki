@@ -33,5 +33,6 @@ Some 1+ year old deprecated methods have been removed in Mutiny 1.3.0.
 
 - `Multi.groupItems()`: use `Multi.group()` instead.
 - `Multi.transform()`: use `Multi.select()` and `Multi.skip()` instead.
+- `Multi.collectItems()`: use `Multi.collect()` instead.
 - `Multi.onOverflow().drop(Consumer)`: use `Multi.onOverflow().invoke(Consumer).drop()` instead.
 - `Uni.cache()` use `Uni.memoize()`: instead.
