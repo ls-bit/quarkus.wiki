@@ -11,3 +11,8 @@ That means you will have to define the version of Assertj in your own POM:
     <version>3.22.0</version>
 </dependency>
 ```
+
+## quarkus.datasource.devservices removed
+
+Long time deprecated `quarkus.datasource.devservices` config property has been removed.
+Use `quarkus.datasource.devservices.enabled` instead.
