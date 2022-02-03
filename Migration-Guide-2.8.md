@@ -20,3 +20,12 @@ That means you will have to define the version of Assertj in your own POM:
 
 Long time deprecated `quarkus.datasource.devservices` config property has been removed.
 Use `quarkus.datasource.devservices.enabled` instead.
+
+## Hibernate MariaDB Dialect updated to 10.6
+
+Hibernate is now using `org.hibernate.dialect.MariaDB106Dialect` by default.
+If you are working with MariaDB 10.3, 10.4 or 10.5 you should configure the following:
+
+```
+quarkus.hibernate-orm.dialect=org.hibernate.dialect.MariaDB103Dialect
+```
