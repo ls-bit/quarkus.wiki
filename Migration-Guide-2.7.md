@@ -1,3 +1,9 @@
+## JNDI disabled by default
+
+Except if one of the extensions you are using in your application requires it, JNDI is now disabled by default.
+
+You can enable it with `quarkus.naming.enable-jndi=true`.
+
 ## Kubernetes Client / OpenShift Client
 
 The Kubernetes Client and OpenShift Client dependency has been updated to version 5.11.0. This version of the Fabric8 client includes some minor breaking changes.
