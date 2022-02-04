@@ -29,3 +29,14 @@ If you are working with MariaDB 10.3, 10.4 or 10.5 you should configure the foll
 ```
 quarkus.hibernate-orm.dialect=org.hibernate.dialect.MariaDB103Dialect
 ```
+
+## OpenTracing 
+
+Some OpenTracing libraries code was moved to SmallRye OpenTracing due to lack of maintenance in the upstream projects:
+
+- [opentracing-jaxrs2](https://github.com/opentracing-contrib/java-jaxrs) 
+- [opentracing-concurrent](https://github.com/opentracing-contrib/java-concurrent)
+- [opentracing-web-servlet-filter](https://github.com/opentracing-contrib/java-web-servlet-filter)
+- [opentracing-tracerresolver](https://github.com/opentracing-contrib/java-tracerresolver)
+
+These are now removed from the Quarkus BOM and available in `io.smallrye:smallrye-opentracing-contrib` (included transitively with the Quarkus OpenTracing Extension).
