@@ -40,3 +40,7 @@ Some OpenTracing libraries code was moved to SmallRye OpenTracing due to lack of
 - [opentracing-tracerresolver](https://github.com/opentracing-contrib/java-tracerresolver)
 
 These are now removed from the Quarkus BOM and available in `io.smallrye:smallrye-opentracing-contrib` (included transitively with the Quarkus OpenTracing Extension).
+
+## OpenTelemetry
+
+- Static resources are not traced automatically anymore. To revert to the old behavior, please use the configuration `quarkus.opentelemetry.tracer.include-static-resources=true`.
