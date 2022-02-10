@@ -45,6 +45,6 @@ Some 1+ year old deprecated methods have been removed in Mutiny 1.3.0.
 - `Multi.onOverflow().drop(Consumer)`: use `Multi.onOverflow().invoke(Consumer).drop()` instead.
 - `Uni.cache()` use `Uni.memoize()`: instead.
 
-## Supported Maven version
+## Supported Maven versions
 
 2.7.0.Final and 2.7.1.Final releases require Maven version 3.8.1 or later. 2.7.2.Final release reverts this requirement back to Maven 3.6.2 and later.
