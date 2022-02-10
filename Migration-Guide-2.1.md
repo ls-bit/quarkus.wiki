@@ -103,3 +103,7 @@ The platform member-specific BOMs above are actually fragments of the legacy `io
 NOTE: that the Quarkus dev tools, including [code.quarkus.io](https://code.quarkus.io), will now be generating projects importing the BOMs that are relevant to the extensions selected for the project to be created.
 
 The `io.quarkus:quarkus-universe-bom` is still going to be released in the upcoming versions of the Quarkus platform in addition to the member-specific BOMs to give time for the existing applications to migrate to the new BOMs.
+
+## Quartz
+
+The name of a job trigger stored in the database does not have the `_trigger` suffix anymore. As a result you'll need to either clear the Quartz trigger tables or append the `_trigger` suffix to the relevant `@Scheduler#identity()` value when migrating an application running on previous versions of Quarkus. No change is required if the `ram` job store is used, i.e. `quarkus.quartz.store-type=ram`.
