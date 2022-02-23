@@ -35,6 +35,8 @@ Where previously `fabric8/java-alpine-openjdk11-jre` was being used, now if the 
 
 It's also worth noting that the new images do **not** run the application with the _root_ user.
 
+Furthermore, the working directory was changed to `/home/jboss`.
+
 ## Mutiny
 
 Some 1+ year old deprecated methods have been removed in Mutiny 1.3.0.
