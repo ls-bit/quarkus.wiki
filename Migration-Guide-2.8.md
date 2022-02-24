@@ -44,3 +44,14 @@ These are now removed from the Quarkus BOM and available in `io.smallrye:smallry
 ## OpenTelemetry
 
 - Static resources are not traced automatically anymore. To revert to the old behavior, please use the configuration `quarkus.opentelemetry.tracer.include-static-resources=true`.
+
+## Qute
+
+A `null` parameter of a loop section is treated as an empty iterable, smilarly as a `null` value is handled by an output expression. Previously a `null` parameter resulted in a `TemplateException` at runtime.
+
+```html
+{#for item in items} <1>
+ {item.name}
+{/for}
+```
+<1> If `items` is resolved to `null` then nothing is rendered. Previously, a `TemplateException` was thrown at runtime.
