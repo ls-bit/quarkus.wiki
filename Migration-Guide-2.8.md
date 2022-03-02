@@ -44,6 +44,7 @@ These are now removed from the Quarkus BOM and available in `io.smallrye:smallry
 ## OpenTelemetry
 
 - Static resources are not traced automatically anymore. To revert to the old behavior, please use the configuration `quarkus.opentelemetry.tracer.include-static-resources=true`.
+- HTTP Span names now include a leading slash. This aligns with the [OpenTelemetry Semantic conventions for HTTP spans](https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/trace/semantic_conventions/http.md) and the `http.route` tag.
 
 ## Qute
 
