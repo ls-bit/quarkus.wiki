@@ -50,3 +50,10 @@ Some 1+ year old deprecated methods have been removed in Mutiny 1.3.0.
 ## Supported Maven versions
 
 2.7.0.Final and 2.7.1.Final releases require Maven version 3.8.1 or later. 2.7.2.Final release reverts this requirement back to Maven 3.6.2 and later.
+
+## Testing
+
+Various changes where made to what used to the `quarkus-junit5-vertx` module.
+First of all, the name was changed to `quarkus-test-vertx`, as this module now also provides support for internal Quarkus tests (i.e the `quarkus-junit5-internal` module). 
+Furthermore, the dependency on `quarkus-junit5` was removed.
+Finall, the API changed packages (from `io.quarkus.test.junit.vertx` to `io.quarkus.test.vertx`).
