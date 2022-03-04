@@ -56,3 +56,13 @@ A `null` parameter of a loop section is treated as an empty iterable, smilarly a
 {/for}
 ```
 <1> If `items` is resolved to `null` then nothing is rendered. Previously, a `TemplateException` was thrown at runtime.
+
+
+## REST Client Reactive `ReactiveClientHeadersFactory` method change
+
+To align with `ClientHeadersFactory`, the `getHeaders` method now accepts `clientOutgoingHeaders` map as the second parameter. This parameter is a read-only map of header parameters specified on the client interface. 
+After the change the signature of the method is:
+```java
+public abstract Uni<MultivaluedMap<String, String>> getHeaders(MultivaluedMap<String, String> incomingHeaders,
+            MultivaluedMap<String, String> clientOutgoingHeaders);
+```
