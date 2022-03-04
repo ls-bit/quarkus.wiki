@@ -54,6 +54,6 @@ Some 1+ year old deprecated methods have been removed in Mutiny 1.3.0.
 ## Testing
 
 Various changes where made to what used to the `quarkus-junit5-vertx` module.
-First of all, the name was changed to `quarkus-test-vertx`, as this module now also provides support for internal Quarkus tests (i.e the `quarkus-junit5-internal` module). 
-Furthermore, the dependency on `quarkus-junit5` was removed.
-Finall, the API changed packages (from `io.quarkus.test.junit.vertx` to `io.quarkus.test.vertx`).
+- First of all, the name was changed to `quarkus-test-vertx`, as this module now also provides support for internal Quarkus tests (i.e the `quarkus-junit5-internal` module). 
+- Furthermore, the dependency on `quarkus-junit5` was removed.
+- Finally, the API changed packages (from `io.quarkus.test.junit.vertx` to `io.quarkus.test.vertx`).
