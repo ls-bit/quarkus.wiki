@@ -66,3 +66,20 @@ After the change the signature of the method is:
 public abstract Uni<MultivaluedMap<String, String>> getHeaders(MultivaluedMap<String, String> incomingHeaders,
             MultivaluedMap<String, String> clientOutgoingHeaders);
 ```
+
+## Scheduler
+
+Subclasses do not inherit the metadata of a `@Scheduled` method declared on a superclass anymore. The old behavior was undocumented and inconsistent; e.g. if `Scheduled#identity()` was used and the method was inherited then the build failed. 
+
+In the following example, the `everySecond()` method is only invoked upon the instance of `Jobs`.
+```java
+class Jobs {
+   @Scheduled(every = "1s")
+   void everySecond() {
+     // ..do something 
+   }
+}
+@Singleton
+class MyJobs extends Jobs {
+}
+```
