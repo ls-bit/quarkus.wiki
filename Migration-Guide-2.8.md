@@ -83,3 +83,17 @@ class Jobs {
 class MyJobs extends Jobs {
 }
 ```
+
+## Stork extension properties config moved to the `quarkus` namespace
+
+Stork extension configuration is now aligned with the rest of extensions. Properties are now configured under the `quarkus` namespace.
+For configuring service discovery and load balancer strategies in the Stork extension, you can now use:
+
+```
+quarkus.stork.my-service.service-discovery.type=consul
+quarkus.stork.my-service.service-discovery.consul-host=localhost
+quarkus.stork.my-service.service-discovery.consul-port=8500
+
+quarkus.stork.my-service.load-balancer.type=least-response-time
+quarkus.stork.my-service.load-balancer.use-secure-random=true
+```
