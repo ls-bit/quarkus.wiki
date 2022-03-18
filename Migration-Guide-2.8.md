@@ -89,7 +89,7 @@ class MyJobs extends Jobs {
 Stork extension configuration is now aligned with the rest of extensions. Properties are now configured under the `quarkus` namespace.
 For configuring service discovery and load balancer strategies in the Stork extension, you can now use:
 
-```
+```properties
 quarkus.stork.my-service.service-discovery.type=consul
 quarkus.stork.my-service.service-discovery.consul-host=localhost
 quarkus.stork.my-service.service-discovery.consul-port=8500
