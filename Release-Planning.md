@@ -10,7 +10,7 @@ This development cycle will be a bit longer than usual.
 
 - Core CR1 on March 23rd
 - Core Final on March 30th
-- Full Platform release (and official announcement) on April 6th
+- Full Platform release (and official announcement) on April 12th (delayed due to severe sync issues with Maven Central)
 
 ## 2.7
 
