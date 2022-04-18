@@ -1,3 +1,25 @@
+## RESTEasy Reactive by default
+
+RESTEasy Reactive is now our default REST layer.
+It supports equally well reactive and traditional blocking workloads.
+
+Note that RESTEasy Classic is still around so you don't have to migrate your projects to RESTEasy Reactive if you are not inclined to do so.
+
+One other important change is that we don't force a REST layer on you when creating apps: prior to 2.8, we were automatically adding the RESTEasy extension when creating new projects in a lot of cases.
+This is not the case anymore:
+
+- If you create an application with no extensions (and with code examples enabled, which is the default), we will add RESTEasy Reactive automatically to show what a REST Quarkus application looks like.
+- If you have defined at least one extension, we will consider you want to specify the extensions explicitly and we won't force RESTEasy Reactive on you.
+
+If you want a REST layer in your applications, add `resteasy-reactive` to the set of extensions you select, or most probably `resteasy-reactive-jackson`.
+
+To learn more about RESTEasy Reactive, see:
+
+- [Our introduction to writing REST services](/guides/rest-json)
+- [The RESTEasy Reactive reference guide](/guides/resteasy-reactive)
+- [The REST Client Reactive guide](/guides/rest-client-reactive)
+- [The RESTEasy Reactive migration guide](/guides/resteasy-reactive-migration) - again, you can pursue with RESTEasy Classic if you like it!
+
 ## `quarkus-undertow-websockets` is gone
 
 The long time deprecated `quarkus-undertow-websockets` legacy extension is now removed. Use `quarkus-websockets` instead.
