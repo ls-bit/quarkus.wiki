@@ -20,6 +20,10 @@ To learn more about RESTEasy Reactive, see:
 - [The REST Client Reactive guide](/guides/rest-client-reactive)
 - [The RESTEasy Reactive migration guide](/guides/resteasy-reactive-migration) - again, you can pursue with RESTEasy Classic if you like it!
 
+## `quarkus-resteasy-mutiny` deprecated
+
+RESTEasy Reactive supports reactive programming via Mutiny in far more comprehensive manner that classic RESTEasy, so users of `quarkus-resteasy-mutiny` are encouraged to switch to RESTEasy Reactive.
+
 ## `quarkus-undertow-websockets` is gone
 
 The long time deprecated `quarkus-undertow-websockets` legacy extension is now removed. Use `quarkus-websockets` instead.
