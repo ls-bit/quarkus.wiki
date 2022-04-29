@@ -126,6 +126,6 @@ quarkus.stork.my-service.load-balancer.use-secure-random=true
 
 ## DevServices for Keycloak use Keycloak Quarkus distribution by default
 
-`DevServices for Keycloak` now use a `Quarkus-based` `Keycloak` distribution by default. The default image name is currently `quay.io/keycloak/keycloak:17.0.1`. If you'd like to use a `WildFly-based` `Keycloak` distribution then use `quay.io/keycloak/keycloak:17.0.1-legacy` name. Please note the version such as `17.0.1` will keep changing going forward.
+`DevServices for Keycloak` now use a `Quarkus-based` `Keycloak` distribution by default. The default image name is currently `quay.io/keycloak/keycloak:17.0.1`. If you'd like to use a `WildFly-based` `Keycloak` distribution then use a `quay.io/keycloak/keycloak:17.0.1-legacy` image name. Please note the version such as `17.0.1` will keep changing going forward.
 
-If you have to use older `WildFly-based` `Keycloak` distributions then please set `quarkus.keycloak.devservices.keycloak-x-image=false`
+If you have to use an older `WildFly-based` `Keycloak` distributions then please set `quarkus.keycloak.devservices.keycloak-x-image=false`
