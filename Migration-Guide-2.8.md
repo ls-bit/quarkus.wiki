@@ -15,10 +15,10 @@ If you want a REST layer in your applications, add `resteasy-reactive` to the se
 
 To learn more about RESTEasy Reactive, see:
 
-- [Our introduction to writing REST services](/guides/rest-json)
-- [The RESTEasy Reactive reference guide](/guides/resteasy-reactive)
-- [The REST Client Reactive guide](/guides/rest-client-reactive)
-- [The RESTEasy Reactive migration guide](/guides/resteasy-reactive-migration) - again, you can pursue with RESTEasy Classic if you like it!
+- [Our introduction to writing REST services](https://quarkus.io/guides/rest-json)
+- [The RESTEasy Reactive reference guide](https://quarkus.io/guides/resteasy-reactive)
+- [The REST Client Reactive guide](https://quarkus.io/guides/rest-client-reactive)
+- [The RESTEasy Reactive migration guide](https://quarkus.io/guides/resteasy-reactive-migration) - again, you can pursue with RESTEasy Classic if you like it!
 
 ## `quarkus-resteasy-mutiny` deprecated
 
