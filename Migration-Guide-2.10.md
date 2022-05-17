@@ -25,7 +25,7 @@ Lets say you have the following authorization policy uploaded to Keycloak:
      PolicyRepresentation policy = new PolicyRepresentation();
      policy.setName(name);
      policy.setType("script-" + code);
-     settings.getPolicies().add(policy);
+     authorizationSettings.getPolicies().add(policy);
      return policy;
  }
 ```
