@@ -4,7 +4,7 @@ Discussions about the release planning in relation to the Quarkus Platform are t
 
 **Everything that needs to be in a release needs to be merged the day before the release date.**
 
-## 2.10
+## 2.10 (Proposal)
 
 - Core CR1 on June 9th (this will be a Thursday due to JNation, we will have one less day of CR)
 - Core Final on June 15th
