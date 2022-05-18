@@ -59,4 +59,4 @@ and from `keycloak-scripts.json`:
 }
 ```
 
-`keycloak-scripts.json` will have to be converted to a jar and deployed to Keycloak.
+`keycloak-scripts.json` and `admin-policy.js` will have to be added to a jar and deployed to Keycloak.
