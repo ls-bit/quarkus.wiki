@@ -15,3 +15,8 @@ Except for Microsoft SQL Server, for which both the database and Testcontainers 
 - Database name: none
 - Username: `SA`
 - Password: `Quarkus123`
+
+## `jsoup` removed from `quarkus-bootstrap-bom`
+
+As a result of updating to Maven 3.8.6, `jsoup` was removed from `quarkus-bootstrap-bom` (`quarkus-bom` respectively).
+If you are using `jsoup`, you will have to add an explicit version to the respective dependency declaration.
