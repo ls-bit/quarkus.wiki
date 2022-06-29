@@ -20,3 +20,26 @@ Except for Microsoft SQL Server, for which both the database and Testcontainers 
 
 As a result of updating to Maven 3.8.6, `jsoup` was removed from `quarkus-bootstrap-bom` (`quarkus-bom` respectively).
 If you are using `jsoup`, you will have to add an explicit version to the respective dependency declaration.
+
+## New Redis API
+
+Quarkus 2.11 provides a new Redis API.
+Introducing this API has introduced a few breaking changes:
+
+* Host Providers are now identified using `@Identifier` instead of `@Named`
+* It is not possible to create dynamic clients - this was done to support pub/sub, which is now supported by the API
+
+We recommend migrating to this new API. The old one is still available, but has been deprecated and will be removed at some point.
+
+To migrate to the new API, we recommend injecting the `RedisDataSource` (or `ReactiveRedisDataSource`) in a constructor and then, retrieving the _group_ of commands you need in your application:
+
+```java
+private final KeyCommands<String> keyCommands;
+private final StringCommands<String, Long> countCommands;
+
+public IncrementService(RedisDataSource ds) {
+        countCommands = ds.string(Long.class);
+        keyCommands = ds.key(); 
+}
+```
+
