@@ -43,3 +43,6 @@ public IncrementService(RedisDataSource ds) {
 }
 ```
 
+## Qute
+
+In previous versions, `{[` and `]}` could be used to mark the content that should be rendered but not parsed. This syntax is now removed due to common collisions with constructs from other languages. The unparsed character data can only start with the sequence `{|` and it ends with the sequence `|}`.
