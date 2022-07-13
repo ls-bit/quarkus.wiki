@@ -54,5 +54,6 @@ If you are still referencing such old xsd files in your changelog xml files then
 ```xml
 <databaseChangeLog
         ...
-        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.13.xsd">
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.13.xsd">
 ```
