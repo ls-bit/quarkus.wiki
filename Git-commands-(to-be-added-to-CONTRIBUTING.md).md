@@ -16,11 +16,12 @@ pick 4f56c8d Update quarkus version to 1.3.0.CR2
 pick 73fdfb1 enable native build on java 11
 ```
 
-To change the commit, or merge them, edit the first word of each line.
-`pick` or `p` means that the commit it kept
-`reword` or `r` indicates you want to update the commit message 
-`squash` or `s` merges the commit with the previous line. It will invite you to update the commit message as the 2 messages are merged. 
-`fixup` or `f` is like squash but the commit message of the squashed commit is erased
+To change the commit, or merge them, edit the first word of each line:
+
+- `pick` or `p` means that the commit it kept
+- `reword` or `r` indicates you want to update the commit message 
+- `squash` or `s` merges the commit with the previous line. It will invite you to update the commit message as the 2 messages are merged. 
+- `fixup` or `f` is like squash but the commit message of the squashed commit is erased
 
 For example:
 
