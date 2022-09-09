@@ -4,13 +4,19 @@ Discussions about the release planning in relation to the Quarkus Platform are t
 
 **Everything that needs to be in a release needs to be merged the day before the release date.**
 
-## 2.13 (proposal)
+## 2.14 (Proposal)
+
+- Core CR1 on October 19th
+- Core Final on October 26th
+- Full Platform release (and official announcement) on November 2nd
+
+## 2.13
 
 - Core CR1 on September 14th
 - Core Final on September 21st
 - Full Platform release (and official announcement) on September 28th
 
-## 2.12 (proposal)
+## 2.12
 
 - Core CR1 on August 17th
 - Core Final on August 24th
