@@ -2,7 +2,7 @@ The [COMMITTERS guide](https://github.com/quarkusio/quarkus/blob/master/COMMITTE
 
 Discussions about the release planning in relation to the Quarkus Platform are taking place here: https://groups.google.com/g/quarkus-platform-coordination.
 
-**Everything that needs to be in a release needs to be merged the day before the release date.**
+**Everything that needs to be in a release needs to be merged until the day before the release date.**
 
 ## 2.14 (Proposal)
 
