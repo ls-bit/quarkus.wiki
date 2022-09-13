@@ -6,5 +6,5 @@ If you were previously using the configuration property `quarkus.hibernate-searc
 
 ## Gradle 7.5.1
 
-Quarkus now requires Gradle 7.5.1. If your project is using Gradle Wrapper, make sure to [update it](https://docs.gradle.org/current/userguide/gradle_wrapper.html#sec:upgrading_wrapper).
+Quarkus now requires Gradle 7.5.1. If your project is using Gradle Wrapper, make sure to [update it](https://docs.gradle.org/7.5.1/userguide/gradle_wrapper.html#sec:upgrading_wrapper).
 This upgrade should solve build issues such as out of memory and non-existent tasks that have been seen with previous Gradle versions.
