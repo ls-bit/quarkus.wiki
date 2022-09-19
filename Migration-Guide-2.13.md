@@ -7,3 +7,11 @@ Note that using `@ActivateRequestContext` on a method creates a request context 
 ## @TestHTTPResource URI
 
 When using @TestHTTPResource as described [here](https://github.com/quarkusio/quarkus/blob/2.13.0.CR1/docs/src/main/asciidoc/getting-started-testing.adoc#43-injecting-a-uri), the injected URI now also contains the any path that was specified in the `quarkus.http.root-path` configuration property.
+
+## @InjectMock
+
+The `quarkus-junit5-mockito` extension is internally using the `javax.enterprise.inject.spi.BeanManager#getBeans()` method to get the set of beans eligible for an `@InjectMock` injection point.
+Unfortunately, the behavior of `BeanManager#getBeans()` was broken - if no qualifier was specified then any bean that matching the required type was eligible for injection.
+However, the CDI specification mandates that the container must assume the `@Default` qualifier instead.
+As a result, a test that injects a mock of a bean with non-`@Default` qualifier and does not specify the qualifier explicitly will fail.
+A typical example is injection of a Reactive REST Client - an `@InjectMock` injection point needs to be annotated with `@org.eclipse.microprofile.rest.client.inject.RestClient`.
