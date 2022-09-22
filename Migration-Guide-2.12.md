@@ -16,5 +16,5 @@ If your application combines multiple authentication mechanisms including OIDC t
 ```
 quarkus.http.auth.permission.bearer.paths=/web-app
 quarkus.http.auth.permission.bearer.policy=authenticated
-quarkus.http.auth.permission.bearer.auth-mechanism=bearer
+quarkus.http.auth.permission.bearer.auth-mechanism=code
 ```
