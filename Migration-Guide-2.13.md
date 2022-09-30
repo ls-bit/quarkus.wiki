@@ -18,5 +18,5 @@ A typical example is injection of a Reactive REST Client - an `@InjectMock` inje
 
 ## OpenTelemetryClientFilter
 The OpenTelemetryClientFilter is not required to be registered manually anymore. 
-Before, when creating a programatic `javax.ws.rs.client.Client` with javax.ws.rs.client.ClientBuilder.newClient(), this filter was required to enable OpenTelemetry Tracing to create Spans for that client.
+Before, when creating a programatic `javax.ws.rs.client.Client` with `javax.ws.rs.client.ClientBuilder.newClient()`, this filter was required to enable OpenTelemetry Tracing to create Spans for that client.
 The Vert.x client now adds the OpenTelemetry instrumentation, simplifying this client's creation.
