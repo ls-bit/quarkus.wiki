@@ -15,3 +15,8 @@ Unfortunately, the behavior of `BeanManager#getBeans()` was broken - if no quali
 However, the CDI specification mandates that the container must assume the `@Default` qualifier instead.
 As a result, a test that injects a mock of a bean with non-`@Default` qualifier and does not specify the qualifier explicitly will fail.
 A typical example is injection of a Reactive REST Client - an `@InjectMock` injection point needs to be annotated with `@org.eclipse.microprofile.rest.client.inject.RestClient`.
+
+## OpenTelemetryClientFilter
+The OpenTelemetryClientFilter is not required to be registered manually anymore. 
+Before, when creating a programatic `javax.ws.rs.client.Client` with javax.ws.rs.client.ClientBuilder.newClient(), this filter was required to enable OpenTelemetry Tracing to create Spans for that client.
+The Vert.x client now adds the OpenTelemetry instrumentation, simplifying this client's creation.
