@@ -1,3 +1,8 @@
+## Flyway
+
+`quarkus.flyway.validate-on-migrate` is now enabled by default, which will cause the deployment to fail if you have modified migrations after they have been applied.
+You can either disable it, or enable `quarkus.flyway.repair-at-start` to align checksums in the history table with their current values.
+
 ## SmallRye Reactive Messaging
 
 Prior to Quarkus 2.13, the Reactive Messaging consuming methods were called with an active CDI request context, inadvertently propagated, and were never terminated. Quarkus corrects this behaviour and makes sure the request context is not activated unnecessarily on message consuming methods. Code relying on the presence of the `RequestScoped` beans might need to start a request scope explicitly; for example, using `@ActivateRequestContext` annotation on the message consuming method. 
