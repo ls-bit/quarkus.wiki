@@ -12,5 +12,5 @@ Please read the [Mapping configuration to objects](https://quarkus.io/guides/con
 ## OpenTelemetry exporters moved
 
 The `quarkus-opentelemetry-exporter-jaeger` extension was moved to the [quarkus-opentelemetry-exporter](https://github.com/quarkiverse/quarkus-opentelemetry-exporter) at Quarkiverse.
-The `quarkus-opentelemetry-exporter-otlp` extension was removed and its code now part of `quarkus-opentelemetry`, as the default exporter.
+The `quarkus-opentelemetry-exporter-otlp` extension was removed and the code is now part of `quarkus-opentelemetry`, as the default exporter.
 Your project dependencies need to be updated accordingly. The config properties remain the same.
