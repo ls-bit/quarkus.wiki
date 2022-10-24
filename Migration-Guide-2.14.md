@@ -29,3 +29,12 @@ The following changes impact multipart support in RESTEasy Reactive:
 - Multipart elements of other mime types (explicitely set) still use the appropriate `MessageBodyReader` infrastructure.
 - Multipart elements can now be wrapped in `List` in order to obtain all values of the part that have the same name.
 - Any client call including `@RestForm` or `@FormParam` parameters defaults to the `MediaType.APPLICATION_FORM_URLENCODED` content type, unless they are of the `File`, `Path`, `Buffer`, `Multi<Byte>` or `byte[]` types, in which case it defaults to the `MediaType.MULTIPART_FORM_DATA` content type.
+
+## Hibernate ORM with Panache deprecated methods removed
+
+We removed the following deprecated methods from Hibernate ORM with Panache and Hibernate ORM with Panache in Kotlin:
+
+- `io.quarkus.hibernate.orm.panache.PanacheRepositoryBase#getEntityManager(Class<?> clazz)`
+- `io.quarkus.hibernate.orm.panache.kotlin.PanacheRepositoryBase#getEntityManager(clazz: KClass<Any>)`
+
+Both can be replaced by `Panache.getEntityManager(Class<?> clazz)`.
