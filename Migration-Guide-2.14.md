@@ -32,7 +32,7 @@ The following changes impact multipart support in RESTEasy Reactive:
 
 ## Hibernate ORM with Panache deprecated methods removed
 
-We removed the following deprecated methods from Hibernate ORM with Panache and Hibernate ORM with Panache in Kotlin:
+The following deprecated methods from Hibernate ORM with Panache and Hibernate ORM with Panache in Kotlin was removed:
 
 - `io.quarkus.hibernate.orm.panache.PanacheRepositoryBase#getEntityManager(Class<?> clazz)`
 - `io.quarkus.hibernate.orm.panache.kotlin.PanacheRepositoryBase#getEntityManager(clazz: KClass<Any>)`
