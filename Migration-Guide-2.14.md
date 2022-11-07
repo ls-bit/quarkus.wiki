@@ -1,15 +1,15 @@
 ## GraalVM CE / Mandrel migration from 22.2 to 22.3
 
-Starting with 2.14 Quarkus defaults to using GraalVM CE / Mandrel 22.3 for generating native executables.
+Quarkus 2.14.0.Final still defaults to GraalVM CE / Mandrel 22.2 but, starting with 2.14.1.Final, Quarkus will default to using GraalVM CE / Mandrel 22.3 for generating native executables.
 
 ### Substitution (and other) annotations
 
-Starting with 22.3 Substitution (and other) annotations located under the package `com.oracle.svm.core.annotate` have been moved from `org.graalvm.nativeimage:svm:jar` to `org.graalvm.sdk:graal-sdk:jar`.
-If your code relies on any of these annotations please update your pom files accordingly, i.e., substituting the `svm` dependency with the `graal-sdk` one.
+Starting with 22.3, substitution (and other) annotations located under the package `com.oracle.svm.core.annotate` have been moved from `org.graalvm.nativeimage:svm:jar` to `org.graalvm.sdk:graal-sdk:jar`.
+If your code relies on any of these annotations, please update your pom files accordingly, i.e., substituting the `svm` dependency with the `graal-sdk` one.
 
 NOTE: Some annotations, like `@AlwaysInline` have been moved from `com.oracle.svm.core.annotate` to `com.oracle.svm.core`, and are not shipped in `org.graalvm.sdk:graal-sdk:jar`.
 If your code relies on such annotations, you are strongly advised to reconsider their use as they are not public API.
-If. however, they turn out to be mandatory for the correct functionality of your code please make sure to update the `import` statements in your source code and include `org.graalvm.nativeimage:svm:jar` in addition to `org.graalvm.sdk:graal-sdk:jar` in the dependencies of your project.
+If, however, they turn out to be mandatory for the correct functionality of your code please make sure to update the `import` statements in your source code and include `org.graalvm.nativeimage:svm:jar` in addition to `org.graalvm.sdk:graal-sdk:jar` in the dependencies of your project.
 
 ### Mandrel no longer providing Java 17 based releases
 
