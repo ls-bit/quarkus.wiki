@@ -26,10 +26,12 @@ NOTE: Some annotations, like `@AlwaysInline` have been moved from `com.oracle.sv
 If your code relies on such annotations, you are strongly advised to reconsider their use as they are not public API.
 If, however, they turn out to be mandatory for the correct functionality of your code please make sure to update the `import` statements in your source code and include `org.graalvm.nativeimage:svm:jar` in addition to `org.graalvm.sdk:graal-sdk:jar` in the dependencies of your project.
 
-### Mandrel no longer providing Java 17 based releases
+### Mandrel no longer providing Java 11 based releases
 
-Starting with 22.3, Mandrel no longer provides Java 17 based releases.
+Starting with 22.3, Mandrel no longer provides Java 11 based releases.
 As a result, if you used Mandrel builder images with the suffix `-java11` in the past, please be advised that such images will no longer be available, thus you are encouraged to use the `-java17` suffixed ones.
+Note, however,  that this doesn't mean that you may no longer produce native executables with Mandrel for Java 11 projects.
+You may still compile your Java 11 projects using OpenJDK 11 and produce native executables from the resulting Java 11 bytecode using the `-java17` Mandrel builder images.
 
 ## Flyway
 
