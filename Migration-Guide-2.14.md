@@ -58,3 +58,12 @@ The following deprecated methods from Hibernate ORM with Panache and Hibernate O
 - `io.quarkus.hibernate.orm.panache.kotlin.PanacheRepositoryBase#getEntityManager(clazz: KClass<Any>)`
 
 Both can be replaced by `Panache.getEntityManager(Class<?> clazz)`.
+
+## Quartz
+
+If you are storing your Quartz jobs in a database via JDBC, you will have to update your `JOB_DETAILS` table as a class name has changed.
+
+Executing the following query will fix the issue:
+```
+UPDATE JOB_DETAILS set JOB_CLASS_NAME = 'io.quarkus.quartz.runtime.QuartzSchedulerImpl$InvokerJob' WHERE JOB_CLASS_NAME = 'io.quarkus.quartz.runtime.QuartzScheduler$InvokerJob';
+```
