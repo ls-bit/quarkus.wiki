@@ -59,6 +59,13 @@ The following deprecated methods from Hibernate ORM with Panache and Hibernate O
 
 Both can be replaced by `Panache.getEntityManager(Class<?> clazz)`.
 
+## Hibernate Validator
+
+Quarkus doesn't support the manual creation of `ValidatorFactory`: you have to use the `ValidatorFactory` managed by Quarkus that you can inject via CDI.
+The main reason for this decision is that a `ValidatorFactory` has to be very carefully crafted to work in native executables.
+
+Until now, you could still do that and handle a `ValidatorFactory` yourself (if you could make it work...). Starting with 2.14, when some component of your application tries to create a `ValidatorFactory`, we actually return the `ValidatorFactory` managed by Quarkus. This is to improve the compatibility with components creating their own `ValidatorFactory`.
+
 ## Quartz
 
 If you are storing your Quartz jobs in a database via JDBC, you will have to update your `JOB_DETAILS` table as a class name has changed.
