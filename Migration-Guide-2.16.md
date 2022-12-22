@@ -11,3 +11,70 @@ For example, if, after a careful consideration, you decide that all Origins must
 quarkus.http.cors=true
 quarkus.http.cors.origins=*
 ```
+
+## <a id="quarkus-transaction">`QuarkusTransaction.run`/`QuarkusTransaction.call` are deprecated
+
+`QuarkusTransaction.run`/`QuarkusTransaction.call` are deprecated in favor of newly introduced, more explicit methods. Code relying on these methods should be updated as follows:
+
+```
+// Before
+QuarkusTransaction.run(() -> { ... });
+QuarkusTransaction.call(() -> { ... });
+// After
+QuarkusTransaction.requiringNew().run(() -> { ... });
+QuarkusTransaction.requiringNew().call(() -> { ... });
+
+
+// Before
+QuarkusTransaction.run(QuarkusTransaction.runOptions()
+        .semantic(RunOptions.Semantic.REQUIRED),
+        () -> { ... });
+QuarkusTransaction.call(QuarkusTransaction.runOptions()
+        .semantic(RunOptions.Semantic.REQUIRED),
+        () -> { ... });
+// After
+QuarkusTransaction.joiningExisting().run(() -> { ... });
+QuarkusTransaction.joiningExisting().call(() -> { ... });
+
+
+// Before
+QuarkusTransaction.run(QuarkusTransaction.runOptions()
+        .timeout(10)
+        .exceptionHandler((throwable) -> {
+            if (throwable instanceof SomeException) {
+               return RunOptions.ExceptionResult.COMMIT;
+            }
+            return RunOptions.ExceptionResult.ROLLBACK;
+        }),
+        () -> { ... });
+QuarkusTransaction.call(QuarkusTransaction.runOptions()
+        .timeout(10)
+        .exceptionHandler((throwable) -> {
+            if (throwable instanceof SomeException) {
+               return RunOptions.ExceptionResult.COMMIT;
+            }
+            return RunOptions.ExceptionResult.ROLLBACK;
+        }),
+        () -> { ... });
+// After
+QuarkusTransaction.requiringNew()
+        .timeout(10)
+        .exceptionHandler((throwable) -> {
+            if (throwable instanceof SomeException) {
+               return RunOptions.ExceptionResult.COMMIT;
+            }
+            return RunOptions.ExceptionResult.ROLLBACK;
+        })
+        .run(() -> { ... });
+QuarkusTransaction.requiringNew()
+        .timeout(10)
+        .exceptionHandler((throwable) -> {
+            if (throwable instanceof SomeException) {
+               return RunOptions.ExceptionResult.COMMIT;
+            }
+            return RunOptions.ExceptionResult.ROLLBACK;
+        })
+        .call(() -> { ... });
+```
+
+See the javadoc of `QuarkusTransaction` and the [documentation of programmatic transactions](https://quarkus.io/guides/transaction#programmatic-approach) for more information.
