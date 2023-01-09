@@ -4,6 +4,10 @@ Discussions about the release planning in relation to the Quarkus Platform are t
 
 **Everything that needs to be in a release needs to be merged until the day before the release date.**
 
+## 2.13.7.Final
+
+- Full Platform release on January 19th
+
 ## 2.16 (Proposal)
 
 - Core CR1 on January 11th
