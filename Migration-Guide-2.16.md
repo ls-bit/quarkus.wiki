@@ -81,3 +81,7 @@ QuarkusTransaction.requiringNew()
 ```
 
 See the javadoc of `QuarkusTransaction` and the [documentation of programmatic transactions](https://quarkus.io/guides/transaction#programmatic-approach) for more information.
+
+## JPA / Hibernate ORM
+
+* The configuration property `quarkus.hibernate-orm.globally-quoted-identifiers` is deprecated. Use [`quarkus.hibernate-orm.quote-identifiers.strategy = all`](https://quarkus.io/version/main/guides/hibernate-orm#quarkus-hibernate-orm_quarkus.hibernate-orm.quote-identifiers.strategy) instead. 
