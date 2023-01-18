@@ -19,4 +19,17 @@ Ideally you should remove such annotations since they are ignored, but if that's
 
 ## JPA / Hibernate ORM
 
-* The configuration property `quarkus.hibernate-orm.globally-quoted-identifiers` is deprecated. Use [`quarkus.hibernate-orm.quote-identifiers.strategy = all`](https://quarkus.io/version/main/guides/hibernate-orm#quarkus-hibernate-orm_quarkus.hibernate-orm.quote-identifiers.strategy) instead. 
+### Using `persistence.xml` files and `quarkus.hibernate-orm.*` configuration properties in the same application will fail
+
+When configuring the Hibernate ORM extension through both a `persistence.xml` file and `quarkus.hibernate-orm.*` properties in `application.properties`, Quarkus used to ignore `quarkus.hibernate-orm.*` properties, even though documentation stated the application would fail to start.
+  
+Quarkus will now fail as expected when it can detect such situations.
+  
+You can still chose between `persistence.xml` and `quarkus.hibernate-orm.*` properties:
+
+* To ignore `persistence.xml` files, set the configuration property `quarkus.hibernate-orm.persistence-xml.ignore` to `true`.
+* To use `persistence.xml files`, remove all `quarkus.hibernate-orm.*` properties from `application.properties`.
+
+### Configuration property `quarkus.hibernate-orm.globally-quoted-identifiers` is deprecated
+
+Use [`quarkus.hibernate-orm.quote-identifiers.strategy = all`](https://quarkus.io/version/main/guides/hibernate-orm#quarkus-hibernate-orm_quarkus.hibernate-orm.quote-identifiers.strategy) instead. 
