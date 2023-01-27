@@ -33,3 +33,8 @@ You can still chose between `persistence.xml` and `quarkus.hibernate-orm.*` prop
 ### Configuration property `quarkus.hibernate-orm.globally-quoted-identifiers` is deprecated
 
 Use [`quarkus.hibernate-orm.quote-identifiers.strategy = all`](https://quarkus.io/version/main/guides/hibernate-orm#quarkus-hibernate-orm_quarkus.hibernate-orm.quote-identifiers.strategy) instead. 
+
+## Kubernetes/OpenShift
+
+* Before, the generated container and service resources were only mapping the HTTP port of the Quarkus application. Now, the HTTPS port is also being mapped unless SSL is explicitly disabled using the property `quarkus.http.insecure-requests=disabled`. 
+* New property to select the port name to be used by the generated Ingress resource: `quarkus.kubernetes.ingress.target-port=https` (by default, its value is `http`).
