@@ -15,6 +15,11 @@ quarkus.http.cors.origins=*
 Please note that the same-site Origin requests will be supported without `quarkus.http.cors.origins` having to configured.
 Therefore configuring `quarkus.http.cors.origins` will only be required when the trusted 3rd party Origin requests should be allowed in which case allowing all Origins will be risky and unnecessary.
 
+## Micrometer
+
+By default, the metrics are now exported using the Prometheus format `application/openmetrics-text`,
+you can revert to the former format by specifying the `Accept` request header to `plain/text` (`curl -H "Accept: plain/text" localhost:8080/q/metrics/`).
+
 ## <a id="quarkus-transaction">`QuarkusTransaction.run`/`QuarkusTransaction.call` are deprecated
 
 `QuarkusTransaction.run`/`QuarkusTransaction.call` are deprecated in favor of newly introduced, more explicit methods. Code relying on these methods should be updated as follows:
