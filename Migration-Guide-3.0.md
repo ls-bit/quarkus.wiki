@@ -38,3 +38,10 @@ Use [`quarkus.hibernate-orm.quote-identifiers.strategy = all`](https://quarkus.i
 
 * Before, the generated container and service resources were only mapping the HTTP port of the Quarkus application. Now, the HTTPS port is also being mapped unless SSL is explicitly disabled using the property `quarkus.http.insecure-requests=disabled`. 
 * New property to select the port name to be used by the generated Ingress resource: `quarkus.kubernetes.ingress.target-port=https` (by default, its value is `http`).
+
+## `SameSite` is `Lax` by default for OIDC session cookie
+
+In the `2.16.0` and `2.16.1` releases, in OIDC `web-app` applications, OIDC session cookie had a `SameSite` attribute set to `Strict` by default. However `SameSite=Strict` introduced unpredictability in the way the session cookie can be handled by different browsers.
+Therefore starting from `3.0`, the session cookie will again have a `SameSite=Lax` attribute set by default.
+
+If you do have a `2.16.0` or `2.16.1` based application working with the session cookie having `SameSite=Strict` attribute, then please add the following configuration: `quarkus.oidc.authentication.cookie-same-site=strict`
