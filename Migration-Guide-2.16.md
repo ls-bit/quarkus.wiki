@@ -18,7 +18,7 @@ Therefore configuring `quarkus.http.cors.origins` will only be required when the
 ## Micrometer
 
 By default, the metrics are now exported using the Prometheus format `application/openmetrics-text`,
-you can revert to the former format by specifying the `Accept` request header to `plain/text` (`curl -H "Accept: plain/text" localhost:8080/q/metrics/`).
+you can revert to the former format by specifying the `Accept` request header to `plain/text` (`curl -H "Accept: text/plain" localhost:8080/q/metrics/`).
 
 ## <a id="quarkus-transaction">`QuarkusTransaction.run`/`QuarkusTransaction.call` are deprecated
 
