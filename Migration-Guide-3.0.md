@@ -17,6 +17,11 @@ Ideally you should remove such annotations since they are ignored, but if that's
 * Class `org.jboss.resteasy.reactive.server.core.multipart.MultipartFormDataOutput` has been moved to `org.jboss.resteasy.reactive.server.multipart.MultipartFormDataOutput`
 * Class `org.jboss.resteasy.reactive.server.core.multipart.PartItem` has been moved to ` org.jboss.resteasy.reactive.server.multipart.PartItem`
 
+### REST Client
+
+The REST Client no longer uses the server specific MessageBodyReader and MessageBodyWriter classes associated with Jackson (which used to be the case, but was unintentional). 
+The result is that applications that use both `quarkus-resteasy-reactive-jackson` and `quarkus-rest-client-reactive` now have to include `quarkus-rest-client-reactive-jackson`
+
 ## JPA / Hibernate ORM
 
 ### Using `persistence.xml` files and `quarkus.hibernate-orm.*` configuration properties in the same application will fail
