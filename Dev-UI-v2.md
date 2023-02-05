@@ -414,4 +414,29 @@ The name is rendered using a custom renderer to also contain an "update" action.
 
 The rest of the methods are implementing various actions.
 
+## Inject HTML content
+
+When your backend returns HTML content, you need to use the `unsafeHTML` function:
+
+
+```javascript
+import { unsafeHTML } from 'lit-html/directives/unsafe-html.js';
+
+// ...
+
+return html`<vaadin-icon icon="font-awesome-solid:syringe" title="channel"></vaadin-icon> ${unsafeHTML(component.description)}`
+```
+
+## Display an icon
+
+```javascript
+import '@vaadin/icon';
+
+//...
+
+html`<vaadin-icon icon="font-awesome-solid:syringe"></vaadin-icon>
+```
+
+Find the name of the icon at https://fontawesome.com/icons.
+
 
