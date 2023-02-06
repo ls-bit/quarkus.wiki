@@ -63,7 +63,7 @@ There are multiple Page Builder that helps with the creating of these pages:
 - TODO: add other builders
 
 
-## Use web components
+### Use web components
 
 One key difference with the previous dev UI is the usage of Web Components.
 So, a _card_ link can navigate to a _web component_ full page.
@@ -466,7 +466,7 @@ The name is rendered using a custom renderer to also contain an "update" action.
 
 The rest of the methods are implementing various actions.
 
-## Inject HTML content
+#### Inject HTML content
 
 When your backend returns HTML content, you need to use the `unsafeHTML` function:
 
@@ -479,7 +479,7 @@ import { unsafeHTML } from 'lit-html/directives/unsafe-html.js';
 return html`<vaadin-icon icon="font-awesome-solid:syringe" title="channel"></vaadin-icon> ${unsafeHTML(component.description)}`
 ```
 
-## Display an icon
+#### Display an icon
 
 ```javascript
 import '@vaadin/icon';
@@ -491,4 +491,22 @@ html`<vaadin-icon icon="font-awesome-solid:syringe"></vaadin-icon>
 
 Find the name of the icon at https://fontawesome.com/icons.
 
+#### Theme
 
+TODO: Show how to use css theme vars
+
+## Menu
+
+You can also add a link directly on the Menu, that points to your page:
+
+```
+WebComponentPageBuilder menuItemPageBuilder = Page.webComponentPageBuilder()
+                .icon("font-awesome-regular:face-grin-tongue-wink")
+                .componentLink("qwc-jokes-menu.js");
+
+MenuPageBuildItem menuPageBuildItem = new MenuPageBuildItem("Jokes", menuItemPageBuilder);
+```
+
+## Footer
+
+TODO: Show how to participate in the footer
