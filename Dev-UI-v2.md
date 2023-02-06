@@ -100,6 +100,27 @@ It defines the title of that page, the link to the web component JS file, and an
 
 The `createJsonRPCServiceForCache` defines a `JsonRPCProvidersBuildItem`, which will be the backend component interacting with the web component.
 
+### Build time data
+You can make data created at build time, available in your web component by using the `addBuildTimeData` method of the `CardPageBuildItem`:
+
+```
+CardPageBuildItem cardPageBuildItem = new CardPageBuildItem("Cache");
+cardPageBuildItem.addBuildTimeData("initialCaches", initialCache);
+
+```
+
+`initialCaches` can be any `JsonObject` or `JsonArray` or (if Jackson Databind is in your dependencies) any POJO.
+
+That will be available in your web component to import:
+
+```
+import { initialCaches } from 'cache-data';
+```
+Note the const being imported match the key you used in `addBuildTimeData` and the from is your extension name + `-data`;
+
+The value is then usable in your component as a normal Json object.
+
+
 ### The JSON RPC backend
 
 The Dev UI uses JSON RPC over a web socket. 
