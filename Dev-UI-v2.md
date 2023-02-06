@@ -5,7 +5,30 @@ This _new_ Dev UI uses [Web Components](https://www.webcomponents.org/introducti
 
 This page contains a list of _how to_ to help extend this new dev UI.
 
-## Add a card for an extension
+## Layout
+
+![devui1](https://user-images.githubusercontent.com/6836179/216869050-79d5da6b-2ebf-4c57-bfec-72eeec67a5c2.png)
+
+- Menu: Main sections of Dev UI
+- Page: Where sections and extensions can display their page
+- Card: Extensions can add links to their cards that will navigate to their (full) page.
+- Footer: Bottom drawer that allows log related content
+
+![devui2](https://user-images.githubusercontent.com/6836179/216869383-682abc2d-a1c8-49b3-bbbc-4b5b294ed9e6.png)
+
+When a extension linked is clicked, the extension has got full control of the page, and if the extension has more than one link on their card, those links will form the sub-menu in the header.
+
+Extensions can take part in the Dev UI in 3 ways:
+
+- Link(s) on their card
+- Menu item in the menu
+- Tab on the footer
+
+In most cases only linked on cards will be used.
+
+## Adding link(s) on a card for an extension
+
+Cards are automatically added for all extensions in the running project. By default information on the extension will be displayed (from 
 
 To add a card for an extension, create a _processor_ with a _build step_ producing an `io.quarkus.devui.spi.page.PageBuildItem`:
 
