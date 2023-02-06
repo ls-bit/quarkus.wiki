@@ -493,7 +493,12 @@ Find the name of the icon at https://fontawesome.com/icons.
 
 #### Theme
 
-TODO: Show how to use css theme vars
+Dev UI comes build in with a dark and light mode. The default will be determined by the user's OS setting (or light if not set).
+
+| Dark  | Light |
+| ------------- | ------------- |
+| ![devui-dark](https://user-images.githubusercontent.com/6836179/216878232-324b3e4c-4185-4410-aefa-44a9a3b18926.png) | ![devui-light](https://user-images.githubusercontent.com/6836179/216878249-780a1baf-b855-4353-9aac-cf72051f9f9b.png) |
+
 
 ## Menu
 
