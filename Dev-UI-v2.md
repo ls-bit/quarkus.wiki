@@ -109,7 +109,7 @@ cardPageBuildItem.addBuildTimeData("initialCaches", initialCache);
 
 ```
 
-`initialCaches` can be any `JsonObject` or `JsonArray` or (if Jackson Databind is in your dependencies) any POJO.
+`initialCaches` can be any `JsonObject` or `JsonArray` or any POJO.
 
 That will be available in your web component to import:
 
