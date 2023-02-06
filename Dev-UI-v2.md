@@ -9,10 +9,10 @@ This page contains a list of _how to_ to help extend this new dev UI.
 
 ![devui1](https://user-images.githubusercontent.com/6836179/216869050-79d5da6b-2ebf-4c57-bfec-72eeec67a5c2.png)
 
-- Menu: Main sections of Dev UI
-- Page: Where sections and extensions can display their page
-- Card: Extensions can add links to their cards that will navigate to their (full) page.
-- Footer: Bottom drawer that allows log related content
+- Menu: Main sections of Dev UI.
+- Page: Where sections and extensions can display their content.
+- Card: Extensions can add links to their cards that will navigate to their page (above) displaying their content.
+- Footer: Bottom drawer that allows log related content.
 
 ![devui2](https://user-images.githubusercontent.com/6836179/216869383-682abc2d-a1c8-49b3-bbbc-4b5b294ed9e6.png)
 
@@ -20,11 +20,11 @@ When a extension linked is clicked, the extension has got full control of the pa
 
 Extensions can take part in the Dev UI in 3 ways:
 
-- Link(s) on their card
-- Menu item in the menu
-- Tab on the footer
+- Link(s) on their card.
+- Menu item(s) in the menu.
+- Tab(s) in the footer.
 
-In most cases only linked on cards will be used.
+In most cases only links on cards will be used.
 
 ## Adding link(s) on a card for an extension
 
