@@ -499,6 +499,24 @@ Dev UI comes build in with a dark and light mode. The default will be determined
 | ------------- | ------------- |
 | ![devui-dark](https://user-images.githubusercontent.com/6836179/216878232-324b3e4c-4185-4410-aefa-44a9a3b18926.png) | ![devui-light](https://user-images.githubusercontent.com/6836179/216878249-780a1baf-b855-4353-9aac-cf72051f9f9b.png) |
 
+When using the underlying vaadin components, the theme is supported by default, and as a extension developer you do not need to do anything more. When using plain html or other components, you can use the CSS Variables as defined here: 
+
+[https://vaadin.com/docs/latest/styling/lumo/design-tokens/color](https://vaadin.com/docs/latest/styling/lumo/design-tokens/color)
+
+Example (in the web component):
+
+```
+static styles = css`
+        span {
+            cursor: pointer;
+            font-size: small;
+            color: var(--lumo-contrast-50pct);
+        }
+        span:hover {
+            color: var(--lumo-primary-color-50pct);
+        }`;
+
+```
 
 ## Menu
 
