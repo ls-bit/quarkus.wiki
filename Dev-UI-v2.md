@@ -1,7 +1,7 @@
 # Dev UI v2
 
 Quarkus 3 provides the base for a new Dev UI.
-This _new_ Dev UI uses Web Components (Google Lit and Vaadin) to provide a more interactive and modern experience.
+This _new_ Dev UI uses [Web Components](https://www.webcomponents.org/introduction) ([Lit](https://lit.dev/) and [Vaadin components](https://vaadin.com/docs/latest/components)) and [Json RPC](https://www.jsonrpc.org/) over [Web Sockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API), to provide a more interactive and modern experience.
 
 This page contains a list of _how to_ to help extend this new dev UI.
 
