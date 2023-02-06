@@ -507,6 +507,9 @@ WebComponentPageBuilder menuItemPageBuilder = Page.webComponentPageBuilder()
 MenuPageBuildItem menuPageBuildItem = new MenuPageBuildItem("Jokes", menuItemPageBuilder);
 ```
 
+![devui4](https://user-images.githubusercontent.com/6836179/216876881-a97f72c0-bb72-4f42-bc79-5217333c478f.png)
+
+
 ## Footer
 
 TODO: Show how to participate in the footer
