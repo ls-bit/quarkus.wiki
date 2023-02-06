@@ -24,26 +24,28 @@ Extensions can take part in the Dev UI in 3 ways:
 
 In most cases only links on cards will be used.
 
-## Adding link(s) on a card for an extension
+## Cards
 
-Cards are automatically added for all extensions in the running project. By default information on the extension will be displayed (from 
+Cards are automatically added for all extensions in the running project. By default information on the extension will be displayed (from `src/main/resources/META-INF/quarkus-extension.yaml`)
 
-To add a card for an extension, create a _processor_ with a _build step_ producing an `io.quarkus.devui.spi.page.PageBuildItem`:
+![devui3](https://user-images.githubusercontent.com/6836179/216871177-f6b913cc-a7ff-4fc2-8344-1701b2bb5afc.png)
+
+You can add links to that card by creating a _processor_ with a _build step_ producing an `io.quarkus.devui.spi.page.PageBuildItem`:
 
 ```java
 public class SmallRyeHealthDevUiProcessor {
 
     @BuildStep(onlyIf = IsDevelopment.class) // <1> Only for dev.
-    PageBuildItem create() {
-        PageBuildItem pageBuildItem = new PageBuildItem("Smallrye Health"); // <2> This name must be the extension name
+    CardPageBuildItem create() {
+        CardPageBuildItem cardPageBuildItem = new CardPageBuildItem("Smallrye Health"); // <2> This name must be the extension name
 
         // Add simple links
-        pageBuildItem.addPage(Page.externalPageBuilder("Health") // <3> The link label
+        cardPageBuildItem.addPage(Page.externalPageBuilder("Health") // <3> The link label
                 .icon("font-awesome-solid:stethoscope") // <4> The link icon
                 .url("/q/health")  // <5> The link target
                 .isJsonContent());  // <6> The type of content
 
-        pageBuildItem.addPage(Page.externalPageBuilder("Health UI")
+        cardPageBuildItem.addPage(Page.externalPageBuilder("Health UI")
                 .icon("font-awesome-solid:stethoscope")
                 .url("/q/health-ui")
                 .isHtmlContent());
@@ -54,10 +56,17 @@ public class SmallRyeHealthDevUiProcessor {
 }
 ```
 
+There are multiple Page Builder that helps with the creating of these pages:
+
+- `externalPageBuilder` - Build a link to a page that is outside of the scope of Dev UI. By default it will be embedded in the page view of the extension. To not embed it (but rather navigate out to the external link) use `.doNotEmbed()` on the builder.
+- `webComponentPageBuilder` - Build a link to a page that is rendered with a Web Component.
+- TODO: add other builders
+
+
 ## Use web components
 
 One key difference with the previous dev UI is the usage of Web Components.
-So, a _card_ can link to a _web component_.
+So, a _card_ link can navigate to a _web component_ full page.
 
 The web component interacts with the _backend_ using JSON RPC (over a web socket).
 It allows bi-directional interactions, including streams.
@@ -68,9 +77,9 @@ To create a card linking a web component, create a _processor_ with the followin
 public class CacheDevUiConsoleProcessor {
 
     @BuildStep(onlyIf = IsDevelopment.class)
-    PageBuildItem create(CurateOutcomeBuildItem bi) {
-        PageBuildItem pageBuildItem = new PageBuildItem("Cache"); // Must be the extension name
-        pageBuildItem.addPage(Page.webComponentPageBuilder()
+    CardPageBuildItem create(CurateOutcomeBuildItem bi) {
+        CardPageBuildItem cardPageBuildItem = new CardPageBuildItem("Cache"); // Must be the extension name
+        cardPageBuildItem.addPage(Page.webComponentPageBuilder()
                 .title("Caches")
                 .componentLink("cache-component.js")
                 .icon("font-awesome-solid:database"));
@@ -164,8 +173,9 @@ In our example, we have three methods:
 
 Note that these methods return JSON object / JSON array. 
 Other types are supported too, but JSON eases the integration with the frontend.
+When you have `Jackson Databind` in your dependencies you can also return a POJO. By default `Jackson Databind` is not included, so only use this when your extension is adding that to the dependencies anyway. 
 
-### The the Web component
+### The Web component
 
 The web component is implemented in JavaScript.
 The file is located in the _deployment_ module, in the `src/main/resources/dev-ui/<extension name>/` directory.
