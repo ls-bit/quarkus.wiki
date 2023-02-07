@@ -674,10 +674,8 @@ export class SmallryeReactiveMessagingComponent extends LitElement {
         super.connectedCallback();
         console.log("connected callback")
         this.jsonRpc.getInfo().then(jsonRpcResponse => {
-            console.log("info are:", jsonRpcResponse.result);
             this._channels = [];
             jsonRpcResponse.result.channels.forEach(c => {
-                console.log("Channel", c);
                 this._channels.push(c);
             });
         });
