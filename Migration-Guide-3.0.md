@@ -44,7 +44,7 @@ Use [`quarkus.hibernate-orm.quote-identifiers.strategy = all`](https://quarkus.i
 ### Removed deprecated properties
 
 | Deprecated Property | Property to use |
-|----------|:-------------:|------:|
+|:----------:|:------:|
 | quarkus.kubernetes.expose | quarkus.kubernetes.ingress.expose |
 | quarkus.openshift.expose | quarkus.openshift.route.expose |
 | quarkus.kubernetes.host | quarkus.kubernetes.ingress.host |
