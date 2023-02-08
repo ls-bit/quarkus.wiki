@@ -535,7 +535,62 @@ MenuPageBuildItem menuPageBuildItem = new MenuPageBuildItem("Jokes", menuItemPag
 
 ## Footer
 
-TODO: Show how to participate in the footer
+Lastly, an extension can add a tab to the footer log. This is typically used for things like logs and are 'always on' (unlike the cards and menus that load and unloads from the dom when the page is rendered).
+
+To add a tab, follow the same pattern as before:
+
+```
+WebComponentPageBuilder jokeLogPageBuilder = Page.webComponentPageBuilder()
+                .icon("font-awesome-regular:face-grin-tongue-wink")
+                .title("Joke Log")
+                .componentLink("qwc-jokes-log.js");
+```
+
+(Any type of page builder can be used)
+
+This will load a new tab (Joke Log) in the footer, that renders the `qwc-jokes-log.js` component.
+
+### Typical log layout and controls.
+
+![Screenshot_20230208_212658](https://user-images.githubusercontent.com/6836179/217504905-fa295d9d-375c-451b-a58c-bf9b221d7125.png)
+
+A log typically has a title (the tab heading), some controls and the log contents.
+
+You can add controls to your log by using the `LogController`:
+
+```
+import { LogController } from 'log-controller';
+
+export class QwcJokesLog extends LitElement {
+    jsonRpc = new JsonRpc("Jokes");
+    logControl = new LogController(this, "qwc-jokes-log");
+
+    // more code here...
+}
+```
+
+In your constructer you can add the buttons you want, with their functions to call on click, example:
+
+```
+constructor() {
+        super();
+        this.logControl
+                .addToggle("On/off switch", true, (e) => {
+                    this._toggleOnOffClicked(e);
+                }).addItem("Zoom out", "font-awesome-solid:magnifying-glass-minus", "grey", (e) => {
+                    this._zoomOut();
+                }).addItem("Zoom in", "font-awesome-solid:magnifying-glass-plus", "grey", (e) => {
+                    this._zoomIn();
+                }).addItem("Clear", "font-awesome-solid:trash-can", "#FF004A", (e) => {
+                    this._clearLog();
+                }).addFollow("Follow log", true , (e) => {
+                    this._toggleFollowLog(e);
+                });
+    }
+```
+
+You can stream a log from the server by using the JsonRPC Stream / Mutiny Multi support.
+
 
 ## Migrating from a _runtime_ template to a Web Component
 
