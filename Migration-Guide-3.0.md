@@ -65,3 +65,19 @@ In the `2.16.0` and `2.16.1` releases, in OIDC `web-app` applications, OIDC sess
 Therefore starting from `3.0`, the session cookie will again have a `SameSite=Lax` attribute set by default.
 
 If you do have a `2.16.0` or `2.16.1` based application working with the session cookie having `SameSite=Strict` attribute, then please add the following configuration: `quarkus.oidc.authentication.cookie-same-site=strict`
+
+## SmallRye Reactive Messaging
+
+### `vertx-kafka-client` dependency removed
+
+Since the `2.12.0` release the `vertx-kafka-client` dependency from the smallrye-reactive-messaging-kafka extension is marked for removal.
+While not used for client implementations, this dependency provided default Kafka serdes for `io.vertx.core.buffer.Buffer`, `io.vertx.core.json.JsonObject` and `io.vertx.core.json.JsonArray` types, from the [io.vertx.kafka.client.serialization](https://vertx.io/docs/apidocs/io/vertx/kafka/client/serialization/package-summary.html) package.
+
+The `3.0` release removes this dependency. Serdes mentioned above are still provided from the [io.quarkus.kafka.client.serialization](https://github.com/quarkusio/quarkus/tree/main/extensions/kafka-client/runtime/src/main/java/io/quarkus/kafka/client/serialization) package.
+
+### Split package resolution
+
+SmallRye Reactive Messaging proposes an [in-memory connector](https://smallrye.io/smallrye-reactive-messaging/4.3.0/concepts/testing/)
+ for testing purposes.
+
+The usage of this connector caused a split-package issue because its classes are provided from the `io.smallrye.reactive.messaging.providers.connectors`. This is resolved by moving these classes to `io.smallrye.reactive.messaging.providers.memory` package.
