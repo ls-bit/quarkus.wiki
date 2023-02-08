@@ -41,6 +41,21 @@ Use [`quarkus.hibernate-orm.quote-identifiers.strategy = all`](https://quarkus.i
 
 ## Kubernetes/OpenShift
 
+### Removed deprecated properties
+
+| Deprecated Property | Property to use |
+|----------|:-------------:|------:|
+| quarkus.kubernetes.expose | quarkus.kubernetes.ingress.expose |
+| quarkus.openshift.expose | quarkus.openshift.route.expose |
+| quarkus.kubernetes.host | quarkus.kubernetes.ingress.host |
+| quarkus.openshift.host | quarkus.openshift.route.host |
+| quarkus.kubernetes.group | quarkus.kubernetes.part-of |
+| quarkus.openshift.group | quarkus.openshift.part-of |
+
+Plus, properties without the `quarkus.` prefix will now be ignored. For example, before this version, we could add the property `kubernetes.name` and this property was mapped to `quarkus.kubernetes.name`. After this version, we're not going to do this any longer to avoid issues like https://github.com/quarkusio/quarkus/issues/30850.
+
+### The HTTPS container port is added to generated Pod resources
+
 * Before, the generated container and service resources were only mapping the HTTP port of the Quarkus application. Now, the HTTPS port is also being mapped unless SSL is explicitly disabled using the property `quarkus.http.insecure-requests=disabled`. 
 * New property to select the port name to be used by the generated Ingress resource: `quarkus.kubernetes.ingress.target-port=https` (by default, its value is `http`).
 
