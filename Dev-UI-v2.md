@@ -544,6 +544,9 @@ WebComponentPageBuilder jokeLogPageBuilder = Page.webComponentPageBuilder()
                 .icon("font-awesome-regular:face-grin-tongue-wink")
                 .title("Joke Log")
                 .componentLink("qwc-jokes-log.js");
+
+FooterPageBuildItem footerPageBuildItem = new FooterPageBuildItem("Jokes", jokeLogPageBuilder);
+footerProducer.produce(footerPageBuildItem);
 ```
 
 (Any type of page builder can be used)
