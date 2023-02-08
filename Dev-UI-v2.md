@@ -572,7 +572,7 @@ export class QwcJokesLog extends LitElement {
 }
 ```
 
-In your constructer you can add the buttons you want, with their functions to call on click, example:
+In your constructor you can add the buttons you want, with their functions to call on click, example:
 
 ```
 constructor() {
@@ -593,6 +593,8 @@ constructor() {
 ```
 
 You can stream a log from the server by using the JsonRPC Stream / Mutiny Multi support.
+
+![log](https://user-images.githubusercontent.com/6836179/217506955-08b73188-7e02-4223-9c4b-43cf25a51cca.gif)
 
 
 ## Migrating from a _runtime_ template to a Web Component
