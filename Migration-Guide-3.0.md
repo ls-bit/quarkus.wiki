@@ -12,6 +12,28 @@ javax.enterprise.inject.spi.DeploymentException: @Transactional will have no eff
 
 Ideally you should remove such annotations since they are ignored, but if that's not possible, set the configuration property `quarkus.arc.fail-on-intercepted-private-method` to `false` to revert to the previous behavior (warnings in logs).
 
+### Removed `@AlternativePriority`
+
+The `@AlternativePriority` annotation has been deprecated since Quarkus 2.6 and is removed in Quarkus 3.0.
+Replace all usages with the 2 annotations `@Alternative` and `@Priority`.
+
+Before:
+
+```java
+@AlternativePriority(1)
+```
+
+After:
+
+```java
+@Alternative
+@Priority(1)
+```
+
+It is preferable to use `jakarta.annotation.Priority`, but if you need to maintain compatibility with Quarkus 2.x and 3.x through mechanical transformation, you can use `io.quarkus.arc.Priority` as well.
+These 2 annotations are equivalent.
+Note that the `io.quarkus.arc.Priority` annotation is getting deprecated in Quarkus 3.0 and will be removed in the future.
+
 ## RESTEasy Reactive
 
 * Class `org.jboss.resteasy.reactive.server.core.multipart.MultipartFormDataOutput` has been moved to `org.jboss.resteasy.reactive.server.multipart.MultipartFormDataOutput`
