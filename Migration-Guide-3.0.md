@@ -39,6 +39,42 @@ You can still chose between `persistence.xml` and `quarkus.hibernate-orm.*` prop
 
 Use [`quarkus.hibernate-orm.quote-identifiers.strategy = all`](https://quarkus.io/version/main/guides/hibernate-orm#quarkus-hibernate-orm_quarkus.hibernate-orm.quote-identifiers.strategy) instead. 
 
+## Hibernate Reactive Panache
+
+This extension has undergone extensive refactoring.
+However, most of the changes do not affect the API.
+
+### Sessions and Transactions
+
+Two major internal changes include:
+
+* The current reactive `Mutiny.Session` is no longer stored in the CDI request context,
+* A Panache entity method execution is not offloaded on the current Vert.x context anymore.
+
+The consequence of these changes is that a user might need to take care of marking reactive session boundaries.
+For example most of the methods of a Hibernate Reactive Panache entity must be invoked within the scope of a reactive `Mutiny.Session`.
+In some cases, the session is opened automatically on demand. 
+For example, if a Panache entity method is invoked in a JAX-RS resource method in an application that includes the `quarkus-resteasy-reactive` extension.
+For other cases, there are both a declarative and a programmatic way to ensure the session is opened. 
+You can annotate a CDI business method that returns `Uni` with the `@WithSession` annotation. 
+The method will be intercepted and the returned `Uni` will be triggered within a scope of a reactive session.
+Alternatively, you can use the `Panache.withSession()` method to achieve the same effect.
+
+Also make sure to wrap methods that modify the database or involve multiple queries within a transaction.
+You can annotate a CDI business method that returns `Uni` with the `@WithTransaction` annotation. 
+The method will be intercepted and the returned `Uni` is triggered within a transaction boundary.
+Alternatively, you can use the `Panache.withTransaction()` method for the same effect.
+
+The `@ReactiveTransactional` annotation is deprecated and can only be used for methods that return `Uni`; this is validated at build time.
+Users are encouraged to use `@WithTransaction` instead.
+
+### Support of `Multi`
+
+Neither Hibernate Reactive nor reactive SQL clients support streaming.
+Furthermore, we are not able to provide a `Panache#withTransaction()` alternative for `io.smallrye.mutiny.Multi` without bypassing the Hibernate Reactive API.
+Therefore, we decided to remove the `stream()` methods from the `PanacheEntityBase`, `PanacheQuery` and `PanacheRepositoryBase`.
+You can replace the code like `MyEntity.<MyEntity> streamAll()` with something similar to `MyEntity.<MyEntity> listAll()).toMulti().chain(list -> Multi.createFrom().iterable(list))` (which is by the way very similar to the original internal implementation).
+
 ## Kubernetes/OpenShift
 
 ### Removed deprecated properties
