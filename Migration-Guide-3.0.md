@@ -38,6 +38,7 @@ Note that the `io.quarkus.arc.Priority` annotation is getting deprecated in Quar
 
 * Class `org.jboss.resteasy.reactive.server.core.multipart.MultipartFormDataOutput` has been moved to `org.jboss.resteasy.reactive.server.multipart.MultipartFormDataOutput`
 * Class `org.jboss.resteasy.reactive.server.core.multipart.PartItem` has been moved to ` org.jboss.resteasy.reactive.server.multipart.PartItem`
+* Class `org.jboss.resteasy.reactive.server.core.multipart.FormData` has been moved to `org.jboss.resteasy.reactive.server.multipart.FormData`
 
 ### REST Client
 
