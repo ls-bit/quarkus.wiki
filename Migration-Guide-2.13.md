@@ -61,6 +61,6 @@ The OpenTelemetryClientFilter is not required to be registered manually anymore.
 Before, when creating a programatic `javax.ws.rs.client.Client` with `javax.ws.rs.client.ClientBuilder.newClient()`, this filter was required to enable OpenTelemetry Tracing to create Spans for that client.
 The underlying Vert.x client, used by the reactive REST client, now adds the OpenTelemetry instrumentation, simplifying this client's creation.
 
-##CORS Filter returns HTTP 403 for failed preflight requests since 2.7.7.Final
+## CORS Filter returns HTTP 403 for failed preflight requests since 2.7.7.Final
 
 CORS filter used to return HTTP 200 status code and no Access-Control-Allow-Origin header when CORS preflight requests were failing. Now, HTTP 403 will be returned instead of 200 as well. Please update your tests which expect HTTP 200 status code for the failed preflight requests to check for HTTP 403 status code instead.
