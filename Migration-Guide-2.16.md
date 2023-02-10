@@ -9,7 +9,7 @@ CORS filter no longer supports all Origins by default when it is enabled and it 
 For example, if, after a careful consideration, you decide that all Origins must be supported, then you can do it like this:
 ```
 quarkus.http.cors=true
-quarkus.http.cors.origins=*
+quarkus.http.cors.origins=/.*/
 ```
 
 Please note that the same-site Origin requests will be supported without `quarkus.http.cors.origins` having to configured.
