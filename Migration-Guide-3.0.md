@@ -62,6 +62,13 @@ You can still chose between `persistence.xml` and `quarkus.hibernate-orm.*` prop
 
 Use [`quarkus.hibernate-orm.quote-identifiers.strategy = all`](https://quarkus.io/version/main/guides/hibernate-orm#quarkus-hibernate-orm_quarkus.hibernate-orm.quote-identifiers.strategy) instead. 
 
+## Hibernate Reactive
+
+It is no longer possible to inject a `Mutiny.Session` in a CDI bean.
+The main reason for this change is that the lifecycle of a reactive session does not fit the lifecycle of the CDI request context.
+And this mismatch can result in tricky errors.
+Users are encouraged to inject a `Mutiny.SessionFactory` instead and control the session lifecycle through the `SessionFactory#withSession()` and `SessionFactory#withTransaction()` methods.
+
 ## Hibernate Reactive Panache
 
 This extension has undergone extensive refactoring.
