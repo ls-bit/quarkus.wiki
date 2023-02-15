@@ -12,7 +12,7 @@ quarkus.http.cors=true
 quarkus.http.cors.origins=/.*/
 ```
 
-Please note that the same-site Origin requests will be supported without `quarkus.http.cors.origins` having to configured.
+Please note that the same-site Origin requests will be supported without `quarkus.http.cors.origins` having to be configured.
 Therefore configuring `quarkus.http.cors.origins` will only be required when the trusted 3rd party Origin requests should be allowed in which case allowing all Origins will be risky and unnecessary.
 
 ## Micrometer
