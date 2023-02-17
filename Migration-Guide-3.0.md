@@ -1,3 +1,11 @@
+## Testing
+
+### Removal of `@io.quarkus.test.junit.NativeImageTest` and `@io.quarkus.test.junit.DisabledOnNativeImageTest` annotations
+
+These annotations were marked as deprecated for removal since Quarkus 2.8.0.Final and they were finally removed. 
+
+Use `@io.quarkus.test.junit.QuarkusIntegrationTest` and `@io.quarkus.test.junit.DisabledOnIntegrationTest` respectively instead.
+
 ## CDI
 
 ### Interceptor annotations on private methods
