@@ -1,11 +1,3 @@
-## Testing
-
-### Removal of `@io.quarkus.test.junit.NativeImageTest` and `@io.quarkus.test.junit.DisabledOnNativeImageTest` annotations
-
-These annotations were marked as deprecated for removal since Quarkus 2.8.0.Final and they were finally removed. 
-
-Use `@io.quarkus.test.junit.QuarkusIntegrationTest` and `@io.quarkus.test.junit.DisabledOnIntegrationTest` respectively instead.
-
 ## CDI
 
 ### Interceptor annotations on private methods
@@ -155,3 +147,11 @@ SmallRye Reactive Messaging proposes an [in-memory connector](https://smallrye.i
  for testing purposes.
 
 The usage of this connector caused a split-package issue because its classes are provided from the `io.smallrye.reactive.messaging.providers.connectors`. This is resolved by moving these classes to `io.smallrye.reactive.messaging.providers.memory` package.
+
+## Testing
+
+### Removal of `@io.quarkus.test.junit.NativeImageTest` and `@io.quarkus.test.junit.DisabledOnNativeImageTest` annotations
+
+These annotations were marked as deprecated for removal since Quarkus 2.8.0.Final and they were finally removed. 
+
+Use `@io.quarkus.test.junit.QuarkusIntegrationTest` and `@io.quarkus.test.junit.DisabledOnIntegrationTest` respectively instead.
