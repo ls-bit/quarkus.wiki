@@ -43,11 +43,7 @@ Note that the `io.quarkus.arc.Priority` annotation is getting deprecated in Quar
 ### REST Client
 
 The REST Client no longer uses the server specific MessageBodyReader and MessageBodyWriter classes associated with Jackson (which used to be the case, but was unintentional). 
-The result is that applications that use both `quarkus-resteasy-reactive-jackson` and `quarkus-rest-client-reactive` now have to include `quarkus-rest-client-reactive-jackson`
-
-### JAXB
-
-When 
+The result is that applications that use both `quarkus-resteasy-reactive-jackson` and `quarkus-rest-client-reactive` now have to include `quarkus-rest-client-reactive-jackson` 
 
 ## JPA / Hibernate ORM
 
