@@ -45,6 +45,10 @@ Note that the `io.quarkus.arc.Priority` annotation is getting deprecated in Quar
 The REST Client no longer uses the server specific MessageBodyReader and MessageBodyWriter classes associated with Jackson (which used to be the case, but was unintentional). 
 The result is that applications that use both `quarkus-resteasy-reactive-jackson` and `quarkus-rest-client-reactive` now have to include `quarkus-rest-client-reactive-jackson`
 
+### JAXB
+
+When 
+
 ## JPA / Hibernate ORM
 
 ### Using `persistence.xml` files and `quarkus.hibernate-orm.*` configuration properties in the same application will fail
@@ -147,6 +151,18 @@ SmallRye Reactive Messaging proposes an [in-memory connector](https://smallrye.i
  for testing purposes.
 
 The usage of this connector caused a split-package issue because its classes are provided from the `io.smallrye.reactive.messaging.providers.connectors`. This is resolved by moving these classes to `io.smallrye.reactive.messaging.providers.memory` package.
+
+## JAXB
+
+The JAXB extension automatically detects the classes that are using JAXB annotations and registers these classes into the default `JAXBContext`. Then, before this release, the default `JAXBContext` was validated at runtime, so if there were issues or conflicts with the classes and JAXB, you cannot spot these issues until JAXB is actually used. After [these changes](https://github.com/quarkusio/quarkus/pull/31043), we're now validating the `JAXBContext` at build time, so you might now see JAXB exceptions at build time that you would need to address. 
+
+Moreover, we have added the property `quarkus.jaxb.exclude-classes` to exclude classes to be bounded to the `JAXBContext`. This property accepts a comma-separated list of fully qualified class names, for example:
+
+```
+quarkus.jaxb.exclude-classes=org.acme.one.Model,org.acme.two.Model
+```
+
+In this example, the classes `org.acme.one.Model` and `org.acme.two.Model` won't be automatically bounded to the default `JAXBContext`. 
 
 ## Testing
 
