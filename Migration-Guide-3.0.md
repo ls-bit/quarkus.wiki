@@ -186,3 +186,6 @@ Note that for the endpoint exposed on that management interface, the paths are r
 - the root path is configured using `quarkus.management.root-path`; `quarkus.http.root-path` is only used for the main HTTP server
 - the `quarkus.http.non-application-root-path` is not used for endpoints exposed on the management interface.
 
+## OpenTracing
+
+- OpenTracing support has been deprecated since Quarkus 2.14. We encourage moving to OpenTelemetry as soon as possible. The OpenTracing support will be removed soon.
