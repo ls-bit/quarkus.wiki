@@ -167,3 +167,22 @@ In this example, the classes `org.acme.one.Model` and `org.acme.two.Model` won't
 These annotations were marked as deprecated for removal since Quarkus 2.8.0.Final and they were finally removed. 
 
 Use `@io.quarkus.test.junit.QuarkusIntegrationTest` and `@io.quarkus.test.junit.DisabledOnIntegrationTest` respectively instead.
+
+
+## Keystore default password
+
+Quarkus used "password" as the default password for JWT key and keystores. This default value has been removed. So, if you used "password," you now need to configure that password in the application.properties file:
+
+```
+quarkus.oidc-client.credentials.jwt.key-store-password=password
+quarkus.oidc-client.credentials.jwt.key-password=password
+```
+
+## Management interface
+
+You can now expose the metrics and health endpoint on a separate HTTP server using `quarkus.management.enabled=true`. 
+Note that for the endpoint exposed on that management interface, the paths are resolved differently:
+
+- the root path is configured using `quarkus.management.root-path`; `quarkus.http.root-path` is only used for the main HTTP server
+- the `quarkus.http.non-application-root-path` is not used for endpoints exposed on the management interface.
+
