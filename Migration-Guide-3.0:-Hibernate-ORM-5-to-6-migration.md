@@ -38,7 +38,7 @@ See [here](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.a
 
 TODO mention the property introduced in https://github.com/quarkusio/quarkus/pull/31540
 
-## One identifier generators (sequence/table) per entity hierarchy instead of a single `hibernate_sequence`
+## One identifier generator (sequence/table) per entity hierarchy instead of a single `hibernate_sequence`
 
 NOTE: This is addressed by the <a href="#user-content-database-orm-compatibility">5.6 compatibility feature</a>.
 
