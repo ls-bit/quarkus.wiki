@@ -14,24 +14,83 @@ For a complete reference, refer to the official Hibernate ORM migration guides:
 
 ### Packages and hints: `javax.persistence.*` becomes `jakarta.persistence.*`
 
-Hibernate ORM 6 [implements Jakarta Persistence](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#jakarta-persistence):
+Hibernate ORM 6 implements Jakarta Persistence instead of Java EE Persistence API.
 
-* All references to packages `javax.persistence.*` must be replaced with `jakarta.persistence.*`
-* All references to [query hints](https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#jpql-query-hints) starting with `javax.persistence.*` must be replaced with `jakarta.persistence.*`.
-  Alternatively (and preferably), use constants from `org.hibernate.jpa.AvailableHints` instead of hardcoding the hint names.
+See [here](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#jakarta-persistence) for more information.
+
+**Actions**:
+
+* Replace all references to packages `javax.persistence.*` with `jakarta.persistence.*`
+* Replace all references to [query hints](https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#jpql-query-hints) starting with `javax.persistence.*` with `jakarta.persistence.*`.
+Alternatively (and preferably), use constants from `org.hibernate.jpa.AvailableHints` instead of hardcoding the hint names.
 
 ### Legacy Hibernate Criteria API
 
-The [deprecated, legacy Hibernate Criteria API (`org.hibernate.Criteria`) has been removed](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#legacy-hibernate-criteria-api).
+The deprecated, legacy Hibernate Criteria API (`org.hibernate.Criteria`) has been removed.
 
-Existing code relying on legacy Hibernate Criteria API must be moved to the [JPA Criteria API](https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#criteria).
+See [here](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#legacy-hibernate-criteria-api) for more information.
+
+**Action**: Migrate existing code that relies on legacy Hibernate Criteria API to the [JPA Criteria API](https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#criteria).
 
 ## Mapping/schema changes
 
-### Best-effort compatibility switch
+### <a id="database-orm-compatibility" /> Best-effort compatibility switch
 
 TODO mention the property introduced in https://github.com/quarkusio/quarkus/pull/31540
 
-### TODO
+## One identifier generators (sequence/table) per entity hierarchy instead of a single `hibernate_sequence`
 
-TODO - extract information from https://github.com/quarkusio/quarkus/pull/31540 and ORM migration guides
+NOTE: This is addressed by the <a href="#user-content-database-orm-compatibility">5.6 compatibility feature</a>.
+
+When using `@GeneratedValue` on an entity identifier
+and no identifier generator is assigned explicitly,
+Hibernate ORM will now assign a distinct identifier generator
+to each entity hierarchy.
+
+This means Hibernate ORM will expect a different database schema,
+where each entity hierarchy has its own sequence, for example,
+instead of a single `hibernate_sequence` for all entities.
+
+See [here](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#implicit-identifier-sequence-and-table-name) for more information.
+
+**Actions**:
+
+* Optionally, configure the identifier generation of each entity explicitly: 
+[sequence](https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-sequence), [identity column](https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-identity) or [table](https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-table).
+* Start your application with the setting `quarkus.hibernate-orm.database.generation=validate` to have Hibernate ORM log all schema incompatibilities, which will list all sequences that are missing.
+Depending on your mapping (e.g. if your mapping defines an identifier generator explicitly for each entity), there may not be any.
+* Update your database schema:
+  * Use DDL (SQL such as `create sequence [...]`) to create the missing sequences
+  * Use DDL to initialize sequences with the right value (which might be more than the maximum identifier currently in use: see the next section).
+
+## Increment size for sequences defaults to 50 instead of 1
+
+NOTE: This is addressed by the <a href="#user-content-database-orm-compatibility">5.6 compatibility feature</a>.
+
+When using `@GeneratedValue` on an entity identifier,
+and the corresponding identifier uses database sequences,
+and no increment size is defined explicitly,
+Hibernate ORM will now use a default increment size of 50 instead of 1,
+allowing it to [optimize identifier generation through pooling](https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-optimizer).
+
+This means Hibernate ORM will assume, upon retrieving the next value of a sequence,
+that it can actually put the 50 previous integers in a pool and use them as identifier IDs.
+
+This may lead to failures at runtime if:
+
+* Your sequence does not have the expected increment size (50).
+* OR you use an SQL import script to initialize data and then set your sequence to exactly the maximum identifier + 1.
+
+**Actions**:
+
+* Update your database schema:
+  * Use DDL (SQL such as `alter sequence [...]`) to set the increment size of your sequences to the right value.
+  * Use DDL to set the value of your sequences to something compatible with pooling,
+  i.e. `<the maximum identifier> + <increment size> + 1`, e.g. `(select max(id) + 50 + 1 from my_table)`.
+* Update your import scripts, if any:
+  * When updating the value of sequences at the end of a script, use the same formula as above.
+* Alternatively, if you do not wish to benefit from pooled identifier generation,
+set increment sizes explicitly in your mapping when you define identifier generators,
+using for example `@SequenceGenerator(..., allocationSize = 1)` .
+See [here](https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-sequence)
+for more information.
