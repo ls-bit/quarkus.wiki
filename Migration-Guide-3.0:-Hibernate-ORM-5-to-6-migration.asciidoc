@@ -1,3 +1,5 @@
+:toc:
+
 == What is this?
 
 This guide is intended as a quick reference about the most common issues when migration from Hibernate ORM 5.6 to 6.2 in the context of Quarkus (Quarkus 2 to 3).
