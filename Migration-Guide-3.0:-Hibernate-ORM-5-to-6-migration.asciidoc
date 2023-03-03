@@ -60,7 +60,7 @@ TODO mention the property introduced in https://github.com/quarkusio/quarkus/pul
 [[identifier-generator-structure]]
 === One identifier generator (sequence/table) per entity hierarchy instead of a single `hibernate_sequence`
 
-NOTE: This is addressed by the <<database-orm-compatibility,5.6 compatibility feature>>.
+NOTE: This is addressed by the <<database-orm-compatibility,5.6 compatibility switch>>.
 
 Affected applications::
 Any application using `@GeneratedValue` on an entity identifier
@@ -90,7 +90,7 @@ Depending on your mapping (e.g. if your mapping defines an identifier generator 
 [[sequence-increment-size]]
 === Increment size for sequences defined using `@GenericGenerator` defaults to 50 instead of 1
 
-NOTE: This is addressed by the <<database-orm-compatibility,5.6 compatibility feature>>.
+NOTE: This is addressed by the <<database-orm-compatibility,5.6 compatibility switch>>.
 
 Affected applications::
 Any application using `@GeneratedValue` on an entity identifier,
