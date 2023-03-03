@@ -14,6 +14,7 @@ For a complete reference, refer to the official Hibernate ORM migration guides:
 
 == API
 
+[[jakarta-persistence]]
 === Packages and hints: `javax.persistence.*` becomes `jakarta.persistence.*`
 
 Affected applications::
@@ -33,6 +34,7 @@ Actions::
 * Replace all references to https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#jpql-query-hints[query hints] starting with `javax.persistence.*` with `jakarta.persistence.*`.
 Alternatively (and preferably), use constants from `org.hibernate.jpa.AvailableHints` instead of hardcoding the hint names.
 
+[[legacy-criteria]]
 === Legacy Hibernate Criteria API
 
 Affected applications::
@@ -55,6 +57,7 @@ Migrate existing code that relies on legacy Hibernate Criteria API to the https:
 
 TODO mention the property introduced in https://github.com/quarkusio/quarkus/pull/31540
 
+[[identifier-generator-structure]]
 === One identifier generator (sequence/table) per entity hierarchy instead of a single `hibernate_sequence`
 
 NOTE: This is addressed by the <<database-orm-compatibility,5.6 compatibility feature>>.
@@ -84,7 +87,8 @@ Depending on your mapping (e.g. if your mapping defines an identifier generator 
 ** Use DDL (SQL such as `create sequence [...]`) to create the missing sequences
 ** Use DDL to initialize sequences with the right value (which might be more than the maximum identifier currently in use: see the next section).
 
-=== Increment size for sequences defaults to 50 instead of 1
+[[sequence-increment-size]]
+=== Increment size for sequences defined using `@GenericGenerator` defaults to 50 instead of 1
 
 NOTE: This is addressed by the <<database-orm-compatibility,5.6 compatibility feature>>.
 
