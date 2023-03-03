@@ -89,7 +89,8 @@ See [here](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.a
 
 #### Symptoms
 
-Persisting entities will fail with exceptions referring to missing or undefined sequences/tables.
+1. If schema validation is enabled, it will fail, mentioning an incorrect increment size for your sequences.
+2. Otherwise, persisting new entities will fail with exceptions referring to missing or undefined sequences/tables.
 
 #### Actions
 
@@ -123,7 +124,7 @@ Hibernate ORM will [pool the 50 previous integer values](https://docs.jboss.org/
 #### Symptoms
 
 1. If schema validation is enabled, it will fail, mentioning an incorrect increment size for your sequences.
-2. Otherwise, persisting entities will fail with exceptions referring to duplicate keys or violated primary key constraints.
+2. Otherwise, persisting new entities will fail with exceptions referring to duplicate keys or violated primary key constraints.
 
 #### Actions
 
