@@ -197,6 +197,15 @@ Note that for the endpoint exposed on that management interface, the paths are r
 ## OpenTelemetry
 
 OpenTelemetry (OTel) 1.23.1 introduced breaking changes. Some of them are:
+- HTTP span names are now "{http.method} {http.route}" instead of just "{http.route}".
+- All methods in all *Getter classes in instrumentation-api-semconv have been renamed to use the get*() naming scheme
+- Semantic conventions changes:
+| Deprecated attribute | Property to use |
+|:----------:|:------:|
+| messaging.destination_kind | messaging.destination.kind |
+| messaging.destination | messaging.destination.name |
+| messaging.consumer_id | messaging.consumer.id |
+| messaging.kafka.consumer_group | messaging.kafka.consumer.group |
 
 ## OpenTracing
 
