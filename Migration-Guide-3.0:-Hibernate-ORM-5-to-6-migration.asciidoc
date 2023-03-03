@@ -126,6 +126,8 @@ Hibernate ORM will now assume a sequence mapped with `@GenericGenerator` has an 
 +
 Upon retrieving the next value of a sequence,
 Hibernate ORM will https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-optimizer[pool the 50 previous integer values] to use them as identifier IDs.
++
+See https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#defaults-for-implicit-sequence-generators[here] for more information.
 Symptoms::
 . If schema validation is enabled, it will fail, mentioning an incorrect increment size for your sequences.
 . Otherwise, persisting new entities will fail with exceptions referring to duplicate keys or violated primary key constraints.
