@@ -68,18 +68,16 @@ Depending on your mapping (e.g. if your mapping defines an identifier generator 
 NOTE: This is addressed by the <a href="#user-content-database-orm-compatibility">5.6 compatibility feature</a>.
 
 When using `@GeneratedValue` on an entity identifier,
-and the corresponding identifier uses database sequences,
+and the corresponding identifier generator uses database sequences,
 and no increment size is defined explicitly,
-Hibernate ORM will now use a default increment size of 50 instead of 1,
-allowing it to [optimize identifier generation through pooling](https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-optimizer).
-
-This means Hibernate ORM will assume, upon retrieving the next value of a sequence,
-that it can actually put the 50 previous integers in a pool and use them as identifier IDs.
+Hibernate ORM will now assume the sequence has an increment size of 50 instead of 1.
+Upon retrieving the next value of a sequence,
+Hibernate ORM will [pool the 50 previous integer values](https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-optimizer) to use them as identifier IDs.
 
 This may lead to failures at runtime if:
 
 * Your sequence does not have the expected increment size (50).
-* OR you use an SQL import script to initialize data and then set your sequence to exactly the maximum identifier + 1.
+* OR you use an SQL import script to initialize data and then set your sequence to exactly the highest identifier + 1.
 
 **Actions**:
 
