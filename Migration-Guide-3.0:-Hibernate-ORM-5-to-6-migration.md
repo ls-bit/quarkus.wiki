@@ -89,7 +89,7 @@ See [here](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.a
 
 #### Symptoms
 
-1. If schema validation is enabled, it will fail, mentioning an incorrect increment size for your sequences.
+1. If schema validation is enabled, it will fail, mentioning missing or undefined sequences/tables.
 2. Otherwise, persisting new entities will fail with exceptions referring to missing or undefined sequences/tables.
 
 #### Actions
