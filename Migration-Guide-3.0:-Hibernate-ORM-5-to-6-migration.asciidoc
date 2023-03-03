@@ -50,12 +50,37 @@ Compilation failure.
 Actions::
 Migrate existing code that relies on legacy Hibernate Criteria API to the https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#criteria[JPA Criteria API].
 
-== Mapping/schema changes
+[[database-schema]]
+== Database schema changes
 
 [[database-orm-compatibility]]
 === Best-effort Hibernate ORM 5.6 compatibility switch
 
-TODO mention the property introduced in https://github.com/quarkusio/quarkus/pull/31540
+If you are in a hurry and want to address API/behavior issues and keep (most) schema changes for later,
+you can take advantage of the https://github.com/quarkusio/quarkus/pull/31540[Hibernate ORM 5.6 database compatibility switch]:
+
+```properties
+quarkus.hibernate-orm.database.orm-compatibility.version = 5.6
+```
+
+When this property is set, Quarkus attempts to configure Hibernate ORM
+to exchange data with the database as the given version of Hibernate ORM would have,
+*on a best-effort basis*.
+
+[WARNING]
+====
+* Schema validation may still fail in some cases:
+this attempts to make Hibernate ORM 6+ behave correctly at runtime,
+but it may still expect a different (but runtime-compatible) schema.
+* Robust test suites are still useful and recommended:
+you should still check that your application behaves as intended with your legacy schema.
+* This feature is inherently unstable:
+some aspects of it may stop working in future versions of Quarkus,
+and older versions will be dropped as Hibernate ORM changes pile up
+and support for those older versions becomes too unreliable.
+* You should still plan a migration of your schema to a newer version of Hibernate ORM.
+For help with migration, refer to the rest of this guide.
+====
 
 [[identifier-generator-structure]]
 === One identifier generator (sequence/table) per entity hierarchy instead of a single `hibernate_sequence`
@@ -109,8 +134,8 @@ Actions::
 ** Use DDL (SQL such as `alter sequence [...]`) to set the increment size of your sequences to the right value, i.e. to the allocation size of your identifier generators, which defaults to 50 since Hibernate ORM 6.
 ** Use DDL to set the value of your sequences to something compatible with pooling,
  i.e. `&lt;the maximum identifier&gt; + &lt;increment/allocation size&gt; + 1`, e.g. `(select max(id) + 50 + 1 from my_table)`.
-* Update your import scripts, if any:
-** When updating the value of sequences at the end of a script, use the same formula as above.
+* Update your SQL import scripts, if any:
+** When updating the value of sequences at the end of an SQL script, use the same formula as above.
 * Alternatively, if you do not wish to benefit from pooled identifier generation,
 set increment sizes explicitly in your mapping when you define identifier generators,
 using for example `@SequenceGenerator(..., allocationSize = 1)` instead of `@GenericGenerator`.
