@@ -104,9 +104,9 @@ Symptoms::
 . Otherwise, persisting new entities will fail with exceptions referring to duplicate keys or violated primary key constraints.
 Actions::
 * Update your database schema:
-** Use DDL (SQL such as `alter sequence [...]`) to set the increment size of your sequences to the right value.
+** Use DDL (SQL such as `alter sequence [...]`) to set the increment size of your sequences to the right value, i.e. to the allocation size of your generators, which defaults to 50.
 ** Use DDL to set the value of your sequences to something compatible with pooling,
- i.e. `&lt;the maximum identifier&gt; + &lt;increment size&gt; + 1`, e.g. `(select max(id) + 50 + 1 from my_table)`.
+ i.e. `&lt;the maximum identifier&gt; + &lt;increment/allocation size&gt; + 1`, e.g. `(select max(id) + 50 + 1 from my_table)`.
 * Update your import scripts, if any:
 ** When updating the value of sequences at the end of a script, use the same formula as above.
 * Alternatively, if you do not wish to benefit from pooled identifier generation,
