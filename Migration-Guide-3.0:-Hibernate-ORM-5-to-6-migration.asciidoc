@@ -109,6 +109,6 @@ Actions::
 ** When updating the value of sequences at the end of a script, use the same formula as above.
 * Alternatively, if you do not wish to benefit from pooled identifier generation,
 set increment sizes explicitly in your mapping when you define identifier generators,
-using for example `@SequenceGenerator(..., allocationSize = 1)` .
+using for example `@SequenceGenerator(..., allocationSize = 1)` instead of `@GenericGenerator`.
 See https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-sequence[here]
 for more information.
