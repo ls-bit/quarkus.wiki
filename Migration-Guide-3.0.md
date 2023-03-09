@@ -154,7 +154,7 @@ The `3.0` release removes this dependency. Serdes mentioned above are still prov
 SmallRye Reactive Messaging proposes an [in-memory connector](https://smallrye.io/smallrye-reactive-messaging/4.3.0/concepts/testing/)
  for testing purposes.
 
-The usage of this connector caused a split-package issue because its classes are provided from the `io.smallrye.reactive.messaging.providers.connectors`. This is resolved by moving these classes to `io.smallrye.reactive.messaging.providers.memory` package.
+The usage of this connector caused a split-package issue because its classes are provided from the `io.smallrye.reactive.messaging.providers.connectors`. This is resolved by moving these classes to `io.smallrye.reactive.messaging.memory` package.
 
 ## JAXB
 
