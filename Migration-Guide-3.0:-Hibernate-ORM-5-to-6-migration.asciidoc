@@ -69,19 +69,23 @@ or `org.hibernate.spatial.dialect.postgis.PostgisPG94Dialect`
 are deprecated and will lead to warnings on startup.
 +
 See https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#version-specific-and-spatial-dialects[here] for more information.
++
+Additionally, the Quarkus-specific H2 dialect `io.quarkus.hibernate.orm.runtime.dialect.QuarkusH2Dialect`
+was removed as it is no longer necessary.
 Symptoms::
 * Deprecation warning on startup.
+* Build or startup failure if you try to use `io.quarkus.hibernate.orm.runtime.dialect.QuarkusH2Dialect` explicitly.
 Actions::
 * For `application.properties`:
 ** Change the configuration property `quarkus.hibernate-orm.dialect`:
 *** If your database is https://quarkus.io/version/main/guides/hibernate-orm#hibernate-dialect-supported-databases[officially supported], 
 remove it: it is no longer necessary and will be inferred automatically.
 *** If your database is https://quarkus.io/version/main/guides/hibernate-orm#hibernate-dialect-other-databases[not officially supported],
-replace the value with the corresponding version-independent dialect class,
-e.g. `org.hibernate.dialect.PostgreSQLDialect` instead of `org.hibernate.dialect.PostgreSQL91Dialect`.necessary.
-*** Set the database version through configuration property `quarkus.datasource.db-version`.
+switch to the corresponding version-independent dialect class,
+e.g. `org.hibernate.dialect.PostgreSQLDialect` instead of `org.hibernate.dialect.PostgreSQL91Dialect`.
+** Set the database version through configuration property `quarkus.datasource.db-version`.
 * For `persistence.xml`:
-** Switch to the version-independent dialect class,
+** Switch to the corresponding version-independent dialect class,
 e.g. `org.hibernate.dialect.PostgreSQLDialect` instead of `org.hibernate.dialect.PostgreSQL91Dialect`.
 ** Set the database version through configuration property `jakarta.persistence.database-product-version`.
 
