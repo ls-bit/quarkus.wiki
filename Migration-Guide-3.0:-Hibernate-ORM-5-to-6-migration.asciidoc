@@ -12,6 +12,7 @@ For a complete reference, refer to the official Hibernate ORM migration guides:
 * https://github.com/hibernate/hibernate-orm/blob/6.1/migration-guide.adoc[From Hibernate ORM 6.0 to 6.1]
 * https://github.com/hibernate/hibernate-orm/blob/6.2/migration-guide.adoc[From Hibernate ORM 6.1 to 6.2]
 
+[[api]]
 == API
 
 [[jakarta-persistence]]
@@ -49,6 +50,40 @@ Symptoms::
 Compilation failure.
 Actions::
 Migrate existing code that relies on legacy Hibernate Criteria API to the https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#criteria[JPA Criteria API].
+
+[[configuration]]
+== Configuration
+
+[[dialect]]
+=== Version-specific and spatial-specific dialects are deprecated
+
+Affected applications::
+Any application configuring a Hibernate ORM dialect explicitly.
++
+Such application would use the configuration property `quarkus.hibernate-orm.dialect` in `application.properties`/`application.yaml`,
+or the configuration property `hibernate.dialect` in `persistence.xml`.
+Breaking change::
+Hibernate ORM 6 is now able to handle multiple versions and spatial variants of a database within a single dialect class;
+as a result, version-specific and spatial-specific dialect classes such as `org.hibernate.dialect.PostgreSQL91Dialect`
+or `org.hibernate.spatial.dialect.postgis.PostgisPG94Dialect`
+are deprecated and will lead to warnings on startup.
++
+See https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#version-specific-and-spatial-dialects[here] for more information.
+Symptoms::
+* Deprecation warning on startup.
+Actions::
+* For `application.properties`:
+  * Change the configuration property `quarkus.hibernate-orm.dialect`:
+    * If your database is https://quarkus.io/version/main/guides/hibernate-orm#hibernate-dialect-supported-databases[officially supported], 
+    remove it: it is no longer necessary and will be inferred automatically.
+    * If your database is https://quarkus.io/version/main/guides/hibernate-orm#hibernate-dialect-other-databases[not officially supported],
+    replace the value with the corresponding version-independent dialect class,
+    e.g. `org.hibernate.dialect.PostgreSQLDialect` instead of `org.hibernate.dialect.PostgreSQL91Dialect`.necessary.
+  * Set the database version through configuration property `quarkus.datasource.db-version`.
+* For `persistence.xml`:
+  * Switch to the version-independent dialect class,
+  e.g. `org.hibernate.dialect.PostgreSQLDialect` instead of `org.hibernate.dialect.PostgreSQL91Dialect`.
+  * Set the database version through configuration property `jakarta.persistence.database-product-version`.
 
 [[database-schema]]
 == Database schema and data serialization/deserialization changes
