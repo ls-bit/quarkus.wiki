@@ -73,17 +73,17 @@ Symptoms::
 * Deprecation warning on startup.
 Actions::
 * For `application.properties`:
-  * Change the configuration property `quarkus.hibernate-orm.dialect`:
-    * If your database is https://quarkus.io/version/main/guides/hibernate-orm#hibernate-dialect-supported-databases[officially supported], 
-    remove it: it is no longer necessary and will be inferred automatically.
-    * If your database is https://quarkus.io/version/main/guides/hibernate-orm#hibernate-dialect-other-databases[not officially supported],
-    replace the value with the corresponding version-independent dialect class,
-    e.g. `org.hibernate.dialect.PostgreSQLDialect` instead of `org.hibernate.dialect.PostgreSQL91Dialect`.necessary.
-  * Set the database version through configuration property `quarkus.datasource.db-version`.
+** Change the configuration property `quarkus.hibernate-orm.dialect`:
+*** If your database is https://quarkus.io/version/main/guides/hibernate-orm#hibernate-dialect-supported-databases[officially supported], 
+remove it: it is no longer necessary and will be inferred automatically.
+*** If your database is https://quarkus.io/version/main/guides/hibernate-orm#hibernate-dialect-other-databases[not officially supported],
+replace the value with the corresponding version-independent dialect class,
+e.g. `org.hibernate.dialect.PostgreSQLDialect` instead of `org.hibernate.dialect.PostgreSQL91Dialect`.necessary.
+*** Set the database version through configuration property `quarkus.datasource.db-version`.
 * For `persistence.xml`:
-  * Switch to the version-independent dialect class,
-  e.g. `org.hibernate.dialect.PostgreSQLDialect` instead of `org.hibernate.dialect.PostgreSQL91Dialect`.
-  * Set the database version through configuration property `jakarta.persistence.database-product-version`.
+** Switch to the version-independent dialect class,
+e.g. `org.hibernate.dialect.PostgreSQLDialect` instead of `org.hibernate.dialect.PostgreSQL91Dialect`.
+** Set the database version through configuration property `jakarta.persistence.database-product-version`.
 
 [[database-schema]]
 == Database schema and data serialization/deserialization changes
