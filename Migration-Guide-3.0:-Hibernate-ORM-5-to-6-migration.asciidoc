@@ -70,13 +70,19 @@ are deprecated and will lead to warnings on startup.
 +
 See https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#version-specific-and-spatial-dialects[here] for more information.
 +
-Additionally, the Quarkus-specific H2 dialect `io.quarkus.hibernate.orm.runtime.dialect.QuarkusH2Dialect`
+Additionally, some dialects have moved to a new Maven artifact, `org.hibernate.orm:hibernate-community-dialects`,
+because they are <<unsupported-databases,no longer supported in Hibernate ORM Core>>.
++
+See https://github.com/hibernate/hibernate-orm/blob/6.0/dialects.adoc#dialects[here for more information about dialects that are supported in Hibernate ORM Core],
+and https://github.com/hibernate/hibernate-orm/blob/6.2/migration-guide.adoc#removal-of-support-for-legacy-database-versions[here for more information about supported versions].
++
+Finally, the Quarkus-specific H2 dialect `io.quarkus.hibernate.orm.runtime.dialect.QuarkusH2Dialect`
 was removed as it is no longer necessary.
 Symptoms::
 * Deprecation warning about the dialect on startup.
 * Build or startup failure if the application attempts to use dialects that have been removed
 such as `io.quarkus.hibernate.orm.runtime.dialect.QuarkusH2Dialect`
-or that <<unsupported-databases,moved to hibernate-community-dialects>>.
+or that moved to `hibernate-community-dialects`.
 Actions::
 . Change the configuration property `quarkus.hibernate-orm.dialect` (in `application.properties`) / `hibernate.dialect` (in `persistence.xml`):
 ** If you use `application.properties`,
