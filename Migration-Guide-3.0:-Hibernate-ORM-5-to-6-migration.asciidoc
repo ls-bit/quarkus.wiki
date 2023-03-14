@@ -228,7 +228,7 @@ instead of `Types.TINYINT` in Hibernate ORM 5.
 * `Instant` maps to `SqlTypes.TIMESTAMP_UTC`, instead of `Types.TIMESTAMP` in Hibernate ORM 5.
 * `ZonedDateTime` and `OffsetDateTime` map to `SqlTypes.TIMESTAMP_WITH_TIMEZONE` instead of `Types.TIMESTAMP` in Hibernate ORM 5.
 Additionally, if the database does not properly store timezones, values are normalized to UTC upon serialization,
-instead of the Hibernate ORM 5 behavior that was to normalized to the TZ configured through `hibernate.jdbc.time_zone`, defaulting to the JVM timezone.
+instead of the Hibernate ORM 5 behavior that was to normalize to the timezone configured through `quarkus.hibernate-orm.jdbc.timezone`, defaulting to the JVM timezone.
 +
 For more information, see https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#duration-mapping-changes[here for `Duration],
 https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#uuid-mapping-changes[here for `UUID`]
@@ -251,7 +251,7 @@ Actions::
 Depending on your database this might require multiple steps, e.g. renaming the old column, creating the new column, copying the data from the old to the new column, and finally deleting the old column.
 . For `ZonedDateTime` and `OffsetDateTime`, if you were previously effectively using a normalization timezone (`hibernate.jdbc.time_zone` or JVM timezone) different from UTC:
 ** Use SQL `UPDATE` statements to convert data to the timezone expected by Hibernate ORM (UTC).
-** Alternatively, https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#_time_zone_storage[configure timezone storage explicitly] (`NORMALIZE` will give you Hibernate ORM 5's behavior).
+** Alternatively, configure timezone storage explicitly through configuration property https://quarkus.io/guides/hibernate-orm#quarkus-hibernate-orm_quarkus.hibernate-orm.mapping.timezone.default-storage[`quarkus.hibernate-orm.mapping.timezone.default-storage`]; setting it to `normalize` will give you Hibernate ORM 5's behavior.
 
 [[unsupported-databases]]
 === Some databases and older database versions are no longer supported in Hibernate ORM
