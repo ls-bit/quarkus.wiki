@@ -303,12 +303,7 @@ but not compatible with `MariaDB102Dialect` (which uses ID generation tables).
 ** No information at the moment. Feel free to open an issue to suggest more information to add to this guide.
 Symptoms::
 * Deprecation warning about the dialect on startup.
-* If schema management is enabled, it may fail:
-** Schema validation may fail for example on MariaDB 10.2 and older, mentioning missing sequences.
-** Schema dropping or creation may fail for example on MySQL or MariaDB 10.2 and older,
-mentioning invalid SQL syntax for sequence dropping or creation.
-* Otherwise, SQL import scripts or persisting new entities may fail with exceptions referring to invalid SQL syntax,
-or missing or undefined sequences/tables.
+* Build or startup failure if the application attempts to use dialects that moved to `hibernate-community-dialects`.
 Actions::
 . Follow instructions to <<dialect,configure your dialect and database version>> for backwards-compatible behavior.
 . If you use an older version of a supported database, seriously consider upgrading
