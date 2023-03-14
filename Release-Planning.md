@@ -4,6 +4,17 @@ Discussions about the release planning in relation to the Quarkus Platform are t
 
 **Everything that needs to be in a release needs to be merged until the day before the release date.**
 
+## 3.0 (still a bit in flux)
+
+- Core CR1 on March 29th
+  - All the significant changes should be merged by Tuesday March 28th
+  - Improvements can still go in (typically new Dev UI pages)
+- Core Final on April 12th
+  - Exceptionally 2 weeks after CR1
+- Full Platform release (and official announcement) on April 26th
+  - Exceptionally 2 weeks after Core Final so that Platform members and the overall ecosystem has a bit more time to release versions targeting 3.0.0.Final
+
+
 ## 2.13.7.Final
 
 - Full Platform release on January 19th
