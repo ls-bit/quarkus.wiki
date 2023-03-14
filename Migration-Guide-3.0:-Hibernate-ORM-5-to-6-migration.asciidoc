@@ -126,7 +126,7 @@ this attempts to make Hibernate ORM 6+ behave correctly at runtime,
 but it may still expect a different (but runtime-compatible) schema.
 * This does not address *every* breaking change.
 For example, <<unsupported-databases,older database versions that are no longer supported in Hibernate ORM Core>>
-will still not work correctly.
+will still not work correctly unless you take additional steps.
 * Robust test suites are still useful and recommended:
 you should still check that your application behaves as intended with your legacy schema.
 * This feature is inherently unstable:
