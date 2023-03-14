@@ -99,7 +99,7 @@ e.g. `org.hibernate.community.dialect.OracleLegacyDialect` instead of `org.hiber
 or `org.hibernate.community.dialect.MariaDBLegacyDialect` instead of `org.hibernate.dialect.MariaDB102Dialect`.
 *** Seriously consider <<unsupported-databases,upgrading your database to the latest version>>,
 because your application might stop working at any moment with the next versions of Quarkus.
-. Set the database version through configuration property `quarkus.datasource.db-version` (in `application.properties`)
+. Set the database version through configuration property https://quarkus.io/guides/datasource#quarkus-datasource_quarkus.datasource.db-version[`quarkus.datasource.db-version`] (in `application.properties`)
 / `jakarta.persistence.database-product-version` (in `persistence.xml`).
 
 [[database-schema]]
@@ -227,7 +227,7 @@ instead of `Types.TINYINT` in Hibernate ORM 5.
 * `UUID` maps to `SqlTypes.UUID`, instead of `Types.BINARY` in Hibernate ORM 5.
 * `Instant` maps to `SqlTypes.TIMESTAMP_UTC`, instead of `Types.TIMESTAMP` in Hibernate ORM 5.
 * `ZonedDateTime` and `OffsetDateTime` map to `SqlTypes.TIMESTAMP_WITH_TIMEZONE` instead of `Types.TIMESTAMP` in Hibernate ORM 5.
-Additionally, if the database does not properly store timezones, values are normalized to UTC upon serialization,
+Additionally, if the database does not properly store timezones, values are normalized to UTC upon persisting,
 instead of the Hibernate ORM 5 behavior that was to normalize to the timezone configured through `quarkus.hibernate-orm.jdbc.timezone`, defaulting to the JVM timezone.
 +
 For more information, see https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#duration-mapping-changes[here for `Duration],
@@ -242,14 +242,14 @@ Symptoms::
 * If schema validation is enabled, it may fail, mentioning an incorrect type for your columns.
 * Otherwise:
 ** For enum types, if your database supports native enum types, persisting and loading entities will fail; otherwise they should work despite the discrepancy between your database schema and the one expected by Hibernate ORM.
-** For `ZonedDateTime` and `OffsetDateTime`, if you were previously effectively using a normalization timezone (`hibernate.jdbc.time_zone` or JVM timezone) different from UTC, values loaded from the database may be incorrect.
+** For `ZonedDateTime` and `OffsetDateTime`, if you were previously effectively using a normalization timezone (`quarkus.hibernate-orm.jdbc.timezone` or JVM timezone) different from UTC, values loaded from the database may be incorrect.
 ** For all other types, persisting and loading should work correctly despite the discrepancy between your database schema and the one expected by Hibernate ORM.
 Actions::
 . Start your application with the setting `quarkus.hibernate-orm.database.generation=validate` to have Hibernate ORM log all schema incompatibilities, which will list all columns with an incorrect type.
 . Update your database schema:
 ** Use DDL (SQL such as `alter table [...] alter column [...]`) to set the type of your columns to the right value.
 Depending on your database this might require multiple steps, e.g. renaming the old column, creating the new column, copying the data from the old to the new column, and finally deleting the old column.
-. For `ZonedDateTime` and `OffsetDateTime`, if you were previously effectively using a normalization timezone (`hibernate.jdbc.time_zone` or JVM timezone) different from UTC:
+. For `ZonedDateTime` and `OffsetDateTime`, if you were previously effectively using a normalization timezone (`quarkus.hibernate-orm.jdbc.timezone` or JVM timezone) different from UTC:
 ** Use SQL `UPDATE` statements to convert data to the timezone expected by Hibernate ORM (UTC).
 ** Alternatively, configure timezone storage explicitly through configuration property https://quarkus.io/guides/hibernate-orm#quarkus-hibernate-orm_quarkus.hibernate-orm.mapping.timezone.default-storage[`quarkus.hibernate-orm.mapping.timezone.default-storage`]; setting it to `normalize` will give you Hibernate ORM 5's behavior.
 
