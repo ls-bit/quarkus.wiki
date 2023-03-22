@@ -70,6 +70,16 @@ You can still chose between `persistence.xml` and `quarkus.hibernate-orm.*` prop
 
 Use [`quarkus.hibernate-orm.quote-identifiers.strategy = all`](https://quarkus.io/version/main/guides/hibernate-orm#quarkus-hibernate-orm_quarkus.hibernate-orm.quote-identifiers.strategy) instead. 
 
+### The default ID generation optimizer is now `pooled-lo`
+
+In order to [mitigate some incompatibilities](https://github.com/quarkusio/quarkus/issues/31899)
+caused by the migration to Hibernate ORM 6,
+and also to simplify sequence reset requirements in import scripts in general,
+the default ID generation optimizer has changed from `pooled` to `pooled-lo`.
+
+If you need to revert to the `pooled` optimizer,
+just set [`quarkus.hibernate-orm.id.optimizer.default = pooled`](https://quarkus.io/version/main/guides/hibernate-orm#quarkus-hibernate-orm_quarkus.hibernate-orm.mapping.id.optimizer.default). 
+
 ## Hibernate Reactive
 
 It is no longer possible to inject a `Mutiny.Session` in a CDI bean.
