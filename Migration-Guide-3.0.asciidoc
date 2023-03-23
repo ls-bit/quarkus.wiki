@@ -150,14 +150,27 @@ You can replace the code like `MyEntity.<MyEntity> streamAll()` with something s
 
 === Removed deprecated properties
 
-| Deprecated Property | Property to use |
-|:----------:|:------:|
-| quarkus.kubernetes.expose | quarkus.kubernetes.ingress.expose |
-| quarkus.openshift.expose | quarkus.openshift.route.expose |
-| quarkus.kubernetes.host | quarkus.kubernetes.ingress.host |
-| quarkus.openshift.host | quarkus.openshift.route.host |
-| quarkus.kubernetes.group | quarkus.kubernetes.part-of |
-| quarkus.openshift.group | quarkus.openshift.part-of |
+|===
+| Deprecated Property | Property to use
+
+| quarkus.kubernetes.expose
+| quarkus.kubernetes.ingress.expose
+
+| quarkus.openshift.expose
+| quarkus.openshift.route.expose
+
+| quarkus.kubernetes.host
+| quarkus.kubernetes.ingress.host
+
+| quarkus.openshift.host
+| quarkus.openshift.route.host
+
+| quarkus.kubernetes.group
+| quarkus.kubernetes.part-of
+
+| quarkus.openshift.group
+| quarkus.openshift.part-of
+|===
 
 Plus, properties without the `quarkus.` prefix will now be ignored. For example, before this version, we could add the property `kubernetes.name` and this property was mapped to `quarkus.kubernetes.name`. After this version, we're not going to do this any longer to avoid issues like https://github.com/quarkusio/quarkus/issues/30850.
 
