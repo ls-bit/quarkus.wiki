@@ -171,9 +171,7 @@ Depending on your mapping (e.g. if your mapping defines an identifier generator 
 there may not be any.
 . Update your database schema:
 ** Use DDL (SQL such as `create sequence [...]`) to create the missing sequences.
-** Use DDL to initialize sequences with the right value
-(which might be more than the maximum identifier currently in use:
-see <<sequence-increment-size,this section>>).
+** Use DDL to initialize sequences with the right value (essentially `max(id) + 1`).
 
 [[sequence-increment-size]]
 === Increment size for sequences defined using `@GenericGenerator` defaults to 50 instead of 1
@@ -318,8 +316,6 @@ Depending on your mapping (e.g. if your mapping defines an identifier generator 
 there may not be any.
 ... Update your database schema:
 **** Use DDL (SQL such as `create sequence [...]`) to create the missing sequences.
-**** Use DDL to initialize sequences with the right value
-(which might be more than the maximum identifier currently in use:
-see <<sequence-increment-size,this section>>).
+**** Use DDL to initialize sequences with the right value (essentially `max(id) + 1`).
 ** Other databases:
 *** No information at the moment. Feel free to open an issue to suggest more information to add to this guide.
