@@ -51,7 +51,7 @@ The result is that applications that use both `quarkus-resteasy-reactive-jackson
 
 Quarkus now depends on Hibernate ORM 6.2 instead of Hibernate ORM 5.6.
 
-This implies a noticeable amount of backwards-incompatible changes, be it in behavior or database schema expectations.
+This implies a noticeable amount of backwards-incompatible changes, be it in APIs, behavior, or database schema expectations.
 
 Refer to [this dedicated guide](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.0:-Hibernate-ORM-5-to-6-migration) for more information.
 
@@ -86,7 +86,7 @@ just set [`quarkus.hibernate-orm.id.optimizer.default = pooled`](https://quarkus
 
 Quarkus now depends on Hibernate Reactive 2 instead of Hibernate Reactive 1.
 
-This implies a noticeable amount of backwards-incompatible changes, be it in APIs, behavior, or database schema expectations.
+This implies a noticeable amount of backwards-incompatible changes, be it in behavior or database schema expectations.
 
 Most of these changes are related to Hibernate Reactive 2 depending on Hibernate ORM 6.2 instead of Hibernate ORM 5.6.
 Refer to [this dedicated guide](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.0:-Hibernate-ORM-5-to-6-migration) for more information about the migration from Hibernate ORM 5.6 to 6.2 (and thus, from Hibernate Reactive 1 to 2).
