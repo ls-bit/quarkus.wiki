@@ -73,7 +73,7 @@ Quarkus will now fail as expected when it can detect such situations.
 You can still chose between `persistence.xml` and `quarkus.hibernate-orm.*` properties:
 
 * To ignore `persistence.xml` files, set the configuration property `quarkus.hibernate-orm.persistence-xml.ignore` to `true`.
-* To use `persistence.xml files`, remove all `quarkus.hibernate-orm.*` properties from `application.properties`.
+* To use `persistence.xml` files, remove all `quarkus.hibernate-orm.*` properties from `application.properties`.
 
 === Configuration property `quarkus.hibernate-orm.globally-quoted-identifiers` is deprecated
 
