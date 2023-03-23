@@ -53,7 +53,14 @@ The result is that applications that use both `quarkus-resteasy-reactive-jackson
 
 Quarkus now depends on Hibernate ORM 6.2 instead of Hibernate ORM 5.6.
 
-This implies a noticeable amount of backwards-incompatible changes, be it in APIs, behavior, or database schema expectations.
+This implies a noticeable amount of backwards-incompatible changes, be it in APIs, behavior, or database schema expectations. In particular, but not only:
+
+* [Dialect configuration may require adjustments](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.0:-Hibernate-ORM-5-to-6-migration#dialect-configuration-changes).
+* [Additional sequences/tables may be required](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.0:-Hibernate-ORM-5-to-6-migration#identifier-generator-structure).
+* [Sequences definitions (the increment size in particular) may need to be adjusted](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.0:-Hibernate-ORM-5-to-6-migration#sequence-increment-size).
+* [Various datatypes may not be serialized the same way](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.0:-Hibernate-ORM-5-to-6-migration#property-sql-type).
+* [Some databases and older database versions may not be supported anymore](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.0:-Hibernate-ORM-5-to-6-migration#unsupported-databases).
+* And more.
 
 Refer to https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.0:-Hibernate-ORM-5-to-6-migration[this dedicated guide] for more information.
 
@@ -88,7 +95,14 @@ just set https://quarkus.io/version/main/guides/hibernate-orm#quarkus-hibernate-
 
 Quarkus now depends on Hibernate Reactive 2 instead of Hibernate Reactive 1.
 
-This implies a noticeable amount of backwards-incompatible changes, be it in behavior or database schema expectations.
+This implies a noticeable amount of backwards-incompatible changes, be it in behavior or database schema expectations. In particular, but not only:
+
+* [Dialect configuration may require adjustments](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.0:-Hibernate-ORM-5-to-6-migration#dialect-configuration-changes).
+* [Additional sequences/tables may be required](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.0:-Hibernate-ORM-5-to-6-migration#identifier-generator-structure).
+* [Sequences definitions (the increment size in particular) may need to be adjusted](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.0:-Hibernate-ORM-5-to-6-migration#sequence-increment-size).
+* [Various datatypes may not be serialized the same way](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.0:-Hibernate-ORM-5-to-6-migration#property-sql-type).
+* [Some databases and older database versions may not be supported anymore](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.0:-Hibernate-ORM-5-to-6-migration#unsupported-databases).
+* And more.
 
 Most of these changes are related to Hibernate Reactive 2 depending on Hibernate ORM 6.2 instead of Hibernate ORM 5.6.
 Refer to https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.0:-Hibernate-ORM-5-to-6-migration[this dedicated guide] for more information about the migration from Hibernate ORM 5.6 to 6.2 (and thus, from Hibernate Reactive 1 to 2).
