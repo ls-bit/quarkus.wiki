@@ -54,6 +54,47 @@ Compilation failure.
 Actions::
 Migrate existing code that relies on legacy Hibernate Criteria API to the https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#criteria[JPA Criteria API].
 
+[[type-system]]
+=== Type system changes
+
+Affected applications::
+Any application relying on custom types.
++
+Such application would include classes that implement `BasicType`, `UserType`, `CompositeUserType`, `JavaTypeDescriptor`, `SqlTypeDescriptor` or similar,
+or register such classes through custom dialects or `@TypeDef`,
+or refer to such classes with `@Type`/`@CollectionId#type`/`@AnyMetaDef#metaType`/`@AnyMetaDef#idType`.
+Breaking changes::
+Custom type interfaces and abstract classes changed, requiring adjustments to implementations.
++
+Type reference annotations changed (some were removed, some had their attributes change),
+requiring adjustments to explicit type uses.
++
+See https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#type-system[here] for more information.
+Symptoms::
+Compilation failure in custom type implementations and/or type references through `@TypeDef`/`@Type`/etc.
+Actions::
+. Double-check that you still need custom types. Hibernate ORM 6 provides more built-in types than ever:
+** https://github.com/hibernate/hibernate-orm/blob/6.1/migration-guide.adoc#basic-arraycollection-mapping[Collections/arrays of basic values are stored as native database arrays]
+where supported, by default.
+** https://github.com/hibernate/hibernate-orm/blob/6.1/migration-guide.adoc#enum-mapping-changes[Enums are stored as native database enums]
+where supported, by default.
+** https://github.com/hibernate/hibernate-orm/blob/6.2/migration-guide.adoc#timezone-and-offset-storage[`ZonedDateTime`, `OffsetDateTime`]
+and https://github.com/hibernate/hibernate-orm/blob/6.2/migration-guide.adoc#offsettime-mapping-changes[`OffsetTime`]
+are stored as a `timestamp with time zone` where supported, by default.
+** https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#instant-mapping-changes[`Instant` is stored as a `timestamp with time zone`]
+where supported, by default.
+** https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#uuid-mapping-changes[UUIDs are stored using native database types]
+where supported (e.g. https://github.com/hibernate/hibernate-orm/blob/6.2/migration-guide.adoc#uuid-mapping-changes-on-mariadb[MariaDB]
+or https://github.com/hibernate/hibernate-orm/blob/6.2/migration-guide.adoc#uuid-mapping-changes-on-sql-server[Microsoft SQL Server]), by default.
+** Binary/text types are now mapped to the most appropriate native database type depending on their length,
+so for example `@Column(length = org.hibernate.Length.LONG32)` will be mapped to `text` on PostgreSQL, by default.
+** You can select database types explicitly by annotating properties e.g. with `@JdbcTypeCode(SqlTypes.LONG32VARCHAR)`
+(which would map to `text` on PostgreSQL).
+** And more. In general, try removing your custom type and check (in a development environment) if Hibernate ORM generates what you need,
+and if not you can also try to force the database type with `@JdbcTypeCode(SqlTypes.<what you want>)`.
+. If you still need a custom type, refer to https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#basic-bitset[this guide]
+to find out the appropriate solution in Hibernate ORM 6.
+
 [[configuration]]
 == Configuration
 
