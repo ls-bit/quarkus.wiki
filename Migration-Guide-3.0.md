@@ -77,15 +77,36 @@ caused by the migration to Hibernate ORM 6,
 and also to simplify sequence reset requirements in import scripts in general,
 the default ID generation optimizer has changed from `pooled` to `pooled-lo`.
 
-If you need to revert to the `pooled` optimizer,
+This change is backwards-compatible, but if you need to revert to the `pooled` optimizer,
 just set [`quarkus.hibernate-orm.id.optimizer.default = pooled`](https://quarkus.io/version/main/guides/hibernate-orm#quarkus-hibernate-orm_quarkus.hibernate-orm.mapping.id.optimizer.default). 
 
 ## Hibernate Reactive
+
+### Moved to Hibernate Reactive 2
+
+Quarkus now depends on Hibernate Reactive 2 instead of Hibernate Reactive 1.
+
+This implies a noticeable amount of backwards-incompatible changes, be it in APIs, behavior, or database schema expectations.
+
+Most of these changes are related to Hibernate Reactive 2 depending on Hibernate ORM 6.2 instead of Hibernate ORM 5.6.
+Refer to [this dedicated guide](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.0:-Hibernate-ORM-5-to-6-migration) for more information about the migration from Hibernate ORM 5.6 to 6.2 (and thus, from Hibernate Reactive 1 to 2).
+
+### Session injection
 
 It is no longer possible to inject a `Mutiny.Session` in a CDI bean.
 The main reason for this change is that the lifecycle of a reactive session does not fit the lifecycle of the CDI request context.
 And this mismatch can result in tricky errors.
 Users are encouraged to inject a `Mutiny.SessionFactory` instead and control the session lifecycle through the `SessionFactory#withSession()` and `SessionFactory#withTransaction()` methods.
+
+### The default ID generation optimizer is now `pooled-lo`
+
+In order to [mitigate some incompatibilities](https://github.com/quarkusio/quarkus/issues/31899)
+caused by the migration to Hibernate Reactive 2,
+and also to simplify sequence reset requirements in import scripts in general,
+the default ID generation optimizer has changed from `pooled` to `pooled-lo`.
+
+This change is backwards-compatible, but if you need to revert to the `pooled` optimizer,
+just set [`quarkus.hibernate-orm.id.optimizer.default = pooled`](https://quarkus.io/version/main/guides/hibernate-orm#quarkus-hibernate-orm_quarkus.hibernate-orm.mapping.id.optimizer.default). 
 
 ## Hibernate Reactive Panache
 
