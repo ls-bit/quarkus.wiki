@@ -86,9 +86,10 @@ where supported, by default.
 ** https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#uuid-mapping-changes[UUIDs are stored using native database types]
 where supported (e.g. https://github.com/hibernate/hibernate-orm/blob/6.2/migration-guide.adoc#uuid-mapping-changes-on-mariadb[MariaDB]
 or https://github.com/hibernate/hibernate-orm/blob/6.2/migration-guide.adoc#uuid-mapping-changes-on-sql-server[Microsoft SQL Server]), by default.
-** Binary/text types are now mapped to the most appropriate native database type depending on their length,
+** https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#basic-bytearray[Binary]/https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#basic-String[text] types are mapped to the most appropriate native database type depending on their length,
 so for example `@Column(length = org.hibernate.Length.LONG32)` will be mapped to `text` on PostgreSQL, by default.
-** You can select database types explicitly by annotating properties e.g. with `@JdbcTypeCode(SqlTypes.LONG32VARCHAR)`
+** You can https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#basic-bitset-jdbc-type[select database types explicitly]
+by annotating properties e.g. with `@JdbcTypeCode(SqlTypes.LONG32VARCHAR)`
 (which would map to `text` on PostgreSQL).
 ** And more. In general, try removing your custom type and check (in a development environment) if Hibernate ORM generates what you need,
 and if not you can also try to force the database type with `@JdbcTypeCode(SqlTypes.<what you want>)`.
