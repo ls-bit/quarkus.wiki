@@ -1,3 +1,5 @@
+:toc:
+
 == CDI
 
 === Interceptor annotations on private methods
