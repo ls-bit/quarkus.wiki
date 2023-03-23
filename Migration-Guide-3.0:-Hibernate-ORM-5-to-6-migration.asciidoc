@@ -188,7 +188,7 @@ Breaking changes::
 Hibernate ORM will now assume a sequence mapped with `@GenericGenerator` has an increment size of 50 instead of 1 by default.
 +
 Upon retrieving the next value of a sequence,
-Hibernate ORM will https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-optimizer[pool the 50 previous integer values] to use them as identifier IDs.
+Hibernate ORM will https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-optimizer[pool the retrieved value as well as the 49 next ones] to use them as identifier IDs (Quarkus defaults to the `pooled-lo` optimizer).
 +
 See https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#defaults-for-implicit-sequence-generators[here] for more information.
 Symptoms::
@@ -197,10 +197,6 @@ Symptoms::
 Actions::
 . Update your database schema:
 ** Use DDL (SQL such as `alter sequence [...]`) to set the increment size of your sequences to the right value, i.e. to the allocation size of your identifier generators, which defaults to 50 since Hibernate ORM 6.
-** Use DDL to set the value of your sequences to something compatible with pooling,
-i.e. `&lt;the maximum identifier&gt; + &lt;increment/allocation size&gt; + 1`, e.g. `(select max(id) + 50 + 1 from my_table)`.
-. Update your SQL import scripts, if any:
-** When updating the value of sequences at the end of an SQL script, use the same formula as above.
 . Alternatively, if you do not wish to benefit from pooled identifier generation,
 set increment sizes explicitly in your mapping when you define identifier generators,
 using for example `@SequenceGenerator(..., allocationSize = 1)` instead of `@GenericGenerator`.
