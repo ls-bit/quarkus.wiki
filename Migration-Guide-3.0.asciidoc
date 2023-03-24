@@ -216,13 +216,21 @@ The usage of this connector caused a split-package issue because its classes are
 
 The JAXB extension automatically detects the classes that are using JAXB annotations and registers these classes into the default `JAXBContext`. Then, before this release, the default `JAXBContext` was validated at runtime, so if there were issues or conflicts with the classes and JAXB, you cannot spot these issues until JAXB is actually used. After https://github.com/quarkusio/quarkus/pull/31043[these changes], we're now validating the `JAXBContext` at build time, so you might now see JAXB exceptions at build time that you would need to address. 
 
-Moreover, we have added the property `quarkus.jaxb.exclude-classes` to exclude classes to be bounded to the `JAXBContext`. This property accepts a comma-separated list of fully qualified class names, for example:
+Moreover, we have added the property `quarkus.jaxb.exclude-classes` to exclude classes to be bounded to the `JAXBContext`. This property accepts either a comma-separated list of fully qualified class names, for example:
 
 ```
 quarkus.jaxb.exclude-classes=org.acme.one.Model,org.acme.two.Model
 ```
 
+Or a list of packages, for example:
+
+```
+quarkus.jaxb.exclude-classes=org.acme.*
+```
+
 In this example, the classes `org.acme.one.Model` and `org.acme.two.Model` won't be automatically bounded to the default `JAXBContext`. 
+
+Also, you can disable the validation altogether by adding the property `quarkus.jaxb.validate-jaxb-context=false`.
 
 == Testing
 
