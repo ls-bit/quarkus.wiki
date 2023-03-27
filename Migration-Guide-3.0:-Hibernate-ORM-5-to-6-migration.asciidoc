@@ -96,6 +96,32 @@ and if not you can also try to force the database type with `@JdbcTypeCode(SqlTy
 . If you still need a custom type, refer to https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#basic-bitset[this guide]
 to find out the appropriate solution in Hibernate ORM 6.
 
+[[query]]
+=== Query syntax/behavior changes
+
+Affected applications::
+Any application using JPQL/HQL/SQL strings for queries, and relying on the syntax elements listed below.
+Breaking changes::
+Hibernate ORM 6 made a few changes to the HQL syntax:
+. The optional `from` keyword (`update from MyEntity e set e.attr = null`) [is now disallowed for `update` queries](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#from-token-now-disallowed-for-update).
+. Comparing entities directly to IDs is no longer allowed, be it [root entities](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#query-path-comparison) (`where myentity = :param`) or [associations](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#association-comparisons) (`where myentity.association = :param`).
+. `count()` in native queries [will now return a `Long` instead of a `BigInteger`](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#sql-bigintcount-mapping-changes).
+. Collection pseudo-attributes such as `.size`, `.elements`, `.indices`, `.index`, `.maxindex`, `.minindex`, `.maxelement`, `.minelement` [are not longer supported](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#collection-pseudo-attributes).
+Symptoms::
+Runtime exceptions, either while parsing the query (for no-longer-supported syntax elements) or when converting the result type (for `count()`).
+Actions::
+. Remove the `from` keyword from your `update` queries: `update from MyEntity e set e.attr = null` => `update MyEntity e set e.attr = null`.
+. Reference identifiers explicitly instead of referencing entities where identifier comparisons are involved: `where myentity = :param` => `where myentity.id = :param`, `where myentity.association = :param` => `where myentity.association.id = :param`.
+. Adjust your native queries returning `count()` to expect a result of type `Long` instead of `BigInteger`.
+. Replace collection pseudo-attributes with the equivalent functions:
+** `mycollection.size` => `size(mycollection)`
+** `mycollection.elements` => `value(mycollection)`
+** `mycollection.indices` => `index(mycollection)` (for lists) or `key(mycollection)` (for maps)
+** `mycollection.maxindex` => `maxindex(mycollection)`
+** `mycollection.minindex` => `minindex(mycollection)`
+** `mycollection.maxelement` => `maxelement(mycollection)`
+** `mycollection.minelement` => `minelement(mycollection)`
+
 [[configuration]]
 == Configuration
 
