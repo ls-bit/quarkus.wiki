@@ -286,6 +286,6 @@ The Full sets of changes can be checked https://github.com/open-telemetry/opente
 
 - OpenTracing support has been deprecated since Quarkus 2.14. We encourage moving to OpenTelemetry as soon as possible. The OpenTracing support will be removed soon.
 
-== Maven
+== Maven versions
 
 - The lowest supported Maven version has changed from 3.6.2 to 3.6.3 following a refactoring of Quarkus Maven plugins migrating from the old Plexus component API to the JSR-330.
