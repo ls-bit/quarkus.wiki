@@ -306,7 +306,7 @@ https://github.com/hibernate/hibernate-orm/blob/6.2/migration-guide.adoc#timezon
 Symptoms::
 * If schema validation is enabled, it may fail, mentioning an incorrect type for your columns.
 * Otherwise:
-** For enum types, if your database supports native enum types, persisting and loading entities will fail; otherwise they should work despite the discrepancy between your database schema and the one expected by Hibernate ORM.
+** For enum types, if your database supports native enum types (e.g. MySQL), persisting and loading entities will fail; otherwise they should work despite the discrepancy between your database schema and the one expected by Hibernate ORM.
 ** For `ZonedDateTime` and `OffsetDateTime`, if you were previously effectively using a normalization timezone (`quarkus.hibernate-orm.jdbc.timezone` or JVM timezone) different from UTC, values loaded from the database may be incorrect.
 ** For all other types, persisting and loading should work correctly despite the discrepancy between your database schema and the one expected by Hibernate ORM.
 Actions::
