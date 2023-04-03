@@ -242,7 +242,7 @@ Use `@io.quarkus.test.junit.QuarkusIntegrationTest` and `@io.quarkus.test.junit.
 
 == Keystore default password
 
-Quarkus used "password" as the default password for JWT key and keystores. This default value has been removed. So, if you used "password," you now need to configure that password in the application.properties file:
+Quarkus used "password" as the default password for JWT key and keystores. This default value has been removed. So, if you used "password" you now need to configure that password in the application.properties file:
 
 ```
 quarkus.oidc-client.credentials.jwt.key-store-password=password
@@ -285,6 +285,10 @@ The Full sets of changes can be checked https://github.com/open-telemetry/opente
 == OpenTracing
 
 - OpenTracing support has been deprecated since Quarkus 2.14. We encourage moving to OpenTelemetry as soon as possible. The OpenTracing support will be removed soon.
+
+== OpenAPI
+
+- OpenAPI no longer enables a wildcard `*` `CORS` `Origin` support by default as it can leak OpenAPI documents. If you'd like, you can enable a https://quarkus.io/guides/http-reference#support-all-origins-in-devmode[wildcard `Origin` support in devmode].
 
 == Devtools
 
