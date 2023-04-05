@@ -270,7 +270,7 @@ See https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate
 for more information.
 
 [[property-sql-type]]
-=== `enum`, `Duration`, `UUID`, `Instant`, `ZonedDateTime`, `OffsetDateTime` properties may be persisted/loaded differently
+=== `enum`, `Duration`, `UUID`, `Instant`, `ZonedDateTime`, `OffsetDateTime`, `OffsetTime` properties may be persisted/loaded differently
 
 NOTE: This is addressed by the <<database-orm-compatibility,5.6 compatibility switch>>,
 except for enum properties whose schema validation will fail but which should work correctly at runtime.
@@ -284,6 +284,7 @@ unless it overrides the SQL type with `@Type`/`@JdbcType`:
 * `Instant`
 * `ZonedDateTime`
 * `OffsetDateTime`
+* `OffsetTime`
 Breaking changes::
 Hibernate ORM will now map those Java types to different JDBC types, which depending on your database may map to a different SQL type:
 * enum types now map to `SqlTypes.TINYINT`, `SqlTypes.SMALLINT` or a native enum type depending on the number of values and database support for enums,
@@ -292,6 +293,9 @@ instead of `Types.TINYINT` in Hibernate ORM 5.
 * `UUID` maps to `SqlTypes.UUID`, instead of `Types.BINARY` in Hibernate ORM 5.
 * `Instant` maps to `SqlTypes.TIMESTAMP_UTC`, instead of `Types.TIMESTAMP` in Hibernate ORM 5.
 * `ZonedDateTime` and `OffsetDateTime` map to `SqlTypes.TIMESTAMP_WITH_TIMEZONE` instead of `Types.TIMESTAMP` in Hibernate ORM 5.
+Additionally, if the database does not properly store timezones, values are normalized to UTC upon persisting,
+instead of the Hibernate ORM 5 behavior that was to normalize to the timezone configured through `quarkus.hibernate-orm.jdbc.timezone`, defaulting to the JVM timezone.
+* `OffsetTime` maps to `SqlTypes.TIME_WITH_TIMEZONE` instead of `Types.TIME` in Hibernate ORM 5.
 Additionally, if the database does not properly store timezones, values are normalized to UTC upon persisting,
 instead of the Hibernate ORM 5 behavior that was to normalize to the timezone configured through `quarkus.hibernate-orm.jdbc.timezone`, defaulting to the JVM timezone.
 +
@@ -303,18 +307,19 @@ https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#instant
 https://github.com/hibernate/hibernate-orm/blob/6.2/migration-guide.adoc#datatype-for-enums[here for enums]
 (more context https://github.com/hibernate/hibernate-orm/blob/6.1/migration-guide.adoc#enum-mapping-changes[here]),
 https://github.com/hibernate/hibernate-orm/blob/6.2/migration-guide.adoc#timezone-and-offset-storage[here for `ZonedDateTime` and `OffsetDateTime`],
+https://github.com/hibernate/hibernate-orm/blob/6.2/migration-guide.adoc#ddl-offset-time[here for `OffsetTime`].
 Symptoms::
 * If schema validation is enabled, it may fail, mentioning an incorrect type for your columns.
 * Otherwise:
 ** For enum types, if your database supports native enum types (e.g. MySQL), persisting and loading entities will fail; otherwise they should work despite the discrepancy between your database schema and the one expected by Hibernate ORM.
-** For `ZonedDateTime` and `OffsetDateTime`, if you were previously effectively using a normalization timezone (`quarkus.hibernate-orm.jdbc.timezone` or JVM timezone) different from UTC, values loaded from the database may be incorrect.
+** For `ZonedDateTime`, `OffsetDateTime` and `OffsetTime`, if you were previously effectively using a normalization timezone (`quarkus.hibernate-orm.jdbc.timezone` or JVM timezone) different from UTC, values loaded from the database may be incorrect.
 ** For all other types, persisting and loading should work correctly despite the discrepancy between your database schema and the one expected by Hibernate ORM.
 Actions::
 . Start your application with the setting `quarkus.hibernate-orm.database.generation=validate` to have Hibernate ORM log all schema incompatibilities, which will list all columns with an incorrect type.
 . Update your database schema:
 ** Use DDL (SQL such as `alter table [...] alter column [...]`) to set the type of your columns to the right value.
 Depending on your database this might require multiple steps, e.g. renaming the old column, creating the new column, copying the data from the old to the new column, and finally deleting the old column.
-. For `ZonedDateTime` and `OffsetDateTime`, if you were previously effectively using a normalization timezone (`quarkus.hibernate-orm.jdbc.timezone` or JVM timezone) different from UTC:
+. For `ZonedDateTime`, `OffsetDateTime` and `OffsetTime`, if you were previously effectively using a normalization timezone (`quarkus.hibernate-orm.jdbc.timezone` or JVM timezone) different from UTC:
 ** Use SQL `UPDATE` statements to convert data to the timezone expected by Hibernate ORM (UTC).
 ** Alternatively, configure timezone storage explicitly through configuration property https://quarkus.io/guides/hibernate-orm#quarkus-hibernate-orm_quarkus.hibernate-orm.mapping.timezone.default-storage[`quarkus.hibernate-orm.mapping.timezone.default-storage`]; setting it to `normalize` will give you Hibernate ORM 5's behavior.
 
