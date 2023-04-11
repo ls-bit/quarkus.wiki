@@ -150,6 +150,8 @@ Alternatively, you can use the `Panache.withTransaction()` method for the same e
 The `@ReactiveTransactional` annotation is deprecated and can only be used for methods that return `Uni`; this is validated at build time.
 Users are encouraged to use `@WithTransaction` instead.
 
+NOTE: Sometimes it's necessary to https://quarkus.io/version/main/guides/vertx#executing-asynchronous-code-from-a-blocking-thread[execute an asynchronous code from a blocking thread]. Quarkus provides the `VertxContextSupport#subscribeAndAwait()` util method which subscribes to the supplied `io.smallrye.mutiny.Uni` on a Vert.x duplicated context, then blocks the current thread and waits for the result.
+
 === Support of `Multi`
 
 Neither Hibernate Reactive nor reactive SQL clients support streaming.
