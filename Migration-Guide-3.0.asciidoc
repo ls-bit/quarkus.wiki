@@ -261,6 +261,93 @@ Note that for the endpoint exposed on that management interface, the paths are r
 
 == OpenTelemetry
 
+=== Extension re-write
+There are some major changes in the OpenTelemetry extension on Quarkus 3.0.
+
+Before 3.0 the OpenTelemetry SDK (OTel SDK) was created at build time and had limited configuration options, most notably, it could not be disabled at runtime. This can now be done by setting: `quarkus.otel.sdk.disabled=true`
+Now, after some build time preparation steps, the OTel SDK itself is wired at runtime using the standard OTel Auto-configuration feature. This enables the usage of all Java OTel properties from upstream.
+
+We tried to maximise backyards compatibility as much as possible.
+
+Old properties are deprecated but, apart from the ones related with sampling, they will work transparently along with the new ones. We are mapping them during a short transition period. 
+
+These are the property changes:
+
+|===
+| Deprecated attribute | Property to use
+
+| quarkus.opentelemetry.enabled
+| quarkus.otel.enabled
+
+| quarkus.opentelemetry.tracer.enabled
+| quarkus.otel.traces.enabled
+
+| quarkus.opentelemetry.propagators
+| quarkus.otel.propagators
+
+| quarkus.opentelemetry.tracer.suppress-non-application-uris
+| quarkus.otel.traces.suppress-non-application-uris
+
+| quarkus.opentelemetry.tracer.include-static-resources
+| quarkus.otel.traces.include-static-resources
+
+| quarkus.opentelemetry.tracer.sampler
+| quarkus.otel.traces.sampler
+
+| quarkus.opentelemetry.tracer.sampler.ratio
+| quarkus.otel.traces.sampler.arg
+
+| quarkus.opentelemetry.tracer.exporter.otlp.enabled
+| quarkus.otel.exporter.otlp.enabled
+
+| quarkus.opentelemetry.tracer.exporter.otlp.headers
+| quarkus.otel.exporter.otlp.traces.headers
+
+| quarkus.opentelemetry.tracer.exporter.otlp.endpoint
+| quarkus.otel.exporter.otlp.traces.legacy-endpoint
+
+|===
+
+For samplers the changes are:  
+
+If the sampler is parent based, there is no need to set, the now dropped property, `quarkus.opentelemetry.tracer.sampler.parent-based`.
+
+The values you need to set on `quarkus.opentelemetry.tracer.sampler` are now:
+
+|===
+|Old Sampler config value | New Sampler config value | New Sampler config value (If Parent based)
+
+|on
+|always_on
+|parentbased_always_on
+
+|off
+|always_off
+|parentbased_always_off
+
+|ratio
+|traceidratio
+|parentbased_traceidratio
+
+|===
+
+Many new properties are now available. Please check the guide.
+
+We allowed the CDI configuration of many classes: IdGenerator, Resource attributes, Sampler and SpanProcessor. This is not available in standard OTel and we continue to provide this handy feature.
+However, we are deprecating the CDI creation of the SpanProcessor through our LateBoundBatchSpanProcessor. If you are overriding or customising it, please let us know.
+Currently we continue to use this processor to make sure backwards compatibility exists but we will soon move to use the standard exportes bundled with the OTel SDK.
+
+This means default backwards compatible exporter is using this configuration:
+`quarkus.otel.traces.exporter=cdi` 
+
+As a preview, the stock OTLP exporter is now availably by setting:
+`quarkus.otel.traces.exporter=otlp` 
+
+We now provide additional configurations of the OTel SDK using their standard SPI hooks for Sampler and SpanExporter. The remaining SPIs are available but require testing to validate compatibility.
+
+The OpenTelemetry Guide was also updated.
+
+=== OpenTelemetry Upgrades
 OpenTelemetry (OTel) 1.23.1 introduced breaking changes. Some of them are:
 - HTTP span names are now `"{http.method} {http.route}"` instead of just `"{http.route}"`.
 - All methods in all `*Getter` classes in instrumentation-api-semconv have been renamed to use the `get*()` naming scheme
