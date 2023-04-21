@@ -103,10 +103,10 @@ Affected applications::
 Any application using JPQL/HQL/SQL strings for queries, and relying on the syntax elements listed below.
 Breaking changes::
 Hibernate ORM 6 made a few changes to the HQL syntax:
-. The optional `from` keyword (`update from MyEntity e set e.attr = null`) [is now disallowed for `update` queries](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#from-token-now-disallowed-for-update).
-. Comparing entities directly to IDs is no longer allowed, be it [root entities](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#query-path-comparison) (`where myentity = :param`) or [associations](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#association-comparisons) (`where myentity.association = :param`).
-. `count()` in native queries [will now return a `Long` instead of a `BigInteger`](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#sql-bigintcount-mapping-changes).
-. Collection pseudo-attributes such as `.size`, `.elements`, `.indices`, `.index`, `.maxindex`, `.minindex`, `.maxelement`, `.minelement` [are not longer supported](https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#collection-pseudo-attributes).
+. The optional `from` keyword (`update from MyEntity e set e.attr = null`) https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#from-token-now-disallowed-for-update[is now disallowed for `update` queries].
+. Comparing entities directly to IDs is no longer allowed, be it https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#query-path-comparison[root entities] (`where myentity = :param`) or https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#association-comparisons[associations] (`where myentity.association = :param`).
+. `count()` in native queries https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#sql-bigintcount-mapping-changes[will now return a `Long` instead of a `BigInteger`].
+. Collection pseudo-attributes such as `.size`, `.elements`, `.indices`, `.index`, `.maxindex`, `.minindex`, `.maxelement`, `.minelement` https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#collection-pseudo-attributes[are not longer supported].
 Symptoms::
 Runtime exceptions, either while parsing the query (for no-longer-supported syntax elements) or when converting the result type (for `count()`).
 Actions::
