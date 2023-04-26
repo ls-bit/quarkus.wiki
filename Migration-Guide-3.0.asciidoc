@@ -379,11 +379,11 @@ The Full sets of changes can be checked https://github.com/open-telemetry/opente
 
 - OpenAPI no longer enables a wildcard `*` `CORS` `Origin` support by default as it can leak OpenAPI documents. If you'd like, you can enable a https://quarkus.io/guides/http-reference#support-all-origins-in-devmode[wildcard `Origin` support in devmode].
 
-== Devtools
+== Dev tools
 
 === Maven versions
 
-- The lowest supported Maven version has changed from 3.6.2 to 3.6.3 following a refactoring of Quarkus Maven plugins migrating from the old Plexus component API to the JSR-330.
+- The lowest supported Maven version has changed from 3.6.2 to 3.8.2 following a refactoring of the Quarkus Maven plugins to support Maven 3.9.
 
 === Removal of `quarkus-bootstrap-maven-plugin` Maven plugin
 
