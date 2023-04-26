@@ -1,5 +1,46 @@
 :toc:
 
+== Automatic update tool
+
+Quarkus 3.0 introduces an update tool that can help you update your projects to Quarkus 3.
+
+This upgrade tool will, among other tasks:
+
+- Update the Quarkus version
+- Adjust the packages to use the `jakarta.*` packages
+- Adjust your dependencies in some cases
+- Upgrade your Quarkiverse extensions to versions compatible with Quarkus 3.0
+- Adjust your configuration files when configuration properties have changed
+
+It doesn't handle everything (typically, Hibernate ORM API changes are not covered by the update tool)
+but it should handle most of the tedious work.
+
+This update tool can be used for both Quarkus applications and Quarkus extensions,
+be they Maven or Gradle projects using Java or Kotlin.
+
+If you are using the Quarkus CLI - which is recommended - upgrade it to the latest and run:
+
+[source,bash]
+----
+quarkus update --stream=3.0
+----
+
+If you are not using the CLI and using Maven, use the Quarkus Maven plugin to update your projects:
+
+[source,bash]
+----
+./mvnw io.quarkus.platform:quarkus-maven-plugin:3.0.1.Final:update -N -Dstream=3.0
+----
+
+If you are not using the CLI and using Gradle, use the Quarkus Gradle plugin to do so:
+
+[source,bash]
+----
+./gradlew -PquarkusPluginVersion=3.0.1.Final quarkusUpdate --stream=3.0
+----
+
+For more information, consult the https://quarkus.io/guides/update-to-quarkus-3[dedicated guide].
+
 == CDI
 
 === Interceptor annotations on private methods
