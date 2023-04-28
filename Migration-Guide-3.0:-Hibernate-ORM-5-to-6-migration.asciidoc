@@ -240,6 +240,7 @@ there may not be any.
 . Update your database schema:
 ** Use DDL (SQL such as `create sequence [...]`) to create the missing sequences.
 ** Use DDL to initialize sequences with the right value (essentially `max(id) + 1`).
+. Update any initialization script (e.g. `import.sql`) to work with the per-entity sequences instead of `hibernate_sequence`.
 
 [[sequence-increment-size]]
 === Increment size for sequences defined using `@GenericGenerator` defaults to 50 instead of 1
