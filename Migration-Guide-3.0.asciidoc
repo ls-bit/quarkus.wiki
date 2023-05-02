@@ -282,6 +282,27 @@ These annotations were marked as deprecated for removal since Quarkus 2.8.0.Fina
 
 Use `@io.quarkus.test.junit.QuarkusIntegrationTest` and `@io.quarkus.test.junit.DisabledOnIntegrationTest` respectively instead.
 
+=== Fixation of the Mockito `subclass` mockmaker
+
+Quarkus 3.0 updates Mockito to 5.x and in 5.0.0 Mockito https://github.com/mockito/mockito/releases/tag/v5.0.0[switched to the more flexible `inline` mockmaker by default].
+To preserve the mocking behavior users are used to since Quarkus 1.x and to avoid https://github.com/quarkusio/quarkus/issues/31251[memory leaks for big test suites], Quarkus 3.0 fixates the mockmaker to `subclass` instead of `inline` until the latter is fully supported in later Quarkus 3.x releases.
+
+If you really want to force the `inline` mockmaker:
+
+. add the following exclusion to your `pom.xml`:
+  ```xml
+  <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-junit5-mockito</artifactId>
+      <exclusions>
+          <exclusion>
+              <groupId>org.mockito</groupId>
+              <artifactId>mockito-subclass</artifactId>
+          </exclusion>
+      </exclusions>
+  <dependency>
+  ```
+. add `mockito-core` to your dependencies (note: the `mockito-inline` artifact was removed in Mockito 5.3)
 
 == Keystore default password
 
