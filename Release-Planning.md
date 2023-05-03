@@ -4,7 +4,7 @@ Discussions about the release planning in relation to the Quarkus Platform are t
 
 **Everything that needs to be in a release needs to be merged until the day before the release date.**
 
-## 3.0 (still a bit in flux)
+## 3.0
 
 - Core CR1 on March 29th
   - All the significant changes should be merged by Tuesday March 28th
