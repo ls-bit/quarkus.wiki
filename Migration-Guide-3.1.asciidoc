@@ -26,3 +26,7 @@ If application users access the Quarkus application from within the trusted netw
 ```
 quarkus.oidc.token-state-manager.encryption-required=false
 ```
+
+=== ID token audience is verified by default
+
+ID token `aud` (audience) claim will now be verified by default - it is expected to be equal to the configured `quarkus.oidc.client-id` property value https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation[as required by the OIDC specification].
