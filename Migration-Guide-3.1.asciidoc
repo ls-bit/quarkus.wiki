@@ -30,3 +30,5 @@ quarkus.oidc.token-state-manager.encryption-required=false
 === ID token audience is verified by default
 
 ID token `aud` (audience) claim will now be verified by default - it is expected to be equal to the configured `quarkus.oidc.client-id` property value https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation[as required by the OIDC specification].
+
+You can override an expected ID token audience value with a `quarkus.oidc.token.audience` configuration property. You can set `quarkus.oidc.token.audience` to `any` - but do it only if you dealing with a non-compliant OIDC provider which does not set an ID token `aud` claim.
