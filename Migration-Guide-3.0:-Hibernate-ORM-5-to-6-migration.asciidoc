@@ -100,7 +100,7 @@ to find out the appropriate solution in Hibernate ORM 6.
 === Query syntax/behavior changes
 
 Affected applications::
-Any application using JPQL/HQL/SQL strings for queries, and relying on the syntax elements listed below.
+Any application using JPQL/HQL/SQL strings for queries, or equivalent `Criteria` queries, and relying on the syntax elements listed below.
 Breaking changes::
 Hibernate ORM 6 made a few changes to the HQL syntax:
 . The optional `from` keyword (`update from MyEntity e set e.attr = null`) https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#from-token-now-disallowed-for-update[is now disallowed for `update` queries].
