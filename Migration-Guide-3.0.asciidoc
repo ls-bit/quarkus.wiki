@@ -481,3 +481,7 @@ The `quarkus.quartz.start-mode` property is deprecated and should be replaced wi
 === Removal of `quarkus-bootstrap-maven-plugin` Maven plugin
 
 - The `io.quarkus:quarkus-bootstrap-maven-plugin` Maven plugin has been deprecated since 2.10.0.Final and no longer exists. If your extension uses it, you must change the artifact ID to `io.quarkus:quarkus-extension-maven-plugin`. The update recipe should also perform this change (see https://github.com/quarkusio/quarkus-updates/commit/b39e47f06811239a3b011ab9e68b403238d3887f[here])  
+
+== MapStruct
+
+If you are using the CDI component model in MapStruct, update your `@Mapper(componentModel = "cdi")` annotations to `@Mapper(componentModel = "jakarta")`.
