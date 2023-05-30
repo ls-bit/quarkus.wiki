@@ -50,7 +50,7 @@ Adding a CDI interceptor annotation such as `@Transactional` to a private method
 When such an annotation is ignored, Quarkus will now trigger a build failure instead:
 
 ```
-javax.enterprise.inject.spi.DeploymentException: @Transactional will have no effect on method com.acme.MyBean.myMethod() because the method is private. [...]
+jakarta.enterprise.inject.spi.DeploymentException: @Transactional will have no effect on method com.acme.MyBean.myMethod() because the method is private. [...]
 ```
 
 Ideally you should remove such annotations since they are ignored, but if that's not possible, set the configuration property `quarkus.arc.fail-on-intercepted-private-method` to `false` to revert to the previous behavior (warnings in logs).
