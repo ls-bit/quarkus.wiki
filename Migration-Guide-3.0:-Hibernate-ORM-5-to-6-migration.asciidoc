@@ -264,7 +264,30 @@ Symptoms::
 Actions::
 . Update your database schema:
 ** Use DDL (SQL such as `alter sequence [...]`) to set the increment size of your sequences to the right value, i.e. to the allocation size of your identifier generators, which defaults to 50 since Hibernate ORM 6.
-. Alternatively, if you do not wish to benefit from pooled identifier generation,
+. If your use data import scripts and your application/tests assume that certain entities have a certain identifier, **do not simply use `nextval('mysequence')` as its may no longer return the value you expect**. Just hardcode those entity identifiers in your data import scripts and reset the relevant sequences at the end of the script.
++
+E.g. this:
++
+```sql
+INSERT INTO hero(id, name, otherName, picture, powers, level)
+VALUES (nextval('hibernate_sequence'), 'Chewbacca', '', 'https://www.superherodb.com/pictures2/portraits/10/050/10466.jpg',
+        'Agility, Longevity, Marksmanship, Natural Weapons, Stealth, Super Strength, Weapons Master', 5);
+```
++
+Should become this:
++
+```sql
+-- Hardcode the ID of the first Hero to the value "1", since the tests expect that value.
+INSERT INTO hero(id, name, otherName, picture, powers, level)
+VALUES (1, 'Chewbacca', '', 'https://www.superherodb.com/pictures2/portraits/10/050/10466.jpg',
+        'Agility, Longevity, Marksmanship, Natural Weapons, Stealth, Super Strength, Weapons Master', 5);
+-- Set the current value of the sequence so that the IDs of newly
+-- created entities won't conflict with the hardcoded identifiers above.
+ALTER SEQUENCE hero_seq RESTART WITH (select max(id) + 1 from hero);
+```
+
++
+Alternatively, if you do not wish to benefit from pooled identifier generation,
 set increment sizes explicitly in your mapping when you define identifier generators,
 using for example `@SequenceGenerator(..., allocationSize = 1)` instead of `@GenericGenerator`.
 See https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-sequence-configured[here]
