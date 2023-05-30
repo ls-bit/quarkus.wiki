@@ -227,7 +227,7 @@ instead of a single `hibernate_sequence` for all entities.
 +
 See https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#implicit-identifier-sequence-and-table-name[here] for more information.
 Symptoms::
-* If schema validation is enabled, it will fail, mentioning missing or undefined sequences/tables.
+* If schema validation is enabled, it will fail, mentioning missing or undefined sequences/tables, e.g. `ERROR: relation "hibernate_sequence" does not exist`.
 * Otherwise, SQL import scripts or persisting new entities will fail with exceptions referring to missing or undefined sequences/tables.
 Actions::
 . Optionally, configure the identifier generation of each entity explicitly:
