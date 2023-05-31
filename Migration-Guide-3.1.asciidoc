@@ -1,5 +1,39 @@
 :toc:
 
+== Automatic update tool
+
+Quarkus 3.0 introduced an update tool that can help you update your projects to new versions of Quarkus.
+
+We recommend you to use this tool for all upgrades, even minor ones.
+
+It doesn't handle everything but it should handle most of the tedious work.
+
+This update tool can be used for both Quarkus applications and Quarkus extensions,
+be they Maven or Gradle projects using Java or Kotlin.
+
+If you are using the Quarkus CLI - which is recommended - upgrade it to the latest first and then run:
+
+[source,bash]
+----
+quarkus update --stream=3.1
+----
+
+If you are not using the CLI and using Maven, use the Quarkus Maven plugin to update your projects:
+
+[source,bash]
+----
+./mvnw io.quarkus.platform:quarkus-maven-plugin:3.1.0.Final:update -N -Dstream=3.1
+----
+
+If you are not using the CLI and using Gradle, use the Quarkus Gradle plugin to do so:
+
+[source,bash]
+----
+./gradlew -PquarkusPluginVersion=3.1.0.Final quarkusUpdate --stream=3.1
+----
+
+For more information, consult the https://quarkus.io/guides/update-quarkus[dedicated guide].
+
 == OIDC
 
 === Session cookie is encrypted by default
