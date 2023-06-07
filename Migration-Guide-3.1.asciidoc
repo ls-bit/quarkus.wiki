@@ -70,3 +70,7 @@ You can override an expected ID token audience value with a `quarkus.oidc.token.
 == SmallRye GraphQL
 
 The SmallRye GraphQL extension has replaced its OpenTracing integration with OpenTelemetry integration. When using OpenTracing, the extension will no longer produce any spans for GraphQL operations. The `quarkus.smallrye-graphql.tracing.enabled` configuration property was removed, and spans will automatically be produced by the SmallRye GraphQL extension when the OpenTelemetry extension is present.
+
+== Mockito
+
+The `mockito-inline` artifact is gone and, in most cases, you can just drop it from your `pom.xml`.
