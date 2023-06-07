@@ -73,4 +73,4 @@ The SmallRye GraphQL extension has replaced its OpenTracing integration with Ope
 
 == Mockito
 
-The `mockito-inline` artifact is gone and, in most cases, you can just drop it from your `pom.xml`.
+The `mockito-inline` artifact is gone and, in most cases, you can just drop it from your `pom.xml` (and make sure you still have Mockito around).
