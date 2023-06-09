@@ -18,7 +18,7 @@ but it should handle most of the tedious work.
 This update tool can be used for both Quarkus applications and Quarkus extensions,
 be they Maven or Gradle projects using Java or Kotlin.
 
-If you are using the Quarkus CLI - which is recommended - upgrade it to the latest and run:
+If you are using the Quarkus CLI - which is recommended - https://quarkus.io/guides/cli-tooling#installing-the-cli[upgrade it to the latest] and run:
 
 [source,bash]
 ----
