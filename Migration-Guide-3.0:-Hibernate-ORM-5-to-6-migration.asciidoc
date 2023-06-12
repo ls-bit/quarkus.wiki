@@ -231,16 +231,16 @@ Symptoms::
 * If schema validation is enabled, it will fail, mentioning missing or undefined sequences/tables, e.g. `ERROR: relation "hibernate_sequence" does not exist`.
 * Otherwise, SQL import scripts or persisting new entities will fail with exceptions referring to missing or undefined sequences/tables.
 Actions::
-. Optionally, configure the identifier generation of each entity explicitly:
-https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-sequence[sequence], https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-identity[identity column] or https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-table[table].
 . Start your application with the setting `quarkus.hibernate-orm.database.generation=validate`
 to have Hibernate ORM log all schema incompatibilities,
 which will list all sequences that are missing.
 Depending on your mapping (e.g. if your mapping defines an identifier generator explicitly for each entity),
 there may not be any.
+. Optionally, if the sequence/table names used by Hibernate ORM by default are not to your liking, configure the identifier generation of each entity explicitly:
+https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-sequence[sequence], https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-identity[identity column] or https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-table[table]. When using Panache, such (advanced) configuration requires https://quarkus.io/guides/hibernate-orm-panache#custom-ids[extending `PanacheEntityBase` instead of `PanacheEntity`].
 . Update your database schema:
-** Use DDL (SQL such as `create sequence [...]`) to create the missing sequences.
-** Use DDL to initialize sequences with the right value (essentially `max(id) + 1`).
+** Use DDL (SQL such as `create sequence [...]`) to create the missing sequences/tables.
+** Use DDL to initialize sequences/tables with the right value (essentially `max(id) + 1`).
 . Update any initialization script (e.g. `import.sql`) to work with the per-entity sequences instead of `hibernate_sequence`.
 
 [[sequence-increment-size]]
