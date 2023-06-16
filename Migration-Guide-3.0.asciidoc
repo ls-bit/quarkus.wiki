@@ -460,6 +460,24 @@ OpenTelemetry (OTel) 1.23.1 introduced breaking changes. Some of them are:
 
 The Full sets of changes can be checked https://github.com/open-telemetry/opentelemetry-java/releases/tag/v1.23.0[here] and https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/tag/v1.23.0[here].
 
+=== JDBC tracing activation
+
+Before 3.0, to activate JDBC tracing, this configuration was used:
+
+```
+quarkus.datasource.jdbc.url=jdbc:otel:postgresql://localhost:5432/mydatabase
+# use the 'OpenTelemetryDriver' instead of the one for your database
+quarkus.datasource.jdbc.driver=io.opentelemetry.instrumentation.jdbc.OpenTelemetryDriver
+```
+
+Now, a much simpler configuration is required:
+
+```
+quarkus.datasource.jdbc.telemetry=true
+```
+This doesn't require changing the db url or declare a different driver.  
+
+
 == OpenTracing
 
 - OpenTracing support has been deprecated since Quarkus 2.14. We encourage moving to OpenTelemetry as soon as possible. The OpenTracing support will be removed soon.
