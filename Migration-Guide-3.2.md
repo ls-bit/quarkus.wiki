@@ -1,6 +1,6 @@
 ## Native executables and .so files
 
-If you are using an extension that is relying on .so files (such as the AWT extension), you need to add them to your native container similarly to:
+Due to changes made to GraalVM/Mandrel, if you are using an extension that is relying on `.so` files (such as the AWT extension), you need to add these `.so` files to the native container similarly to:
 
 ```
 ...
