@@ -1,3 +1,7 @@
+## Config
+
+Configuration property names set in `.env` files are now converted to their expected name, following the Environment Variables naming rules detailed in https://quarkus.io/version/2.16/guides/config-reference#environment-variables.
+
 ## Kafka Client Dev services
 
 Kafka Client extension introduces `quarkus.kafka.devservices.provider` build time property for configuring the dev service image provider. 
