@@ -36,3 +36,7 @@ To explicitly define the target architecture, run `native-image -march=list` to 
 If you are targeting an AMD64 host, `-march=x86-64-v2` would work in most cases.
 
 NOTE: The `march` parameter is only available on GraalVM 23+.
+
+== Transaction manager (Narayana)
+
+The configuration property `quarkus.transaction-manager.object-store-directory` has been renamed to `quarkus.transaction-manager.object-store.directory`.
