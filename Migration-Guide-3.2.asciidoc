@@ -1,3 +1,7 @@
+== `@InjectMock`
+
+`io.quakus.test.junit.mockito.InjectMock` has been deprecated in favor of `io.quarkus.test.InjectMock`.
+
 == Native Compilation - Native executables and .so files
 
 Due to changes made to GraalVM/Mandrel, if you are using an extension that is relying on `.so` files (such as the AWT extension), you need to add these `.so` files to the native container similarly to:
