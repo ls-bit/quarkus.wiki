@@ -68,4 +68,11 @@ quarkus.kubernetes.ingress.expose=true
 quarkus.kubernetes.ingress.target-port=management
 ```
 
+For OpenShift, you would need:
+
+```
+quarkus.openshift.route.expose=true
+quarkus.openshift.route.target-port=management
+```
+
 And now, a new Kubernetes Service will be generated to bind the Management interface port.
