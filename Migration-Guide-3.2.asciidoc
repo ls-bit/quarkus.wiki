@@ -55,11 +55,11 @@ After 3.2, the container port `https` will not be added to the generated Deploym
 - Either users explicitly provide some of the `quarkus.http.ssl.*` properties at build time.
 - Or users add this property `quarkus.kubernetes.ports.https.tls=true` at build time.
 
-More information about these changes in [here](https://github.com/quarkusio/quarkus/issues/33307).
+More information about these changes in https://github.com/quarkusio/quarkus/issues/33307[here].
 
 === Management interface port is not bound as a Service any longer
 
-When the management port is enabled (see more information [here](https://quarkus.io/guides/management-interface-reference)), the Kubernetes extension will not generate the Kubernetes Service that binds the management port by default for security reasons. 
+When the management port is enabled (see more information https://quarkus.io/guides/management-interface-reference[here]), the Kubernetes extension will not generate the Kubernetes Service that binds the management port by default for security reasons. 
 
 Still, if you want to expose it via Service and Ingress resources, you can add the following properties:
 
