@@ -1,6 +1,6 @@
 == `@InjectMock`
 
-`io.quakus.test.junit.mockito.InjectMock` has been deprecated in favor of `io.quarkus.test.InjectMock`.
+`io.quarkus.test.junit.mockito.InjectMock` has been deprecated in favor of `io.quarkus.test.InjectMock`.
 
 == Native Compilation - Native executables and .so files
 
