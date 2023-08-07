@@ -1,3 +1,19 @@
+== Elasticsearch
+
+=== Dev Services
+
+The Elasticsearch Dev Services now default to starting Elasticsearch 8, instead of 7.17 previously.
+
+To use another version, https://quarkus.io/guides/elasticsearch-dev-services#configuring-the-image[configure another container image explicitly].
+
+=== High-Level Client
+
+The extension for the Elasticsearch High-Level Client was deprecated in Quarkus 3.0 because the client had been deprecated by Elastic and had licensing issues.
+
+This extension has now been removed completely.
+
+You should use the Elasticsearch Java Client instead. See https://quarkus.io/guides/elasticsearch[the Elasticsearch client guide] for more information.
+
 == Flyway
 
 === Additional dependency required for Oracle users
