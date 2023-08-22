@@ -51,3 +51,11 @@ for help on how to migrate to the new schema.
 * `quarkus.hibernate-search-orm.automatic-indexing.enable-dirty-check` is now deprecated with no alternative to replace it. After its removal in a future version, a dirty check will always be performed when considering whether to trigger reindexing.
 
 See also https://docs.jboss.org/hibernate/search/6.2/migration/html_single/#configuration
+
+== GraalVM
+
+We are now relying consistently on the `org.graalvm.sdk:graal-sdk` artifact (we previously used the non-API `svm` artifact).
+
+The dependencies to this artifact are marked as `provided` in Quarkus so they are not transitive: if you want to include GraalVM substitutions in your applications, please add it as a dependency yourself from now on.
+
+It is part of the BOM so you don't have to define the version.
