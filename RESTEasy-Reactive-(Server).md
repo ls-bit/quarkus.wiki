@@ -13,7 +13,7 @@ NOTE: we treat endpoint classes as parameter containers if they have parameter f
 
 These are documented for the users at https://quarkus.io/guides/resteasy-reactive#grouping-parameters-in-a-custom-class but this documents how this is implemented.
 
-Generally speaking, we have a transformer that transforms these parameter container classes by making them implement the `ResteasyReactiveInjectionTarget` interface, and implementing an `__quarkus_rest_inject` method which takes care of populating
+Generally speaking, we have a transformer (in `ClassInjectorTransformer`) that transforms these parameter container classes by making them implement the `ResteasyReactiveInjectionTarget` interface, and implementing an `__quarkus_rest_inject` method which takes care of populating
 the fields by using the request context.
 
 Here is an example of the transformation we apply:
