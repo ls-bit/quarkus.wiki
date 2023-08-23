@@ -62,7 +62,7 @@ It is part of the BOM so you don't have to define the version.
 
 == OpenTelemetry (OTel)
 
-This version has extensive improvements on the `quarkus-opentelemetry' extension. Please check the full list of changes of the release notes. In here we mention noteworthy new features and behaviours that might have changed. 
+This version brings extensive improvements to the `quarkus-opentelemetry' extension. Please check the full list of changes of the release notes. In here we mention noteworthy new features and behaviours that might have changed. 
 
 * OTel 1.28 is now supported.
 * The default OTel exporter has been replaced by a Quarkus implementation on top of Vert.x. This allows us not to depend on the OkHttp library.  The exporter continues to be automatically wired with CDI, that's why the `quarkus.otel.traces.exporter` property defaults to `cdi`.
@@ -71,8 +71,8 @@ This version has extensive improvements on the `quarkus-opentelemetry' extension
 * When setting `quarkus.tls.trust-all=true`, it will also disable all SSL verifications on the Quarkus OTel exporter.
 * We added a way to customise the propagation header. This can be achieved by implementing the `TextMapPropagatorCustomizer` interface. This can be used, as an example, to restrict propagation of OpenTelemetry trace headers and prevent potentially sensitive data to be sent to third party systems.
 * By setting `quarkus.otel.traces.eusp.enabled=true` you can add information about the user related to each span. The user’s ID and roles will be added to the span attributes, if available.
-* We know properly report the `http.route` attribute.
-* Swagger-ui endpoints will not be tracked anymore.
+* We now properly report the `http.route` attribute.
+* Swagger UI endpoints will not be tracked anymore.
 * Spans of Failed requests will now contain stack traces.
 * OTel instantiation has been improved to prevent racing condition at startup.
 
