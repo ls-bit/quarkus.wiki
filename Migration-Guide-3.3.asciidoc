@@ -81,3 +81,15 @@ This version brings extensive improvements to the `quarkus-opentelemetry' extens
 * Micrometer will now provide Netty allocation metrics if the related classes are present in the classpath, which is the usual case.
 * Customise emitted tags by implementing `HttpServerMetricsTagsContributor` and emitted metrics by implementing `MeterRegistryCustomizer`.
 * Auth failures will now populate the metrics URI tag.
+
+== Keycloak Authorization
+
+`org.keycloak:keycloak-adapter-core` has been removed from the `quarkus-keycloak-authorization` extension with the update to `Keycloak 22.0.0` because it is no longer relevant to the functionality of `quarkus-keycloak-authorization`, with Keycloak Java adapters code planned to be removed from Keycloak in the future as well.
+
+If necessary, please add this dependency to your application's pom:
+```
+<dependency>
+    <groupId>org.keycloak</groupId>
+    <artifactId>keycloak-adapter-core</artifactId>
+</dependency>
+```
