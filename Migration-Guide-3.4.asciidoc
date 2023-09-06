@@ -21,3 +21,9 @@ The Elasticsearch Dev Services now default to starting Elasticsearch 8.9, instea
 Also, Elasticsearch Dev Services will now automatically start OpenSearch instead of Elasticsearch when they detect that a Quarkus extension expects OpenSearch. Currently only the Hibernate Search extension takes advantage of this feature.
 
 To force the use of a specific distribution (Elasticsearch vs. OpenSearch) or version, https://quarkus.io/version/3.4/guides/elasticsearch-dev-services#configuring-the-image[configure the container image explicitly].
+
+== SmallRye GraphQL
+
+=== Directives
+
+Previously, annotation-based GraphQL directives got applied on any element of the GraphQL schema, regardless of whether that directive was actually declared to be applicable to that element type. This has now been fixed and the directive annotation's `on` parameter is used for determining allowed placement for directives. This change might potentially break some applications that were written incorrectly but were working by accident, so if you use annotation-based GraphQL directives, we recommend verifying that their usages correspond to the directive's declaration.
