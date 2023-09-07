@@ -27,3 +27,17 @@ To force the use of a specific distribution (Elasticsearch vs. OpenSearch) or ve
 === Directives
 
 Previously, annotation-based GraphQL directives got applied on any element of the GraphQL schema, regardless of whether that directive was actually declared to be applicable to that element type. This has now been fixed and the directive annotation's `on` parameter is used for determining allowed placement for directives. This change might potentially break some applications that were written incorrectly but were working by accident, so if you use annotation-based GraphQL directives, we recommend verifying that their usages correspond to the directive's declaration.
+
+== Component testing
+
+=== Programmatic registration
+
+The `QuarkusComponentTestExtension` is now immutable.
+As a result, if you register the `QuarkusComponentTestExtension` programmatically then the static field is initialized with with the  `QuarkusComponentTestExtension(Class...)` simplified constructor or with the convenient `QuarkusComponentTestExtension.builder()`.
+
+=== Lifecycle
+
+The test instance lifecycle determines the test phase in which the CDI container is started/stopped.
+If the test instance lifecycle is `Lifecycle#PER_METHOD` (default) then the container is started during the `before each` test phase and stopped during the `after each` test phase. 
+However, if the test instance lifecycle is `Lifecycle#PER_CLASS` then the container is started during the `before all` test phase and stopped during the `after all` test phase.
+In previous versions, the the container was always started during the `before all` test phase and stopped during the `after all` test phase.
