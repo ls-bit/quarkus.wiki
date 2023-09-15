@@ -41,8 +41,3 @@ The test instance lifecycle determines the test phase in which the CDI container
 If the test instance lifecycle is `Lifecycle#PER_METHOD` (default) then the container is started during the `before each` test phase and stopped during the `after each` test phase. 
 However, if the test instance lifecycle is `Lifecycle#PER_CLASS` then the container is started during the `before all` test phase and stopped during the `after all` test phase.
 In previous versions, the the container was always started during the `before all` test phase and stopped during the `after all` test phase.
-
-== Qute
-
-A user tag is now executed as an _isolated_ template by default, i.e. without access to the context of the template that calls the tag.
-If you need to change the default behavior and disable the isolation, just add `_isolated=false` or `_unisolated` argument to the call site. For example `{#itemDetail item showImage=true _isolated=false /}` or `{#itemDetail item showImage=true _unisolated /}`. See also https://github.com/quarkusio/quarkus/discussions/22285[the discussion] for more details.
