@@ -40,4 +40,4 @@ As a result, if you register the `QuarkusComponentTestExtension` programmaticall
 The test instance lifecycle determines the test phase in which the CDI container is started/stopped.
 If the test instance lifecycle is `Lifecycle#PER_METHOD` (default) then the container is started during the `before each` test phase and stopped during the `after each` test phase. 
 However, if the test instance lifecycle is `Lifecycle#PER_CLASS` then the container is started during the `before all` test phase and stopped during the `after all` test phase.
-In previous versions, the the container was always started during the `before all` test phase and stopped during the `after all` test phase.
+In previous versions, the container was always started during the `before all` test phase and stopped during the `after all` test phase.
