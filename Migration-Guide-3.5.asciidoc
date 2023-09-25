@@ -28,7 +28,8 @@ This change should only affect a supported database subset and only for older ve
 - Oracle Database older than `12`
 - Microsoft SQL Server older than `13 (2016)`
 
-If the database cannot be upgraded to a supported version, it is still possible to use it (although some feature might not work).
+If the database cannot be upgraded to a supported version, it is still possible to use it,
+although some features might not work.
 To continue using an older, unsupported version of a database:
 
 * https://quarkus.io/guides/hibernate-orm#hibernate-dialect-supported-databases[Set the `db-version` explicitly]
