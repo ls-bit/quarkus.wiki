@@ -1,6 +1,6 @@
 :toc:
 
-== Jakarta 10
+== Jakarta EE 10
 
 Quarkus 3.0 is based on Jakarta EE 10, which means that:
 
