@@ -35,3 +35,12 @@ To continue using an older, unsupported version of a database:
 * https://quarkus.io/guides/hibernate-orm#hibernate-dialect-supported-databases[Set the `db-version` explicitly]
 * If necessary, https://quarkus.io/guides/hibernate-orm#hibernate-dialect-other-databases[set the dialect explicitly].
    In some cases, very old databases versions require using a legacy dialect found in the `hibernate-community-dialects` Maven artifact. See https://github.com/hibernate/hibernate-orm/blob/6.2/dialects.adoc#community-dialects[here] for more information.
+
+=== Dev Services
+
+==== Microsoft SQL Server
+
+The Microsoft SQL Server Dev Services have been upgraded to `2022-latest` (and `azure-sql-edge:latest` for Mx Macs).
+
+You will need to adjust your `container-license-acceptance.txt` file accordingly.
+
