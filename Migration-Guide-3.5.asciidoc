@@ -9,9 +9,9 @@ If you need to change the default behavior and disable the isolation, just add `
 
 The Qute API is built on top of `java.util.concurrent.CompletionStage`. Up to now, any implementation could be used in the API. Since Quarkus 3.5 only the `java.util.concurrent.CompletableFuture` and the internal `io.quarkus.qute.CompletedStage` are supported by default. The behavior can be changed with the system property `-Dquarkus.qute.unrestricted-completion-stage-support=true`.
 
-=== Hibernate ORM
+== Hibernate ORM
 
-==== Database version now gets verified on startup even if relying on defaults
+=== Database version now gets verified on startup even if relying on defaults
 
 The Hibernate ORM extension for Quarkus now verifies that the database version
 it connects to at runtime is at least as high as the one configured at build time,
@@ -37,9 +37,9 @@ To continue using an older, unsupported version of a database:
 * If necessary, https://quarkus.io/guides/hibernate-orm#hibernate-dialect-other-databases[set the dialect explicitly].
    In some cases, very old databases versions require using a legacy dialect found in the `hibernate-community-dialects` Maven artifact. See https://github.com/hibernate/hibernate-orm/blob/6.2/dialects.adoc#community-dialects[here] for more information.
 
-=== Dev Services
+== Dev Services
 
-==== Microsoft SQL Server
+=== Microsoft SQL Server
 
 The Microsoft SQL Server Dev Services have been upgraded to `2022-latest` (and `azure-sql-edge:latest` for Mx Macs).
 
