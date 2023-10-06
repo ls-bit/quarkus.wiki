@@ -45,3 +45,10 @@ The Microsoft SQL Server Dev Services have been upgraded to `2022-latest` (and `
 
 You will need to adjust your `container-license-acceptance.txt` file accordingly.
 
+== OpenTelemetry
+
+=== `@AddingSpanAttributes` now available
+
+Annotating a method in any CDI aware bean with the `io.opentelemetry.instrumentation.annotations.AddingSpanAttributes` will not create a new span but will add annotated method parameters to attributes in the current span.
+
+If a method is annotated by mistake with `@AddingSpanAttributes` and `@WithSpan` annotations, the `@WithSpan` annotation will take precedence.
