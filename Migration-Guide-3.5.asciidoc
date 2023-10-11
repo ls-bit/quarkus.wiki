@@ -1,5 +1,22 @@
 :toc:
 
+== Config
+
+=== Config property values injected during static intialization phase
+
+Quarkus collects the config property values injected in CDI beans during the static intialization phase.
+The collected values are then compared with their runtime initialization counterparts and if a mismatch is detected the application startup fails.
+
+How can it happen?
+For example, let's have a CDI bean `org.acme.MyBean`.
+`MyBean` injects a `@ConfigProperty` of name `foo` and is initialized during the native build.
+The config property does not exist during the native build and so the default value `bar` is used.
+But later, when the application is started the property is defined with a system property: `-Dfoo=baz`.
+This would lead to inconsistent state and unexpected behavior.
+Therefore, Quarkus would fail in this situation by default.
+
+You can annotate an injected field/parameter with `@io.quarkus.runtime.annotations.StaticInitSafe` to mark the injected configuration object as safe to be initialized during the static intialization phase.
+
 == Qute
 
 A user tag is now executed as an _isolated_ template by default, i.e. without access to the context of the template that calls the tag.
