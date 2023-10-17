@@ -15,11 +15,9 @@ For a complete reference, refer to the official Hibernate ORM migration guides:
 For changes related to Quarkus specifically, and not to the Hibernate ORM 5.6 -> 6.2 migration,
 see link:++https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.0#jpa--hibernate-orm++[the main migration guide].
 
-[[api]]
-== API
+== [[api]]API
 
-[[jakarta-persistence]]
-=== Packages and hints: `javax.persistence.*` becomes `jakarta.persistence.*`
+=== [[jakarta-persistence]]Packages and hints: `javax.persistence.*` becomes `jakarta.persistence.*`
 
 Affected applications::
 Any application using JPA directly. The vast majority of Hibernate ORM applications use JPA directly to some extent.
@@ -38,8 +36,7 @@ Actions::
 * Replace all references to https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#jpql-query-hints[query hints] starting with `javax.persistence.*` with `jakarta.persistence.*`.
 Alternatively (and preferably), use constants from `org.hibernate.jpa.AvailableHints` instead of hardcoding the hint names.
 
-[[legacy-criteria]]
-=== Legacy Hibernate Criteria API
+=== [[legacy-criteria]]Legacy Hibernate Criteria API
 
 Affected applications::
 Any application importing legacy Hibernate Criteria API types.
@@ -54,8 +51,7 @@ Compilation failure.
 Actions::
 Migrate existing code that relies on legacy Hibernate Criteria API to the https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Guide.html#criteria[JPA Criteria API].
 
-[[type-system]]
-=== Type system changes
+=== [[type-system]]Type system changes
 
 Affected applications::
 Any application relying on custom types.
@@ -96,8 +92,7 @@ and if not you can also try to force the database type with `@JdbcTypeCode(SqlTy
 . If you still need a custom type, refer to https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#basic-bitset[this guide]
 to find out the appropriate solution in Hibernate ORM 6.
 
-[[query]]
-=== Query syntax/behavior changes
+=== [[query]]Query syntax/behavior changes
 
 Affected applications::
 Any application using JPQL/HQL/SQL strings for queries, or equivalent `Criteria` queries, and relying on the syntax elements listed below.
@@ -122,11 +117,9 @@ Actions::
 ** `mycollection.maxelement` => `maxelement(mycollection)`
 ** `mycollection.minelement` => `minelement(mycollection)`
 
-[[configuration]]
-== Configuration
+== [[configuration]]Configuration
 
-[[dialect]]
-=== Dialect configuration changes
+=== [[dialect]]Dialect configuration changes
 
 Affected applications::
 Any application configuring a Hibernate ORM dialect explicitly.
@@ -173,11 +166,9 @@ because your application might stop working at any moment with the next versions
 . Set the database version through configuration property https://quarkus.io/guides/datasource#quarkus-datasource_quarkus.datasource.db-version[`quarkus.datasource.db-version`] (in `application.properties`)
 / `jakarta.persistence.database-product-version` (in `persistence.xml`).
 
-[[database-schema]]
-== Database schema and data serialization/deserialization changes
+== [[database-schema]]Database schema and data serialization/deserialization changes
 
-[[database-orm-compatibility]]
-=== Best-effort Hibernate ORM 5.6 compatibility switch
+=== [[database-orm-compatibility]]Best-effort Hibernate ORM 5.6 compatibility switch
 
 If you are in a hurry and want to address API/behavior issues and keep (most) schema changes for later,
 you can take advantage of the https://github.com/quarkusio/quarkus/pull/31540[Hibernate ORM 5.6 database compatibility switch]:
@@ -208,8 +199,7 @@ and support for those older versions becomes too unreliable.
 For help with migration, refer to the rest of this guide.
 ====
 
-[[identifier-generator-structure]]
-=== One identifier generator (sequence/table) per entity hierarchy instead of a single `hibernate_sequence`
+=== [[identifier-generator-structure]]One identifier generator (sequence/table) per entity hierarchy instead of a single `hibernate_sequence`
 
 NOTE: This is addressed by the <<database-orm-compatibility,5.6 compatibility switch>>.
 
@@ -243,8 +233,7 @@ https://docs.jboss.org/hibernate/orm/6.2/userguide/html_single/Hibernate_User_Gu
 ** Use DDL to initialize sequences/tables with the right value (essentially `max(id) + 1`).
 . Update any initialization script (e.g. `import.sql`) to work with the per-entity sequences instead of `hibernate_sequence`.
 
-[[sequence-increment-size]]
-=== Increment size for sequences defaults to 50 instead of 1
+=== [[sequence-increment-size]]Increment size for sequences defaults to 50 instead of 1
 
 NOTE: This is addressed by the <<database-orm-compatibility,5.6 compatibility switch>>.
 
@@ -298,8 +287,7 @@ using for example `@SequenceGenerator(..., allocationSize = 1)` instead of `@Gen
 See https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html#identifiers-generators-sequence-configured[here]
 for more information.
 
-[[property-sql-type]]
-=== `enum`, `Duration`, `UUID`, `Instant`, `ZonedDateTime`, `OffsetDateTime`, `OffsetTime` properties may be persisted/loaded differently
+=== [[property-sql-type]]`enum`, `Duration`, `UUID`, `Instant`, `ZonedDateTime`, `OffsetDateTime`, `OffsetTime` properties may be persisted/loaded differently
 
 NOTE: This is addressed by the <<database-orm-compatibility,5.6 compatibility switch>>,
 except for enum properties whose schema validation will fail but which should work correctly at runtime.
@@ -352,8 +340,7 @@ Depending on your database this might require multiple steps, e.g. renaming the 
 ** Use SQL `UPDATE` statements to convert data to the timezone expected by Hibernate ORM (UTC).
 ** Alternatively, configure timezone storage explicitly through configuration property https://quarkus.io/guides/hibernate-orm#quarkus-hibernate-orm_quarkus.hibernate-orm.mapping.timezone.default-storage[`quarkus.hibernate-orm.mapping.timezone.default-storage`]; setting it to `normalize` will give you Hibernate ORM 5's behavior.
 
-[[unsupported-databases]]
-=== Some databases and older database versions are no longer supported in Hibernate ORM
+=== [[unsupported-databases]]Some databases and older database versions are no longer supported in Hibernate ORM
 
 WARNING: This is **not** addressed by the <<database-orm-compatibility,5.6 compatibility switch>>.
 
