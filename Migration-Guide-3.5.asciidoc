@@ -2,6 +2,10 @@
 
 == Config
 
+=== Kubernetes Environment Variables
+
+Environment variables set for Kubernetes-based extensions require configuration names to use upper case names separated by underscores as documented in the https://quarkus.io/guides/config-reference#environment-variables[Configuration Reference]. In previous releases, it was possible to use lowercase dotted names. This was accidental and never intended to work this way.
+
 === Config property values injected during static intialization phase
 
 Quarkus collects the config property values injected in CDI beans during the static intialization phase.
