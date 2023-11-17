@@ -1,3 +1,5 @@
+:toc:
+
 == Vert.x HTTP
 
 === Configuration
@@ -7,6 +9,14 @@ The main visible change is that the configuration classes are now interfaces.
 
 If you were consuming them in an extension to get the configuration property values (for instance by injecting `io.quarkus.vertx.http.runtime.HttpConfiguration`), you will have to adjust your code accordingly to use the interface methods (instead of the class fields).
 Adding `()` at the end of each consumed field should be all that's needed in most cases.
+
+== Flyway
+
+The Flyway extension has seen significant changes in 3.3 and some of these changes introduced some regressions in corner cases, typically when you had several datasources, one of which is not supported by Flyway.
+
+It is now possible to entirely disable the automatic setup of the Flyway extension by setting quarkus.flyway.enabled=false.
+
+You can also make Flyway inactive for a specific datasource by setting quarkus.flyway.active=false for the default datasource or quarkus.flyway."datasource name".active=false for a named datasource.
 
 == Elasticsearch
 
