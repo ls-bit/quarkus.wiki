@@ -18,6 +18,8 @@ To get the previous behavior set this configuration property explicitly to `true
 +
 Note this configuration property must be set for each Elasticsearch backend, if you define multiple backends.
 * The complement operator (`~`) in the https://docs.jboss.org/hibernate/search/7.0/reference/en-US/html_single/#search-dsl-predicate-regexp-flags[regular expression predicate] was removed with no alternative to replace it.
+* The corresponding Hibernate Search dependencies no longer have an `-orm6` suffix in their artifact ID;
+for example applications will now depend on `hibernate-search-mapper-orm` instead of `hibernate-search-mapper-orm-orm6`.
 
 === Database schema changed for outbox-polling system tables
 
