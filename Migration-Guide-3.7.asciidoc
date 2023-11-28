@@ -1,12 +1,31 @@
 :toc:
 
+== JPA / Hibernate ORM
+
+=== Upgrade to Hibernate ORM 6.4
+
+The Quarkus extensions for Hibernate ORM was upgraded to Hibernate ORM 6.4.
+
+Here are the most impactful changes:
+
+* Compatibility with some older database versions was dropped.
++
+See https://docs.jboss.org/hibernate/orm/6.4/dialect/dialect.html[here] for supported versions.
+* https://github.com/hibernate/hibernate-orm/blob/6.3/migration-guide.adoc#hql-null-literal-comparison[The HQL `!=`/`<>` operators no longer allow comparing against `null`]
+* https://github.com/hibernate/hibernate-orm/blob/6.3/migration-guide.adoc#hql-numeric-literal-types[Numeric literals are now interpreted as defined in Jakarta Persistence 3.2]
+
+See the Hibernate ORM migration guides for more details:
+
+* https://github.com/hibernate/hibernate-orm/blob/6.3/migration-guide.adoc[here for migration from 6.2 to 6.3]
+* https://github.com/hibernate/hibernate-orm/blob/6.4.0/migration-guide.adoc[here for migration from 6.3 to 6.4]
+
 == Hibernate Search
 
 === Upgrade to Hibernate Search 7.0
 
-The Quarkus extensions for Hibernate Search upgraded to Hibernate Search 7.0.
+The Quarkus extensions for Hibernate Search was upgraded to Hibernate Search 7.0.
 
-As a result:
+Here are the most impactful changes:
 
 * The values accepted by configuration properties `quarkus.hibernate-search-orm.coordination.entity-mapping.outbox-event.uuid-type` and `quarkus.hibernate-search-orm.coordination.entity-mapping.agent.uuid-type` changed:
 ** `uuid-binary` is deprecated in favor of `binary`
@@ -20,6 +39,8 @@ Note this configuration property must be set for each Elasticsearch backend, if 
 * The complement operator (`~`) in the https://docs.jboss.org/hibernate/search/7.0/reference/en-US/html_single/#search-dsl-predicate-regexp-flags[regular expression predicate] was removed with no alternative to replace it.
 * The corresponding Hibernate Search dependencies no longer have an `-orm6` suffix in their artifact ID;
 for example applications will now depend on `hibernate-search-mapper-orm` instead of `hibernate-search-mapper-orm-orm6`.
+
+See the https://docs.jboss.org/hibernate/search/7.0/migration/html_single/[Hibernate Search 7.0 migration guide] for more details.
 
 === Database schema changed for outbox-polling system tables
 
