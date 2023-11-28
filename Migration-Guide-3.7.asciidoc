@@ -1,0 +1,35 @@
+:toc:
+
+== Hibernate Search
+
+=== Upgrade to Hibernate Search 7.0
+
+The Quarkus extensions for Hibernate Search upgraded to Hibernate Search 7.0.
+
+As a result:
+
+* The values accepted by configuration properties `quarkus.hibernate-search-orm.coordination.entity-mapping.outbox-event.uuid-type` and `quarkus.hibernate-search-orm.coordination.entity-mapping.agent.uuid-type` changed:
+** `uuid-binary` is deprecated in favor of `binary`
+** `uuid-char` is deprecated in favor of `char`
+* The default value for `quarkus.hibernate-search-orm.elasticsearch.query.shard-failure.ignore` changed from `true` to `false`,
+meaning that Hibernate Search will now throw an exception if at least one shard failed during a search operation.
++
+To get the previous behavior set this configuration property explicitly to `true`.
++
+Note this configuration property must be set for each Elasticsearch backend, if you define multiple backends.
+* The complement operator (`~`) in the https://docs.jboss.org/hibernate/search/7.0/reference/en-US/html_single/#search-dsl-predicate-regexp-flags[regular expression predicate] was removed with no alternative to replace it.
+
+=== Database schema changed for outbox-polling system tables
+
+The https://quarkus.io/guides/hibernate-search-orm-elasticsearch#coordination[Quarkus extension for Hibernate Search with outbox-polling]
+relies on system tables in your database,
+and the schema of these system tables changed.
+
+See https://docs.jboss.org/hibernate/search/7.0/migration/html_single/#outboxpolling[this section of the Hibernate Search migration guide] for information on how to migrate your database schema if you were using that extension.
+
+=== `quarkus-hibernate-search-orm-coordination-outbox-polling` was renamed
+
+The https://quarkus.io/guides/hibernate-search-orm-elasticsearch#coordination[Quarkus extension for Hibernate Search with outbox-polling] was renamed:
+
+* The extension's artifact ID was renamed from `quarkus-hibernate-search-orm-coordination-outbox-polling` to `quarkus-hibernate-search-orm-outbox-polling`
+* The base package in the corresponding Hibernate Search dependency changed from `org.hibernate.search.mapper.orm.coordination.outboxpolling` to `org.hibernate.search.mapper.orm.outboxpolling`
