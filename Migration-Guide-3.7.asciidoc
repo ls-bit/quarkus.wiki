@@ -19,6 +19,74 @@ See the Hibernate ORM migration guides for more details:
 * https://github.com/hibernate/hibernate-orm/blob/6.3/migration-guide.adoc[here for migration from 6.2 to 6.3]
 * https://github.com/hibernate/hibernate-orm/blob/6.4.0/migration-guide.adoc[here for migration from 6.3 to 6.4]
 
+=== [[jpamodelgen]] Static metamodel annotation processor (`hibernate-jpamodelgen`) can no longer be used as a `provided` dependency
+
+Some projects used to apply the `hibernate-jpamodelgen` annotation processor with a dependency, like so:
+
+```xml
+    <dependencies>
+        <!-- ... -->
+        <!-- THIS IS WRONG! See below -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-jpamodelgen</artifactId>
+            <scope>provided</scope>
+            <version>6.2.4</version> <!-- Optional, may be managed by a BOM -->
+        </dependency>
+        <!-- ... -->
+    </dependencies>
+```
+
+This is actually wrong for several reasons, one of them being that dependencies of the annotation processor may not be handled correctly.
+
+With Hibernate ORM 6.4, this annotation processor now has more dependencies, and [the snippet above will fail, most likely with an error about an ANTLR class not being available](https://github.com/hibernate/hibernate-orm/blob/6.3/migration-guide.adoc#integrating-static-metamodel-generation).
+
+Applications using Hibernate ORM 6.4+ (and thus Quarkus 3.7+) should register the `hibernate-jpamodelgen` annotation processor using the proper solution depending on their building tool.
+
+[With Maven](https://docs.jboss.org/hibernate/orm/6.4/userguide/html_single/Hibernate_User_Guide.html#tooling-maven-modelgen):
+
+```xml
+<properties>
+    <hibernate-orm.version>6.4.0.Final</hibernate-orm.version>
+</properties>
+<build>
+    <plugins>
+        [...]
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <version>...</version>
+            <configuration>
+                <annotationProcessorPaths>
+                    <path>
+                        <groupId>org.hibernate.orm</groupId>
+                        <artifactId>hibernate-jpamodelgen</artifactId>
+                        <version>${hibernate-orm.version}</version>
+                    </path>
+                </annotationProcessorPaths>
+            </configuration>
+        </plugin>
+        [...]
+    </plugins>
+</build>
+```
+
+[With Gradle](https://docs.jboss.org/hibernate/orm/6.3/userguide/html_single/Hibernate_User_Guide.html#tooling-gradle-modelgen):
+
+```
+dependencies {
+    annotationProcessor "org.hibernate.orm:hibernate-jpamodelgen"
+}
+```
+
+[NOTE]
+====
+One downside of this "proper" solution is that Maven won't apply dependency management to `annotationProcessorPath` entries,
+so you'll have to set the version of Hibernate ORM manually, even if you use the Quarkus BOM.
+
+This should be solved in Maven Compiler Plugin version 3.12.0; see https://issues.apache.org/jira/browse/MCOMPILER-391.
+====
+
 == Hibernate Search
 
 === Upgrade to Hibernate Search 7.0
