@@ -1,1 +1,1 @@
-This content has been moved to the Quarkus documentation: https://quarkus.io/guides/dev-ui-v2 .
+This content has been moved to the Quarkus documentation: https://quarkus.io/guides/dev-ui .
