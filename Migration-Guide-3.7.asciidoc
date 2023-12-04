@@ -129,7 +129,7 @@ The https://quarkus.io/guides/hibernate-search-orm-elasticsearch#coordination[Qu
 == Scheduler - OpenTelemetry Tracing
 
 The integration of OpenTelemetry Tracing and Scheduler has been refactored.
-Previously, only `@Scheduled` methods had a new `io.opentelemetry.api.trace.Span` associated automatically if the `quarkus.scheduler.tracing.enabled` configuration property was set to `true` and the OpenTelemetry extension was present.
-Since Quarkus 3.7, all scheduled jobs (including the jobs scheduled programmatically) have a `Span` associated automatically.
+Previously, only `@Scheduled` methods had a new `io.opentelemetry.api.trace.Span` associated automatically when tracing is enabled, i.e. when the `quarkus.scheduler.tracing.enabled` configuration property is set to `true` and the OpenTelemetry extension is present.
+Since Quarkus 3.7, all scheduled jobs (including the jobs scheduled programmatically) have a `Span` associated automatically when tracing is enabled.
 Furthermore, the unique job identifier (specified with `Scheduled.identity()` or `JobDefinition`) is used as a span name.
 Previously, the span names followed the `<simpleclassname>.<methodName>` format.
