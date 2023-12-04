@@ -19,7 +19,8 @@ See the Hibernate ORM migration guides for more details:
 * https://github.com/hibernate/hibernate-orm/blob/6.3/migration-guide.adoc[here for migration from 6.2 to 6.3]
 * https://github.com/hibernate/hibernate-orm/blob/6.4.0/migration-guide.adoc[here for migration from 6.3 to 6.4]
 
-=== [[jpamodelgen]] Static metamodel annotation processor (`hibernate-jpamodelgen`) can no longer be used as a `provided` dependency
+[[jpamodelgen]]
+=== Static metamodel annotation processor (`hibernate-jpamodelgen`) can no longer be used as a `provided` dependency
 
 Some projects used to apply the `hibernate-jpamodelgen` annotation processor with a dependency, like so:
 
