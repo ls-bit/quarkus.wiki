@@ -40,11 +40,11 @@ Some projects used to apply the `hibernate-jpamodelgen` annotation processor wit
 
 This is actually wrong for several reasons, one of them being that dependencies of the annotation processor may not be handled correctly.
 
-With Hibernate ORM 6.4, this annotation processor now has more dependencies, and [the snippet above will fail, most likely with an error about an ANTLR class not being available](https://github.com/hibernate/hibernate-orm/blob/6.3/migration-guide.adoc#integrating-static-metamodel-generation).
+With Hibernate ORM 6.4, this annotation processor now has more dependencies, and https://github.com/hibernate/hibernate-orm/blob/6.3/migration-guide.adoc#integrating-static-metamodel-generation[the snippet above will fail, most likely with an error about an ANTLR class not being available].
 
 Applications using Hibernate ORM 6.4+ (and thus Quarkus 3.7+) should register the `hibernate-jpamodelgen` annotation processor using the proper solution depending on their building tool.
 
-[With Maven](https://docs.jboss.org/hibernate/orm/6.4/userguide/html_single/Hibernate_User_Guide.html#tooling-maven-modelgen):
+https://docs.jboss.org/hibernate/orm/6.4/userguide/html_single/Hibernate_User_Guide.html#tooling-maven-modelgen[With Maven]:
 
 ```xml
 <properties>
@@ -72,7 +72,7 @@ Applications using Hibernate ORM 6.4+ (and thus Quarkus 3.7+) should register th
 </build>
 ```
 
-[With Gradle](https://docs.jboss.org/hibernate/orm/6.3/userguide/html_single/Hibernate_User_Guide.html#tooling-gradle-modelgen):
+https://docs.jboss.org/hibernate/orm/6.3/userguide/html_single/Hibernate_User_Guide.html#tooling-gradle-modelgen[With Gradle]:
 
 ```
 dependencies {
