@@ -134,7 +134,7 @@ Since Quarkus 3.7, all scheduled jobs (including the jobs scheduled programmatic
 Furthermore, the unique job identifier (specified with `Scheduled.identity()` or `JobDefinition`) is used as a span name.
 Previously, the span names followed the `<simpleclassname>.<methodName>` format.
 
-== Insecure HTTP port is disabled when mTLS client authentication is required
+==Insecure HTTP port is disabled when mTLS client authentication is required
 
 Insecure HTTP port is now disabled by default when an `mTLS` client authentication is required.
 For example, if you have enabled `mTLS` with the following configuration:
