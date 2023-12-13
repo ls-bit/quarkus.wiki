@@ -17,3 +17,10 @@ These extensions are not in the Quarkus Platform BOM anymore and you need to def
 | Jaeger | `io.quarkiverse.jaeger` | `1.0.0` | https://github.com/quarkiverse/quarkus-jaeger |
 | SmallRye OpenTracing | `io.quarkiverse.opentracing` | `1.0.0` | https://github.com/quarkiverse/quarkus-smallrye-opentracing |
 |===
+
+== Kafka extension Strimzi Oauth Support known issue
+
+With version 3.6 the quarkus-bom version of the `io.strimzi:strimzi-kafka-oauth` dependency is updated to `0.14.0`. 
+A https://github.com/strimzi/strimzi-kafka-oauth/issues/209[known issue] in this version causes native build failure with the error `" Error: Substitution target for io.smallrye.reactive.kafka.graal.Target_com_jayway_jsonpath_internal_DefaultsImpl is not loaded.`. 
+
+The workaround until the upstream issue is resolved is to add the `io.strimzi:kafka-oauth-common` dependency to the classpath of the Quarkus project. 
