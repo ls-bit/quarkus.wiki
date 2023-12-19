@@ -47,22 +47,18 @@ Applications using Hibernate ORM 6.4+ (and thus Quarkus 3.7+) should register th
 https://docs.jboss.org/hibernate/orm/6.4/userguide/html_single/Hibernate_User_Guide.html#tooling-maven-modelgen[With Maven]:
 
 ```xml
-<properties>
-    <hibernate-orm.version>6.4.0.Final</hibernate-orm.version>
-</properties>
 <build>
     <plugins>
         [...]
         <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-compiler-plugin</artifactId>
-            <version>...</version>
+            <version>3.12.0</version> <!-- Necessary for proper dependency management in annotationProcessorPaths -->
             <configuration>
                 <annotationProcessorPaths>
                     <path>
                         <groupId>org.hibernate.orm</groupId>
                         <artifactId>hibernate-jpamodelgen</artifactId>
-                        <version>${hibernate-orm.version}</version>
                     </path>
                 </annotationProcessorPaths>
             </configuration>
@@ -72,6 +68,13 @@ https://docs.jboss.org/hibernate/orm/6.4/userguide/html_single/Hibernate_User_Gu
 </build>
 ```
 
+[NOTE]
+====
+Make sure you're using Maven Compiler Plugin 3.12.0 or later:
+https://issues.apache.org/jira/browse/MCOMPILER-391[older versions didn't handle dependency management for `annotationProcessorPath` entries],
+forcing developers to set the version of Hibernate ORM manually, even if they were using the Quarkus BOM.
+====
+
 https://docs.jboss.org/hibernate/orm/6.3/userguide/html_single/Hibernate_User_Guide.html#tooling-gradle-modelgen[With Gradle]:
 
 ```
@@ -79,14 +82,6 @@ dependencies {
     annotationProcessor "org.hibernate.orm:hibernate-jpamodelgen"
 }
 ```
-
-[NOTE]
-====
-One downside of this "proper" solution is that Maven won't apply dependency management to `annotationProcessorPath` entries,
-so you'll have to set the version of Hibernate ORM manually, even if you use the Quarkus BOM.
-
-This should be solved in Maven Compiler Plugin version 3.12.0; see https://issues.apache.org/jira/browse/MCOMPILER-391.
-====
 
 == Hibernate Search
 
