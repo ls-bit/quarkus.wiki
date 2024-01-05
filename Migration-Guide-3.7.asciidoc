@@ -129,6 +129,17 @@ Since Quarkus 3.7, all scheduled jobs (including the jobs scheduled programmatic
 Furthermore, the unique job identifier (specified with `Scheduled.identity()` or `JobDefinition`) is used as a span name.
 Previously, the span names followed the `<simpleclassname>.<methodName>` format.
 
+== Okhttp/Okio versions not enforced anymore
+
+Okhttp and Okio versions are not enforced by the Quarkus BOM anymore.
+
+Make sure you define the versions in your build files if you are using any of these dependencies.
+
+== Infinispan
+
+The `quarkus-test-infinispan-client` artifact has been retired.
+We don't think it was used outside of the Quarkus core repository and it wasn't used anymore even there since the introduction of Dev Services for Infinispan.
+
 == Insecure HTTP port is disabled when mTLS client authentication is required
 
 _PLain_ HTTP port is now disabled by default when an `mTLS` client authentication is required.
