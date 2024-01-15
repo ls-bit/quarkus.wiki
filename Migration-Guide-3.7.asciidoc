@@ -1,5 +1,33 @@
 :toc:
 
+[#rest-client]
+== REST Client
+
+As part of the renaming of the RESTEasy Reactive extensions that will be spread across several releases, we renamed the `quarkus-rest-client*` extensions (client extensions for RESTEasy Classic) to `quarkus-resteasy-client*`, which makes it clearer that it is the client counterpart of `quarkus-resteasy`.
+
+Relocations have been put into place to not break your applications but we recommend that you adjust your applications already as these particular artifacts (`quarkus-rest-client*`) will be switched to RESTEasy Reactive in Quarkus 3.9.
+
+The following table summarizes the changes:
+
+|===
+|Old name |New name
+
+|quarkus-rest-client
+|quarkus-resteasy-client
+
+|quarkus-rest-client-jackson
+|quarkus-resteasy-client-jackson
+
+|quarkus-rest-client-jaxb
+|quarkus-resteasy-client-jaxb
+
+|quarkus-rest-client-jsonb
+|quarkus-resteasy-client-jsonb
+
+|quarkus-rest-client-mutiny
+|quarkus-resteasy-client-mutiny
+|===
+
 == JPA / Hibernate ORM
 
 === Upgrade to Hibernate ORM 6.4
