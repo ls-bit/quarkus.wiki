@@ -1,7 +1,14 @@
 :toc:
 
+[NOTE]
+====
+We highly recommend the usage of https://quarkus.io/guides/update-quarkus[`quarkus update`] to update to a new version of Quarkus.
+
+Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
+====
+
 [#rest-client]
-== REST Client
+== REST Client :gear: :white_check_mark:
 
 As part of the renaming of the RESTEasy Reactive extensions that will be spread across several releases, we renamed the `quarkus-rest-client*` extensions (client extensions for RESTEasy Classic) to `quarkus-resteasy-client*`, which makes it clearer that it is the client counterpart of `quarkus-resteasy`.
 
@@ -48,7 +55,7 @@ See the Hibernate ORM migration guides for more details:
 * https://github.com/hibernate/hibernate-orm/blob/6.4.0/migration-guide.adoc[here for migration from 6.3 to 6.4]
 
 [[jpamodelgen]]
-=== Static metamodel annotation processor (`hibernate-jpamodelgen`) can no longer be used as a `provided` dependency
+=== Static metamodel annotation processor (`hibernate-jpamodelgen`) can no longer be used as a `provided` dependency :gear: :white_check_mark:
 
 Some projects used to apply the `hibernate-jpamodelgen` annotation processor with a dependency, like so:
 
@@ -142,7 +149,7 @@ and the schema of these system tables changed.
 
 See https://docs.jboss.org/hibernate/search/7.0/migration/html_single/#outboxpolling[this section of the Hibernate Search migration guide] for information on how to migrate your database schema if you were using that extension.
 
-=== `quarkus-hibernate-search-orm-coordination-outbox-polling` was renamed
+=== `quarkus-hibernate-search-orm-coordination-outbox-polling` was renamed :gear: :white_check_mark:
 
 The https://quarkus.io/guides/hibernate-search-orm-elasticsearch#coordination[Quarkus extension for Hibernate Search with outbox-polling] was renamed:
 
