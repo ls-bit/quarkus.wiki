@@ -14,6 +14,8 @@ As part of the renaming of the RESTEasy Reactive extensions that will be spread 
 
 Relocations have been put into place to not break your applications but we recommend that you adjust your applications already as these particular artifacts (`quarkus-rest-client*`) will be switched to RESTEasy Reactive in Quarkus 3.9.
 
+See https://github.com/quarkusio/quarkus/blob/main/adr/0002-reactive-rename.adoc for the full context about this change.
+
 The following table summarizes the changes:
 
 |===
