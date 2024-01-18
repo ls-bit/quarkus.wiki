@@ -209,3 +209,17 @@ quarkus.http.ssl.client-auth=request
 == Stork
 
 The configurations names `stork."service-name".load-balancer` or `quarkus.stork."service-name".load-balancer` are not used anymore to configure the Stork load-balancer. Please use `quarkus.stork."service-name".load-balancer.type` instead.
+
+== OpenTelemetry
+
+It is now possible to disable particular automatic tracing instrumentations done within the OpenTelemetry extension.
+The new configs are:
+* quarkus.otel.instrument.grpc
+* quarkus.otel.instrument.reactive-messaging
+* quarkus.otel.instrument.rest-client-classic
+* quarkus.otel.instrument.resteasy-reactive
+* quarkus.otel.instrument.resteasy-classic
+* quarkus.otel.instrument.vertx-http
+* quarkus.otel.instrument.vertx-event-bus
+* quarkus.otel.instrument.vertx-sql-client
+The properties are booleans and are all `true` by default.
