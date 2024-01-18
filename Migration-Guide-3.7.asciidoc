@@ -214,6 +214,7 @@ The configurations names `stork."service-name".load-balancer` or `quarkus.stork.
 
 It is now possible to disable particular automatic tracing instrumentations done within the OpenTelemetry extension.
 The new configs are:
+
 * quarkus.otel.instrument.grpc
 * quarkus.otel.instrument.reactive-messaging
 * quarkus.otel.instrument.rest-client-classic
@@ -222,4 +223,5 @@ The new configs are:
 * quarkus.otel.instrument.vertx-http
 * quarkus.otel.instrument.vertx-event-bus
 * quarkus.otel.instrument.vertx-sql-client
+
 The properties are booleans and are all `true` by default.
