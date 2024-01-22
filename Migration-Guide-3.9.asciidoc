@@ -1,0 +1,47 @@
+:toc:
+
+[NOTE]
+====
+We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus update`] to update to a new version of Quarkus.
+
+Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
+====
+
+== ORM/HR/Mongo Panache annotation processor removed
+
+For externally defined entities, in Hibernate ORM with Panache, Hibernate Reactive with Panache, and MongoDB with Panache, we used to require to run the `io.quarkus:quarkus-panache-common` annotation processor, which would be automatic when found in the classpath, except in case you overrode the set of annotation processors to run in your build tool, in which case you had to add the annotation processor explicitly in your build tool.
+
+With Quarkus 3.9, this is no longer required, and the annotation processor has been removed, so you should remove all usage of the `io.quarkus:quarkus-panache-common` annotation processor from your build files.
+
+For Maven builds, this would be located here:
+
+```xml
+<build>
+    <plugins>
+        [...]
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <version>3.12.0</version> <!-- Necessary for proper dependency management in annotationProcessorPaths -->
+            <configuration>
+                <annotationProcessorPaths>
+                    <path>
+                        <groupId>io.quarkus</groupId>
+                        <artifactId>quarkus-panache-common</artifactId>
+                    </path>
+                </annotationProcessorPaths>
+            </configuration>
+        </plugin>
+        [...]
+    </plugins>
+</build>
+```
+
+For Gradle, this would be located here:
+
+```
+dependencies {
+    annotationProcessor "io.quarkus:quarkus-panache-common"
+}
+```
+
