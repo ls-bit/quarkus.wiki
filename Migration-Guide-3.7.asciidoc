@@ -108,13 +108,13 @@ https://docs.jboss.org/hibernate/orm/6.4/userguide/html_single/Hibernate_User_Gu
 [NOTE]
 ====
 Make sure you're using Maven Compiler Plugin 3.12.0 or later:
-https://issues.apache.org/jira/browse/MCOMPILER-391[older versions didn't handle dependency management for `annotationProcessorPath` entries],
+https://issues.apache.org/jira/browse/MCOMPILER-391[older versions didn't handle dependency management for `annotationProcessorPaths` entries],
 forcing you to set the version of `hibernate-jpamodelgen` manually, even if you use the Quarkus BOM.
 ====
 
 [NOTE]
 ====
-If you use Eclipse, know that at the time of this writing https://github.com/eclipse-m2e/m2e-core/issues/1644[it doesn't handle dependency management for `annotationProcessorPath` entries].
+At the time of this writing, some IDEs https://github.com/eclipse-m2e/m2e-core/issues/1644[such as Eclipse], VSCode and most web-based IDEs do not handle dependency management for `annotationProcessorPaths` entries.
 So you will have to set the version of `hibernate-jpamodelgen` manually, even if you use the Quarkus BOM:
 
 ```xml
@@ -130,7 +130,7 @@ So you will have to set the version of `hibernate-jpamodelgen` manually, even if
                     <path>
                         <groupId>org.hibernate.orm</groupId>
                         <artifactId>hibernate-jpamodelgen</artifactId>
-                        <version>6.4.2.Final</artifactId> <!-- Ideally we'd rely on the BOM, but this is necessary for Eclipse -->
+                        <version>6.4.2.Final</artifactId> <!-- Ideally we'd rely on the BOM, but this is necessary for some IDEs -->
                     </path>
                 </annotationProcessorPaths>
             </configuration>
