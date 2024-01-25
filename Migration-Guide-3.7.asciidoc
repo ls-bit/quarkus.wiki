@@ -263,7 +263,7 @@ The new configs are:
 
 The properties are booleans and are all `true` by default.
 
-== Resolving OIDC tenants for RestEasy Classic applications
+== Resolving OIDC tenants with annotations for RestEasy Classic applications
 
 Using CDI annotations and interceptors to resolve OIDC tenants for RestEasy Classic applications is no longer possible due to the security checks now enforced before the CDI interceptors are triggered.
 Use `quarkus.oidc.Tenant` annotation instead, which works both for RestEasy Reactive and Classic applications. See https://quarkus.io/guides/security-openid-connect-multitenancy#annotations-tenant-resolver[Quarkus OIDC tenant resolution using annotations] for more information.
