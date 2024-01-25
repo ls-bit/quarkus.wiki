@@ -7,6 +7,12 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
+== Java 17
+
+Starting with Quarkus 3.7, Java 17 is the minimum version you need to use to build and run Quarkus apps.
+
+You can of course also use Java 21.
+
 [#rest-client]
 == REST Client :gear: :white_check_mark:
 
