@@ -93,8 +93,3 @@ If necessary, please add this dependency to your application's pom:
     <artifactId>keycloak-adapter-core</artifactId>
 </dependency>
 ```
-
-== OIDC tenant resolution using annotations with RestEasy Classic
-
-Resolving OIDC tenant configurations using CDI annotations on RestEasy Classic JAX-RS endpoints is no longer possible due to the security checks now running before the CDI interceptors are triggered. Use the `quarkus.oidc.Tenant` annotation instead, for example, `@Tenant("tenant1")`.
-Note that this breaking change does not affect RestEasy Reactive users.
