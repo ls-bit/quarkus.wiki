@@ -6,11 +6,3 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
-
-== OpenTelemetry
-
-Current Semantic Conventions for HTTP will soon change and the current conventions are deprecated for removal soon. 
-
-Please move to the new conventions by setting the new property `quarkus.otel.semconv-stability.opt-in` to `http` for the new conventions or `http/dup` to produce duplicated old and new conventions attributes.  
-
-Please check the OpenTelemetry extension https://quarkus.io/guides/opentelemetry#configuration-reference[configuration reference] for more details and full set of changes at the https://github.com/open-telemetry/semantic-conventions/blob/main/docs/http/migration-guide.md#summary-of-changes[HTTP semantic convention stability migration guide] from OpenTelemetry.
