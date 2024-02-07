@@ -30,4 +30,11 @@ These extensions are not in the Quarkus Platform BOM anymore and you need to def
 With version 3.6 the quarkus-bom version of the `io.strimzi:strimzi-kafka-oauth` dependency is updated to `0.14.0`. 
 A https://github.com/strimzi/strimzi-kafka-oauth/issues/209[known issue] in this version causes native build failure with the error `" Error: Substitution target for io.smallrye.reactive.kafka.graal.Target_com_jayway_jsonpath_internal_DefaultsImpl is not loaded.`. 
 
-The workaround until the upstream issue is resolved is to add the `io.strimzi:kafka-oauth-common` dependency to the classpath of the Quarkus project. 
+The workaround until the upstream issue is resolved is to add the `io.strimzi:kafka-oauth-common` dependency to the classpath of the Quarkus project.
+
+== Quarkus SmallRye JWT and Reactive Routes
+
+Quarkus SmallRye JWT used to bring the `quarkus-reactive-routes` extension prior to 3.6.
+That is not the case anymore in 3.6.
+
+So if you relied on Quarkus SmallRye JWT to bring the `quarkus-reactive-routes` extension, add a dependency to `quarkus-reactive-routes` in your build file.
