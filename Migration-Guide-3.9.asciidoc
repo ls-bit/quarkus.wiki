@@ -52,3 +52,47 @@ Current Semantic Conventions for HTTP will soon change and the current conventio
 Please move to the new conventions by setting the new property `quarkus.otel.semconv-stability.opt-in` to `http` for the new conventions or `http/dup` to produce duplicated old and new conventions attributes.  
 
 Please check the OpenTelemetry extension https://quarkus.io/guides/opentelemetry#configuration-reference[configuration reference] for more details and full set of changes at the https://github.com/open-telemetry/semantic-conventions/blob/main/docs/http/migration-guide.md#summary-of-changes[HTTP semantic convention stability migration guide] from OpenTelemetry.
+
+== RESTEasy Reactive: Adding web links programmatically 
+
+The HAL wrappers class signatures have been updated to include the type of elements in the collection as listed below.
+
+* `HalCollectionWrapper<T>`
+* `HalEntityWrapper<T>`
+
+You should add the type argument everywhere you use the HAL wrapper classes.
+
+The preferred way of creating the wrapper classes changed from using the constructor to use helper methods exposed on the `io.quarkus.hal.HalService` bean as shown below: 
+
+```
+@Path("/records")
+public class RecordsResource {
+
+    @Inject
+    HalService halService;
+
+    @GET
+    @Produces({ MediaType.APPLICATION_JSON, RestMediaType.APPLICATION_HAL_JSON })
+    @RestLink(rel = "list")
+    public HalCollectionWrapper<Record> getAll() {
+        List<Record> list = // ...
+        HalCollectionWrapper<Record> halCollection = halService.toHalCollectionWrapper( list, "collectionName", Record.class);
+        // ...
+        return halCollection;
+    }
+
+    @GET
+    @Produces({ MediaType.APPLICATION_JSON, RestMediaType.APPLICATION_HAL_JSON })
+    @Path("/{id}")
+    @RestLink(rel = "self")
+    @InjectRestLinks(RestLinkType.INSTANCE)
+    public HalEntityWrapper<Record> get(@PathParam("id") int id) {
+        Record entity = // ...
+        HalEntityWrapper<Record> halEntity = halService.toHalWrapper(entity);
+        // ...
+        return halEntity;
+    }
+}
+```
+
+Creating the wrappers using the constructors will still work for now, but this might change in the future.
