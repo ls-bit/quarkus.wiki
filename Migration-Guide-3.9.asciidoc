@@ -7,7 +7,8 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
-== ORM/HR/Mongo Panache annotation processor removed
+[[ormhrmongo-panache-annotation-processor-removed]]
+== Panache annotation processor removed for Hibernate ORM/Hibernate Reactive/MongoDB
 
 For externally defined entities, in Hibernate ORM with Panache, Hibernate Reactive with Panache, and MongoDB with Panache, we used to require to run the `io.quarkus:quarkus-panache-common` annotation processor, which would be automatic when found in the classpath, except in case you overrode the set of annotation processors to run in your build tool, in which case you had to add the annotation processor explicitly in your build tool.
 
