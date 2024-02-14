@@ -97,3 +97,40 @@ public class RecordsResource {
 ```
 
 Creating the wrappers using the constructors will still work for now, but this might change in the future.
+
+[[elasticsearch-opensearch]]
+== Elasticsearch/OpenSearch
+
+[[elasticsearch-opensearch-dev-services]]
+=== Dev Services
+
+The Elasticsearch/OpenSearch Dev Services now default to starting:
+
+* Elasticsearch 8.12, instead of 8.9 previously
+* OpenSearch 2.11, instead of 2.9 previously
+
+To force the use of a specific distribution (Elasticsearch vs. OpenSearch) or version, https://quarkus.io/guides/elasticsearch-dev-services#configuring-the-image[configure the container image explicitly].
+
+
+== Hibernate Search
+
+=== Database schema changed for outbox-polling system tables
+
+The https://quarkus.io/guides/hibernate-search-orm-elasticsearch#coordination[Quarkus extension for Hibernate Search with outbox-polling]
+relies on system tables in your database,
+and with Quarkus 3.9 the schema of these system tables may need to change.
+
+See https://docs.jboss.org/hibernate/search/7.1/migration/html_single/#outboxpolling[this section of the Hibernate Search migration guide] for information on how to migrate your database schema if you were using that extension.
+
+If you cannot update your database schema at the moment, you can use the following settings to restore previous defaults:
+
+* For the default persistence unit:
+  ```properties
+  quarkus.hibernate-search-orm.coordination.entity-mapping.agent.uuid-type=char
+  quarkus.hibernate-search-orm.coordination.entity-mapping.outbox-event.uuid-type=char
+  ```
+* For named persistence units:
+  ```properties
+  quarkus.hibernate-search-orm."persistence-unit-name".coordination.entity-mapping.agent.uuid-type=char
+  quarkus.hibernate-search-orm."persistence-unit-name".coordination.entity-mapping.outbox-event.uuid-type=char
+  ```
