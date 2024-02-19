@@ -6,3 +6,5 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
+
+Quarkus 3.8 is an LTS version and the direct continuation of the 3.7 branch. There is no breaking changes.
