@@ -271,4 +271,4 @@ Use the `@io.quarkus.oidc.Tenant` annotation instead, which works both for RESTE
 == OpenShift
 === Deprecation of DeploymentConfig
 As now DeploymentConfig resource are deprecated in OpenShift the default deployment kind for Openshift is now Deployment.
-Applications that have been already deployed as DeploymentConfig that are redeployed will get a Deployment without having the old DeploymentConfig removed, leading to both new and old application to be deployed. Please ensure that the old (DeploymentConfig) is manually removed.
+Applications that have been already deployed as DeploymentConfig that are redeployed will get a Deployment without having the old DeploymentConfig removed, leading to both new and old application to be deployed. Please ensure that the old (DeploymentConfig) is manually removed. Alternatively, you can explicitly set `quarkus.openshift.deployment-kind` to `DeploymentConfig` to retain the old behavior.
