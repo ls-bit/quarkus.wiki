@@ -135,7 +135,7 @@ If you cannot update your database schema at the moment, you can use the followi
   quarkus.hibernate-search-orm."persistence-unit-name".coordination.entity-mapping.outbox-event.uuid-type=char
   ```
 
-== TLS certificates
+== keystore and trust store default format change
 
 In 3.9, JKS is no longer the default keystore and trust store format. Quarkus makes an educated guess based on the file extension:
 
