@@ -134,3 +134,21 @@ If you cannot update your database schema at the moment, you can use the followi
   quarkus.hibernate-search-orm."persistence-unit-name".coordination.entity-mapping.agent.uuid-type=char
   quarkus.hibernate-search-orm."persistence-unit-name".coordination.entity-mapping.outbox-event.uuid-type=char
   ```
+
+== TLS certificates
+
+In 3.9, JKS is no longer the default keystore and trust store format. Quarkus makes an educated guess based on the file extension:
+
+- `.pem`, `.crt`, `.key` are read as PEM certificates and keys
+- `.jks` are read as JKS key stores and trust stores
+- `.p12` and `.pfx` are read as PKCS12 key stores and trust stores
+
+If your file does not use one of these extensions, you need to set the format using:
+
+```
+quarkus.http.ssl.certificate.key-store-file-type=JKS # or P12 or PEM
+quarkus.http.ssl.certificate.trust-store-file-type=JKS # or P12 or PEM
+```
+
+JKS is less and less used.  Since Java 9, the default keystore format in Java is PKCS12. The most significant difference between JKS and PKCS12 is that JKS is a format specific to Java. At the same time, PKCS12 is a standardized and language-neutral way of storing encrypted private keys and certificates.
+
