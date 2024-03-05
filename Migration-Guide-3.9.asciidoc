@@ -155,4 +155,4 @@ JKS is less and less used.  Since Java 9, the default keystore format in Java is
 [[junitpioneer-removed]]
 == JUnit Pioneer version not enforced anymore
 
-The `org.junit-pioneer:junit-pioneer` dependency version is not enforced by the Quarkus BOM anymore. Make sure you define the versions in your build files if you are using this dependency.
+The `org.junit-pioneer:junit-pioneer` dependency version is not enforced by the Quarkus BOM anymore. Make sure you define the version in your build files if you are using this dependency.
