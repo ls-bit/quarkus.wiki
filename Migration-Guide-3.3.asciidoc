@@ -1,3 +1,5 @@
+:toc:
+
 == Elasticsearch
 
 === Dev Services
