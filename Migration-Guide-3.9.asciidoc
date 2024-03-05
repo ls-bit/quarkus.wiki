@@ -152,3 +152,7 @@ quarkus.http.ssl.certificate.trust-store-file-type=JKS # or P12 or PEM
 
 JKS is less and less used.  Since Java 9, the default keystore format in Java is PKCS12. The most significant difference between JKS and PKCS12 is that JKS is a format specific to Java. At the same time, PKCS12 is a standardized and language-neutral way of storing encrypted private keys and certificates.
 
+[[junitpioneer-removed]]
+== JUnit Pioneer version not enforced anymore
+
+The `org.junit-pioneer:junit-pioneer` dependency version is not enforced by the Quarkus BOM anymore. Make sure you define the versions in your build files if you are using this dependency.
