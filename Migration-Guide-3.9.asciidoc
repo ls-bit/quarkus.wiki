@@ -13,8 +13,18 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 
 The configuration roots have also been changed:
 
-`quarkus.resteasy-reactive.*` `quarkus.rest.*`
-`quarkus.csrf-reactive.*` `quarkus.rest-csrf.*`
+[cols="1,1"]
+|===
+|Old config root|New config root 
+
+|`quarkus.resteasy-reactive.*`
+|`quarkus.rest.*`
+
+|`quarkus.csrf-reactive.*`
+|`quarkus.rest-csrf.*`
+|===
+
+Fallbacks have been put in place to fall back to the old configuration properties.
 
 [[ormhrmongo-panache-annotation-processor-removed]]
 == Panache annotation processor removed for Hibernate ORM/Hibernate Reactive/MongoDB
