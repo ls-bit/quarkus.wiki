@@ -7,6 +7,14 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
+== RESTEasy Reactive extensions renamed
+
+:warning: This is a work in progress.
+
+The configuration roots have also been changed:
+
+`quarkus.csrf-reactive.` `quarkus.rest-csrf.`
+
 [[ormhrmongo-panache-annotation-processor-removed]]
 == Panache annotation processor removed for Hibernate ORM/Hibernate Reactive/MongoDB
 
