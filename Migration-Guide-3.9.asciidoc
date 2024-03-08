@@ -110,8 +110,24 @@ The configuration roots have also been changed:
 |`quarkus.resteasy-reactive.*`
 |`quarkus.rest.*`
 
+|`quarkus.rest-client-reactive.*`
+|`quarkus.rest-client.*`
+
+|`quarkus.oidc-client-reactive-filter.*`
+|`quarkus.rest-client-oidc-filter.*`
+
+|`quarkus.oidc-token-propagation-reactive.*`
+|`quarkus.rest-client-oidc-token-propagation.*`
+
 |`quarkus.csrf-reactive.*`
 |`quarkus.rest-csrf.*`
+
+|`quarkus.oidc-client-filter.*`
+|`quarkus.resteasy-client-oidc-filter.*`
+
+|`quarkus.oidc-token-propagation.*`
+|`quarkus.resteasy-client-oidc-token-propagation.*`
+
 |===
 
 An automatic fallback mechanism has been put in place to fall back to the old configuration properties.
