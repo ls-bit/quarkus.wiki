@@ -7,9 +7,16 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
-== RESTEasy Reactive extensions renamed
+== RESTEasy Reactive extensions renamed to REST
 
-:warning: This is a work in progress.
+RESTEasy Reactive has been our default REST layer for a while and has always been supporting blocking workloads and the name was confusing.
+
+Some users were not using it because they thought it wouldn't work well for their usual blocking workloads.
+Some other users thought that when using RESTEasy Reactive, they had to use Hibernate Reactive, which is not true: you can use Hibernate ORM with Hibernate Reactive.
+
+In Quarkus 3.9, we decided to rename RESTEasy Reactive to Quarkus REST.
+
+While this change looks like a big change for you, we put Maven relocations in place and `quarkus update` will automatically update your projects to the new artifacts.
 
 The following extensions have been renamed:
 
@@ -104,7 +111,7 @@ The configuration roots have also been changed:
 
 An automatic fallback mechanism has been put in place to fall back to the old configuration properties.
 
-If you are an extension developer, you might also be impacted by these artifacts having been renamed:
+If you are an extension developer, you might also be impacted by these artifacts being renamed:
 
 |===
 |Old name |New name
@@ -221,9 +228,11 @@ If you are an extension developer, you might also be impacted by these artifacts
 |quarkus-spring-web-rest-deployment
 |===
 
-== SmallRye Reactive Messaging extensions renamed
+== SmallRye Reactive Messaging extensions renamed to Messaging
 
 The SmallRye Reactive Messaging extensions have been renamed to `quarkus-messaging-*` to convey the fact that they also support blocking workloads.
+
+While this change looks like a big change for you, we put Maven relocations in place and `quarkus update` will automatically update your projects to the new artifacts.
 
 The following extensions have been renamed:
 
@@ -253,7 +262,7 @@ The configuration root has also been changed from `quarkus.smallrye-reactive-mes
 
 An automatic fallback mechanism has been put in place to fall back to the old configuration properties.
 
-If you are an extension developer, you might also be impacted by these artifacts having been renamed:
+If you are an extension developer, you might also be impacted by these artifacts being renamed:
 
 |===
 |Old name |New name
