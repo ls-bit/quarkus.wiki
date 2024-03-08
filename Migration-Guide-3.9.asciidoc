@@ -102,7 +102,7 @@ The configuration roots have also been changed:
 |`quarkus.rest-csrf.*`
 |===
 
-Fallbacks have been put in place to fall back to the old configuration properties.
+An automatic fallback mechanism has been put in place to fall back to the old configuration properties.
 
 If you are an extension developer, you might also be impacted by these artifacts having been renamed:
 
@@ -221,6 +221,64 @@ If you are an extension developer, you might also be impacted by these artifacts
 |quarkus-spring-web-rest-deployment
 |===
 
+== SmallRye Reactive Messaging extensions renamed
+
+The SmallRye Reactive Messaging extensions have been renamed to `quarkus-messaging-*` to convey the fact that they also support blocking workloads.
+
+The following extensions have been renamed:
+
+|===
+|Old name |New name
+
+|quarkus-smallrye-reactive-messaging
+|quarkus-messaging
+
+|quarkus-smallrye-reactive-messaging-amqp
+|quarkus-messaging-amqp
+
+|quarkus-smallrye-reactive-messaging-kafka
+|quarkus-messaging-kafka
+
+|quarkus-smallrye-reactive-messaging-mqtt
+|quarkus-messaging-mqtt
+
+|quarkus-smallrye-reactive-messaging-pulsar
+|quarkus-messaging-pulsar
+
+|quarkus-smallrye-reactive-messaging-rabbitmq
+|quarkus-messaging-rabbitmq
+|===
+
+The configuration root has also been changed from `quarkus.smallrye-reactive-messaging.*` to `quarkus.messaging.*`.
+
+An automatic fallback mechanism has been put in place to fall back to the old configuration properties.
+
+If you are an extension developer, you might also be impacted by these artifacts having been renamed:
+
+|===
+|Old name |New name
+
+|quarkus-smallrye-reactive-messaging-deployment
+|quarkus-messaging-deployment
+
+|quarkus-smallrye-reactive-messaging-kotlin
+|quarkus-messaging-kotlin
+
+|quarkus-smallrye-reactive-messaging-amqp-deployment
+|quarkus-messaging-amqp-deployment
+
+|quarkus-smallrye-reactive-messaging-kafka-deployment
+|quarkus-messaging-kafka-deployment
+
+|quarkus-smallrye-reactive-messaging-mqtt-deployment
+|quarkus-messaging-mqtt-deployment
+
+|quarkus-smallrye-reactive-messaging-pulsar-deployment
+|quarkus-messaging-pulsar-deployment
+
+|quarkus-smallrye-reactive-messaging-rabbitmq-deployment
+|quarkus-messaging-rabbitmq-deployment
+|===
 
 [[ormhrmongo-panache-annotation-processor-removed]]
 == Panache annotation processor removed for Hibernate ORM/Hibernate Reactive/MongoDB
