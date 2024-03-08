@@ -7,7 +7,7 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
-== RESTEasy Reactive extensions renamed to REST
+== RESTEasy Reactive extensions renamed to Quarkus REST
 
 RESTEasy Reactive has been our default REST layer for a while and has always been supporting blocking workloads and the name was confusing.
 
@@ -228,7 +228,7 @@ If you are an extension developer, you might also be impacted by these artifacts
 |quarkus-spring-web-rest-deployment
 |===
 
-== SmallRye Reactive Messaging extensions renamed to Messaging
+== SmallRye Reactive Messaging extensions renamed to Quarkus Messaging
 
 The SmallRye Reactive Messaging extensions have been renamed to `quarkus-messaging-*` to convey the fact that they also support blocking workloads.
 
