@@ -18,6 +18,11 @@ In Quarkus 3.9, we decided to rename RESTEasy Reactive to Quarkus REST.
 
 While this change looks like a big change for you, we put Maven relocations in place and `quarkus update` will automatically update your projects to the new artifacts.
 
+We tried hard to be consistent across our stack:
+
+- Extensions named `-rest` are extensions using Quarkus REST (and RESTEasy Reactive)
+- Extensions named `-resteasy` are extensions using RESTEasy Classic
+
 The following extensions have been renamed:
 
 |===
