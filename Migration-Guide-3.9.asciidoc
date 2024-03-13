@@ -451,8 +451,8 @@ If you cannot update your database schema at the moment, you can use the followi
 
 In 3.9, JKS is no longer the default keystore and trust store format. Quarkus makes an educated guess based on the file extension:
 
-- `.pem`, `.crt`, and `.key` are read as PEM certificates and keys
-- `.jks` are read as JKS key stores and trust stores
+- `.pem`, `.crt` and `.key` are read as PEM certificates and keys
+- `.jks`, `.keystore` and `.truststore` are read as JKS key stores and trust stores
 - `.p12`, `.pkcs12` and `.pfx` are read as PKCS12 key stores and trust stores
 
 If your file does not use one of these extensions, you need to set the format using:
