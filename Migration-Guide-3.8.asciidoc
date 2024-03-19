@@ -18,7 +18,7 @@ This behavior changed in Vert.x 4.5.4 (integrated into Quarkus 3.8.1), as now, w
 
 This change of behavior only affects users explicitly creating Vert.x TCP clients directly (`with Vertx.createNetClient()`)
 
-=== (3.8.3) GraalVM SDK update
+=== (3.8.3) GraalVM SDK update :gear: :white_check_mark:
 
 In Quarkus 3.8.3, we updated the GraalVM SDK artifacts version to 23.1.2.
 It was an oversight and should have been done long ago.
