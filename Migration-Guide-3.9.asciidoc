@@ -7,7 +7,7 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
-== RESTEasy Reactive extensions renamed to Quarkus REST
+== RESTEasy Reactive extensions renamed to Quarkus REST :gear: :white_check_mark:
 
 RESTEasy Reactive has been our default REST layer for a while and has always been supporting blocking workloads and the name was confusing.
 
@@ -249,7 +249,7 @@ If you are an extension developer, you might also be impacted by these artifacts
 |quarkus-spring-web-rest-deployment
 |===
 
-== SmallRye Reactive Messaging extensions renamed to Quarkus Messaging
+== SmallRye Reactive Messaging extensions renamed to Quarkus Messaging :gear: :white_check_mark:
 
 The SmallRye Reactive Messaging extensions have been renamed to `quarkus-messaging-*` to convey the fact that they also support blocking workloads.
 
@@ -311,7 +311,7 @@ If you are an extension developer, you might also be impacted by these artifacts
 |===
 
 [[ormhrmongo-panache-annotation-processor-removed]]
-== Panache annotation processor removed for Hibernate ORM/Hibernate Reactive/MongoDB
+== Panache annotation processor removed for Hibernate ORM/Hibernate Reactive/MongoDB :gear: :white_check_mark:
 
 For externally defined entities, in Hibernate ORM with Panache, Hibernate Reactive with Panache, and MongoDB with Panache, we used to require to run the `io.quarkus:quarkus-panache-common` annotation processor, which would be automatic when found in the classpath, except in case you overrode the set of annotation processors to run in your build tool, in which case you had to add the annotation processor explicitly in your build tool.
 
@@ -352,6 +352,7 @@ dependencies {
 == OpenTelemetry
 
 === Semantic convention changes
+
 Current Semantic Conventions for HTTP will soon change and the current conventions are deprecated for removal soon. 
 
 Please move to the new conventions by setting the new property `quarkus.otel.semconv-stability.opt-in` to `http` for the new conventions or `http/dup` to produce duplicated old and new conventions attributes.  
@@ -468,3 +469,19 @@ JKS is less and less used.  Since Java 9, the default keystore format in Java is
 == JUnit Pioneer version not enforced anymore
 
 The `org.junit-pioneer:junit-pioneer` dependency version is not enforced by the Quarkus BOM anymore. Make sure you define the version in your build files if you are using this dependency.
+
+== GraalVM SDK update :gear: :white_check_mark:
+
+In Quarkus 3.8.3, we updated the GraalVM SDK artifacts version to 23.1.2.
+It was an oversight and should have been done long ago.
+
+If you are developing extensions containing GraalVM substitutions,
+it is highly recommended to replace the `org.graalvm.sdk:graal-sdk` dependency with `org.graalvm.sdk:nativeimage`,
+that only contains the classes required to develop substitutions.
+
+Also if you are using the Javascript polyglot features of GraalVM, `org.graalvm.js:js` should be replaced by:
+
+- `org.graalvm.polyglot:js-community` if you are using the community version of GraalVM
+- `org.graalvm.polyglot:js` if you are using the enterprise version of GraalVM
+
+While the first change is handled by `quarkus update`, the second one has to be done manually depending on your GraalVM distribution of choice.
