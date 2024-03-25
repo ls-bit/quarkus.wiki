@@ -15,3 +15,7 @@ For some databases, the support that was previously part of the main artifact ha
 
 For instance, the PostgreSQL support has been moved to `org.flywaydb:flyway-database-postgresql`.
 If you are using Flyway with PostgreSQL, you need to add this dependency to your project.
+
+== OpenTelemetry
+
+Rest clients span names will now include `operation` and `path`, instead of only the `operation` part. Example: "GET /hello"
