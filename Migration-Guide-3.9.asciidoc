@@ -378,7 +378,8 @@ You should add the type argument everywhere you use the HAL wrapper classes.
 
 The preferred way of creating the wrapper classes changed from using the constructor to use helper methods exposed on the `io.quarkus.hal.HalService` bean as shown below: 
 
-```
+[source,java]
+----
 @Path("/records")
 public class RecordsResource {
 
@@ -407,7 +408,7 @@ public class RecordsResource {
         return halEntity;
     }
 }
-```
+----
 
 Creating the wrappers using the constructors will still work for now, but this might change in the future.
 
@@ -448,7 +449,29 @@ If you cannot update your database schema at the moment, you can use the followi
   quarkus.hibernate-search-orm."persistence-unit-name".coordination.entity-mapping.outbox-event.uuid-type=char
   ```
 
-== keystore and trust store default format change
+== Update to Infinispan 15
+
+Prior to Quarkus 3.9 and the Infinispan 15 integration, queries were executed by calling the following code:
+.Query.java
+[source,java]
+----
+QueryFactory queryFactory = Search.getQueryFactory(booksCache); <1>
+Query query = queryFactory.create("from book_sample.Book");
+List<Book> list = query.execute().list();
+----
+<1> Breaking change in 3.9
+
+This code won't work anymore since `RemoteCache` is now an `@ApplicationScoped` proxy bean.
+`Search.getQueryFactory` will raise a ClassCastException.
+Remove the indirection by using the `query` method in the `RemoteCache` API as follows.
+
+[source,java]
+----
+Query<Book> query = booksCache.<Book>query("from book_sample.Book");
+List<Book> list = query.execute().list();
+----
+
+== Keystore and trust store default format change
 
 In 3.9, JKS is no longer the default keystore and trust store format. Quarkus makes an educated guess based on the file extension:
 
