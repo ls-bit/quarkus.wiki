@@ -1,3 +1,5 @@
+:toc:
+
 == `@InjectMock`
 
 `io.quarkus.test.junit.mockito.InjectMock` has been deprecated in favor of `io.quarkus.test.InjectMock`.
