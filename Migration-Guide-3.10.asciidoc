@@ -18,4 +18,5 @@ If you are using Flyway with PostgreSQL, you need to add this dependency to your
 
 == OpenTelemetry
 
-Rest clients span names will now include `operation` and `path`, instead of only the `operation` part. Example: "GET /hello"
+* Support for traces when using the https://quarkus.io/guides/redis[`quarkus-redis-client`].
+* Rest clients span names will now include `operation` and `path`, instead of only the `operation` part. Example: "GET /hello"
