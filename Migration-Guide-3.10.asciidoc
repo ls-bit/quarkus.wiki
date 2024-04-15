@@ -20,3 +20,9 @@ If you are using Flyway with PostgreSQL, you need to add this dependency to your
 
 * Support for traces when using the https://quarkus.io/guides/redis[`quarkus-redis-client`].
 * Rest clients span names will now include `operation` and `path`, instead of only the `operation` part. Example: "GET /hello"
+
+== Qute REST Integration
+
+The `io.quarkus.qute.TemplateInstance` is not registered as a non-blocking type anymore. Therefore, if a JAX-RS resource method returns `TemplateInstance`, then it will be considered _blocking_ by default. The `@io.smallrye.common.annotation.NonBlocking` annotation can be used to restore the previous behavior.
+
+NOTE: This change only affects applications using the Quarkus REST (formerly RESTEasy Reactive) via the `quarkus-rest` extension.
