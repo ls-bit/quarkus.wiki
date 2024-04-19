@@ -33,3 +33,9 @@ Also if you are using the Javascript polyglot features of GraalVM, `org.graalvm.
 - `org.graalvm.polyglot:js` if you are using the enterprise version of GraalVM
 
 While the first change is handled by `quarkus update`, the second one has to be done manually depending on your GraalVM distribution of choice.
+
+
+=== (3.8.3) Qute templates are not included in a generated native image on Windows
+
+The https://quarkus.io/guides/all-config#quarkus-core_quarkus-native-resources-includes[`quarkus.native.resources.includes`] configuration property can be used as a workaround.
+For example, `quarkus.native.resources.includes=**/*.html` will add all html files located in the `src/main/resources` directory and all subdirectories.
