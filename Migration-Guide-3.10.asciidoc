@@ -7,7 +7,7 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
-[#flyway10]
+[#flyway]
 == Flyway 10
 
 We updated Quarkus to Flyway 10.
