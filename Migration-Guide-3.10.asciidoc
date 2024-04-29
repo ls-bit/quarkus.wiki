@@ -26,3 +26,70 @@ If you are using Flyway with PostgreSQL, you need to add this dependency to your
 The `io.quarkus.qute.TemplateInstance` is not registered as a non-blocking type anymore. Therefore, if a JAX-RS resource method returns `TemplateInstance`, then it will be considered _blocking_ by default. The `@io.smallrye.common.annotation.NonBlocking` annotation can be used to restore the previous behavior.
 
 NOTE: This change only affects applications using the Quarkus REST (formerly RESTEasy Reactive) via the `quarkus-rest` extension.
+
+== Packaging configuration
+
+The following properties relating to packaging have been renamed or changed. If you use these properties in your configuration, they will still work, however a warning will be printed.
+
+[cols="1,1"]
+|===
+| Original property name | Replaced with
+| `quarkus.package.type`
+| For JAR builds, use `quarkus.package.jar.type` with a valid JAR type (one of `fast-jar`, `uber-jar`, `mutable-jar`, or (deprecated) `legacy-jar`). +
+  For native builds, set `quarkus.native.enabled` to `true`. +
+  For native sources builds, also set `quarkus.native.sources-only` to `true`. +
+  JAR building can be disabled by setting `quarkus.package.jar.enabled` to `false`.
+
+| `quarkus.package.create-appcds`
+| `quarkus.package.jar.appcds.enabled`
+
+| `quarkus.package.appcds-builder-image`
+| `quarkus.package.jar.appcds.builder-image`
+
+| `quarkus.package.appcds-use-container`
+| `quarkus.package.jar.appcds.use-container`
+
+| `quarkus.package.compress-jar`
+| `quarkus.package.jar.compress`
+
+| `quarkus.package.filter-optional-dependencies`
+| `quarkus.package.jar.filter-optional-dependencies`
+
+| `quarkus.package.add-runner-suffix`
+| `quarkus.package.jar.add-runner-suffix` +
+  Note: this configuration property generally only applies when building uber-JARs
+
+| `quarkus.package.user-configured-ignored-entries`
+| `quarkus.package.jar.user-configured-ignored-entries`
+
+| `quarkus.package.user-providers-directory`
+| `quarkus.package.jar.user-providers-directory`
+
+| `quarkus.package.included-optional-dependencies`
+| `quarkus.package.jar.included-optional-dependencies`
+
+| `quarkus.package.include-dependency-list`
+| `quarkus.package.jar.include-dependency-list`
+
+| `quarkus.package.decompiler.version` +
+  `quarkus.package.vineflower.version`
+| No replacement; ignored
+
+| `quarkus.package.decompiler.enabled` +
+  `quarkus.package.vineflower.enabled`
+| `quarkus.package.jar.decompiler.enabled`
+
+| `quarkus.package.decompiler.jar-directory` +
+  `quarkus.package.vineflower.jar-directory`
+| `quarkus.package.jar.decompiler.jar-directory`
+
+| `quarkus.package.manifest.attributes.*`
+| `quarkus.package.jar.manifest.attributes.*`
+
+| `quarkus.package.manifest.sections.*.*`
+| `quarkus.package.jar.manifest.sectins.*.*`
+
+| `quarkus.package.manifest.add-implementation-entries`
+| `quarkus.package.jar.manifest.add-implementation-entries`
+
+|===
