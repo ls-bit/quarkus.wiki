@@ -30,3 +30,6 @@ The Elasticsearch/OpenSearch Dev Services now default to starting:
 
 To force the use of a specific distribution (Elasticsearch vs. OpenSearch) or version, https://quarkus.io/guides/elasticsearch-dev-services#configuring-the-image[configure the container image explicitly].
 
+== Webjar-locator extension renamed to Web-dependency-locator
+
+The Webjar locator has been enhanced to include https://mvnpm.org[mvnpm], and importmaps. Since this is now more that just webjars, we renamed to reflect this. Read more about the webjar locator https://quarkus.io/version/main/guides/web-dependency-locator[here]
