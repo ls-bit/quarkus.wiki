@@ -27,6 +27,7 @@ The `io.quarkus.qute.TemplateInstance` is not registered as a non-blocking type 
 
 NOTE: This change only affects applications using the Quarkus REST (formerly RESTEasy Reactive) via the `quarkus-rest` extension.
 
+[[packaging-config]]
 == Packaging configuration
 
 The following properties relating to packaging have been renamed or changed. If you use these properties in your configuration, they will still work, however a warning will be printed.
