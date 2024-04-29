@@ -7,6 +7,7 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
+[#flyway10]
 == Flyway 10
 
 We updated Quarkus to Flyway 10.
@@ -27,8 +28,8 @@ The `io.quarkus.qute.TemplateInstance` is not registered as a non-blocking type 
 
 NOTE: This change only affects applications using the Quarkus REST (formerly RESTEasy Reactive) via the `quarkus-rest` extension.
 
-[packaging-config]
-== Packaging configuration
+[#packaging-config]
+== Packaging configuration :gear: :white_check_mark:
 
 The following properties relating to packaging have been renamed or changed. If you use these properties in your configuration, they will still work, however a warning will be printed.
 
