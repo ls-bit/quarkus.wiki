@@ -16,7 +16,7 @@ You can of course also use Java 21.
 
 For more information about this change, see the https://quarkus.io/blog/java-17/[this blog post].
 
-[#rest-client]
+[#restclient]
 == REST Client :gear: :white_check_mark:
 
 As part of the renaming of the RESTEasy Reactive extensions that will be spread across several releases, we renamed the `quarkus-rest-client*` extensions (client extensions for RESTEasy Classic) to `quarkus-resteasy-client*`, which makes it clearer that it is the client counterpart of `quarkus-resteasy`.
