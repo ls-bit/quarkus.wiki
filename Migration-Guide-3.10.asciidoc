@@ -87,7 +87,7 @@ The following properties relating to packaging have been renamed or changed. If 
 | `quarkus.package.jar.manifest.attributes.*`
 
 | `quarkus.package.manifest.sections.*.*`
-| `quarkus.package.jar.manifest.sectins.*.*`
+| `quarkus.package.jar.manifest.sections.*.*`
 
 | `quarkus.package.manifest.add-implementation-entries`
 | `quarkus.package.jar.manifest.add-implementation-entries`
