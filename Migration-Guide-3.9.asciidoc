@@ -412,6 +412,30 @@ public class RecordsResource {
 
 Creating the wrappers using the constructors will still work for now, but this might change in the future.
 
+== RESTEasy Reactive: Filters on non REST paths 
+
+In the pre 3.9 versions, if you have a JAX-RS Filter, that filter will run, even in the case that the requested resource was not a REST resource. This will not happen anymore. Filters for JAX-RS will now only run on JAX-RS resources. In the case that you want your Filters to also run on non JAX-RS resource, you need to add your own ExceptionMapper:
+
+[source,java]
+----
+package io.quarkus.resteasy.reactive.server.test.customproviders;
+
+import jakarta.ws.rs.NotFoundException;
+import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.ext.ExceptionMapper;
+import jakarta.ws.rs.ext.Provider;
+
+@Provider
+public class NotFoundExeptionMapper implements ExceptionMapper<NotFoundException> {
+    @Override
+    public Response toResponse(NotFoundException exception) {
+        return Response.status(404).build();
+    }
+}
+----
+
+Now, JAX-RS becomes responsible for the Not Found resources, and the Filter will run. In the pre-3.9 version where this always happens, it makes it impossible for other extensions to handle Not Found.
+
 [[elasticsearch-opensearch]]
 == Elasticsearch/OpenSearch
 
