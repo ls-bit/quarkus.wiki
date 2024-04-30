@@ -8,7 +8,7 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 ====
 
 [id=flyway]
-== Flyway 10
+== Flyway 10 :gear: :white_check_mark:
 
 We updated Quarkus to Flyway 10.
 
