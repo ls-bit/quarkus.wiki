@@ -28,6 +28,44 @@ The `io.quarkus.qute.TemplateInstance` is not registered as a non-blocking type 
 
 NOTE: This change only affects applications using the Quarkus REST (formerly RESTEasy Reactive) via the `quarkus-rest` extension.
 
+
+== Quarkus Messaging
+
+Starting from Quarkus 3.10, the execution mode for Quarkus Messaging extensions https://quarkus.io/blog/resteasy-reactive-smart-dispatch/#new-world-new-rules[_synchronous methods_] defaults to worker threads.
+For example, the following processing method will now be called by default on the worker thread instead of Vert.x I/O thread:
+
+```java
+package org.acme;
+
+import org.eclipse.microprofile.reactive.messaging.Incoming;
+import org.eclipse.microprofile.reactive.messaging.Outgoing;
+
+@Incoming("source")
+@Outgoing("sink")
+public Result process(int payload) {
+  return new Result(payload);
+}
+```
+
+It is easy to revert this behaviour, using the `quarkus.messaging.blocking.signatures.execution.mode` property.
+Possible values are `worker` (default), `event-loop` (previous behaviour) and `virtual-thread`.
+
+The execution mode can still be adjusted per method, using `@Blocking` and `@NonBlocking` annotations:
+
+```java
+package org.acme;
+
+import io.smallrye.common.annotation.NonBlocking;
+
+import org.eclipse.microprofile.reactive.messaging.Incoming;
+
+@Incoming("source")
+@NonBlocking`
+public void consume(int payload) {
+  // called on I/O thread
+}
+```
+
 [#packaging-config]
 == Packaging configuration :gear: :white_check_mark:
 
