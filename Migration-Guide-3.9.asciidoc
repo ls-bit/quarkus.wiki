@@ -537,10 +537,3 @@ While the first change is handled by `quarkus update`, the second one has to be 
 
 Prior to Quarkus 3.9, the `quarkus-app` directory was always created in the build system's output directory, regardless of the type of artifact being produced. 
 This errorneous behavior has been fixed in Quarkus 3.9. Practically this which means that `quarkus-app` will **only** be created when the artifact being produced is a `fast-jar` (which is the default produced artifact if nothing has been configured).
-
-== OIDC `UserInfo` acquisition is enforced if `UserInfo` is injected
-
-Starting from Quarkus 3.9.0, `quarkus.oidc.authentication.user-info-required` property is now automatically set to `true` when `quarkus.oidc.UserInfo` is injected in the REST endpoint.
-
-It may cause OIDC tenant initialization failures if you use more than one OIDC tenant to secure the endpoint and some of these tenants do not support `UserInfo`.
-In such cases, set a tenant specific `quarkus.oidc.<tenantid>.authentication.user-info-required` property to `false`.
