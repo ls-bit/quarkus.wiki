@@ -7,6 +7,10 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
+== Config
+
+Removed deprecated `ProfileManager#getActiveProfile` and `ProfilaManger`. The `ProfileManager` could not handle multiple profiles, added in Quarkus 2.16. To retrieve the active profile, please use `io.quarkus.runtime.configuration.ConfigUtils#getProfiles`. The configuration name used to retrieve the Quarkus profile cannot be appropriately determined by a simple constant definition (as it was in `ProfileManager`); if you need it, please use `LaunchMode.current().getProfileKey()`.
+
 == JPA / Hibernate ORM
 
 === Upgrade to Hibernate ORM 6.5
