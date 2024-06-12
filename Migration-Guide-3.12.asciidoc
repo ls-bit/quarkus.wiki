@@ -1,5 +1,34 @@
 :toc:
 
+== Hibernate ORM
+
+=== Database version now gets verified on startup even if relying on defaults
+
+The Hibernate ORM extension for Quarkus now verifies that the database version
+it connects to at runtime is at least as high as the one configured at build time,
+even when that configuration is not explicit
+(i.e. when relying on the defaults that target Quarkus' minimum supported DB versions.
+
+This change was made to make application developers aware
+they use a version of the database that is no longer considered as https://in.relation.to/2023/02/15/hibernate-orm-62-db-version-support/[supported by Hibernate ORM] or Quarkus:
+in that case, Quarkus will refuse to start with an exception.
+ 
+This change should only affect a supported database subset and only for older versions:
+
+- MariaDB older than `10.6`
+- MySQL older than `8`
+- Oracle Database older than `12`
+- Microsoft SQL Server older than `13 (2016)`
+
+If the database cannot be upgraded to a supported version, it is still possible to use it,
+although some features might not work.
+To continue using an older, unsupported version of a database:
+
+* https://quarkus.io/guides/hibernate-orm#hibernate-dialect-supported-databases[Set the `db-version` explicitly]
+* If necessary, https://quarkus.io/guides/hibernate-orm#hibernate-dialect-other-databases[set the dialect explicitly].
+   In some cases, very old databases versions require using a legacy dialect found in the `hibernate-community-dialects` Maven artifact. See https://github.com/hibernate/hibernate-orm/blob/6.2/dialects.adoc#community-dialects[here] for more information.
+
+
 ## Spring compatibility layer aligned with Spring Boot 3
 
 ### Key Changes in spring data jpa latest version:
