@@ -23,7 +23,7 @@ This change should only affect applications relying on older database versions:
 - MySQL older than `8.0`
 - PostgreSQL older than `12.0`
 
-See [here](https://docs.jboss.org/hibernate/orm/6.5/dialect/dialect.html) for details.
+See https://docs.jboss.org/hibernate/orm/6.5/dialect/dialect.html[here] for details.
 
 If the database cannot be upgraded to a supported version, it is still possible to use it,
 although some features might not work.
