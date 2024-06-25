@@ -51,3 +51,33 @@ To continue using an older, unsupported version of a database:
 
 Note:
 The new `List****` methods are not specifically exposed via REST, as this is consistent with Spring's behavior.
+
+== OpenTelemetry
+Legacy configuration properties that use the quarkus.opentelemetry.* namespace have been *removed* after almost one year of transition period. 
+
+Please remember the changes done for Quarkus 3.0: 
+
+All configurations have been updated from `quarkus.opentelemetry.*` → `quarkus.otel.*` to follow the OpenTelemetry Java https://opentelemetry.io/docs/languages/java/configuration/[autoconfigure] conventions.
+
+The sample configuration change requires additional work:  `quarkus.opentelemetry.tracer.sampler` -> `quarkus.otel.traces.sampler`.
+
+If the sampler is parent based, there is no need to set, the now dropped property, `quarkus.opentelemetry.tracer.sampler.parent-based`.
+
+The values you need to set on `quarkus.opentelemetry.tracer.sampler` are now:
+
+|===
+|Old Sampler config value |New Sampler config value|New Sampler config value (Parent based)
+
+|`on`
+|`always_on`
+|`parentbased_always_on`
+
+|`off`
+|`always_off`
+|`parentbased_always_off`
+
+|`ratio`
+|`traceidratio`
+|`parentbased_traceidratio`
+|===
+====
