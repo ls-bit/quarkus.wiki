@@ -35,13 +35,13 @@ To continue using an older, unsupported version of a database:
 
 ## Spring compatibility layer aligned with Spring Boot 3
 
-### Key Changes in spring data jpa latest version:
+### Key Changes in Spring Data JPA latest version
 
 **Introduction of New Interfaces:**
    - With `spring-data-jpa 3.x`, two new interfaces, `ListCrudRepository` and `ListPagingAndSortingRepository`, were introduced. These interfaces return `List<T>` types, unlike the existing `PagingAndSortingRepository` and `CrudRepository`, which return `Iterable<T>`.
    - The class hierarchy has been modified: `PagingAndSortingRepository` no longer extends `CrudRepository`. Instead, `JpaRepository` now extends both `CrudRepository` and `PagingAndSortingRepository`.
 
-### Refactoring of `spring-data-rest` Extension:
+### Refactoring of Spring Data REST extension:
    - To accommodate these changes, the extension's hierarchy was restructured. Rather than maintaining different implementors, a single implementor now checks the repository type and implements the corresponding methods.
    - All logic is consolidated in the `RepositoryMethodsImplementor`, which implements all repository methods based on the repository type.
    - The `SpringDataRestProcessor` has been updated to include the new interfaces and now performs registration in a unified method (`registerRepositories`) instead of using two separate methods.
