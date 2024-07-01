@@ -54,7 +54,7 @@ The new `List****` methods are not specifically exposed via REST, as this is con
 
 == OpenTelemetry
 
-*Breaking Changes*. 
+=== Breaking Changes
 
 Legacy configuration properties that use the quarkus.opentelemetry.* namespace have been *removed* after almost one year of transition period. 
 
