@@ -53,6 +53,9 @@ Note:
 The new `List****` methods are not specifically exposed via REST, as this is consistent with Spring's behavior.
 
 == OpenTelemetry
+
+*Breaking Changes*. 
+
 Legacy configuration properties that use the quarkus.opentelemetry.* namespace have been *removed* after almost one year of transition period. 
 
 Please remember the changes done for Quarkus 3.0: 
