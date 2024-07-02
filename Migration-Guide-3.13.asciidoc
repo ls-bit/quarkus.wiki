@@ -1,2 +1,18 @@
 :toc:
 
+== Redis Client
+
+=== Fixed parameter ordering in JSON.MGET
+
+The `JsonCommands.jsonMget()` method (and similar methods like `ReactiveJsonCommands.jsonMget()`) declare parameters in the following order:
+
+- `String path`
+- `K\... keys`
+
+This is opposite to the Redis JSON.MGET command, which accepts keys first and path last.
+
+The implementation of the `jsonMget()` method used to follow the Redis order, despite its own declaration.
+That is, the `path` had to be _last_, even though it should be first.
+
+This is now fixed.
+All users of this method have to check and fix the call sites.
