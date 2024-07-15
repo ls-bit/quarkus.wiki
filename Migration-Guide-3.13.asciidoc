@@ -50,7 +50,7 @@ The transition period has now ended with the upgrade of the OpenTelemetry SDK to
 The extension now detects which extensions (Otel, Micrometer OTLP registry) are being used and sets their properties accordingly.
 Update documentation
 
-* Breaking Change* 
+*Breaking Change* 
 
 The following properties are removed because they are not needed anymore:
 
