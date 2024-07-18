@@ -43,7 +43,7 @@ The transition period has now ended with the upgrade of the OpenTelemetry SDK to
 
 * DB Span names have changed in the case of table creation;
 
-* Deprecated annotation for io.opentelemetry.extension.annotations.WithSpan has been removed. Please use the new io.opentelemetry.instrumentation.annotations.WithSpan, as previously announced.
+* Deprecated annotation for `io.opentelemetry.extension.annotations.WithSpan` has been removed. Please use the new `io.opentelemetry.instrumentation.annotations.WithSpan`, as previously announced.
 
 == Grafana LGTM (all-in-one) Observability Dev Service.
 
