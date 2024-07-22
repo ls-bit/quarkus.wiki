@@ -56,3 +56,17 @@ The following properties are removed because they are not needed anymore:
 
 * `quarkus.otel-collector.url`
 * `quarkus.grafana.url`
+
+
+== Hibernate ORM
+
+=== Auto-flush optimization
+
+Starting with Quarkus 3.13, before executing a JPQL/HQL or native query, Hibenate ORM will only flush pending changes to the database if it detects that the query results may be impacted by these changes.
+
+This optimization was https://docs.jboss.org/hibernate/orm/6.5/userguide/html_single/Hibernate_User_Guide.html#_auto_flush_on_jpqlhql_query[available for a long time in Hibernate ORM], but was https://github.com/quarkusio/quarkus/pull/14305/files#diff-3c3d11a887a43713907202d00e1d26f8d664c00c408de92e21904f76f10d7b84R35[disabled by mistake] in Quarkus 1.13, causing https://github.com/quarkusio/quarkus/issues/41115[performance issues] ever since.
+
+Most applications should only experience performance improvements (better write batching), but some might run into problems:
+
+* if using native queries, which require specific care; see https://docs.jboss.org/hibernate/orm/6.5/userguide/html_single/Hibernate_User_Guide.html#_auto_flush_on_native_sql_query[this section of the Hibernate ORM documentation].
+* if Hibernate ORM somehow fails to automatically detect that pending changes impact a JPQL/HQL query; please report any such problem with a reproducer https://github.com/hibernate/hibernate-test-case-templates/blob/main/orm/hibernate-orm-6/src/test/java/org/hibernate/bugs/QuarkusLikeORMUnitTestCase.java[based on this template].
