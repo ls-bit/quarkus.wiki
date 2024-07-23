@@ -70,3 +70,11 @@ Most applications should only experience performance improvements (better batchi
 
 * if using native queries, which require specific care; see https://docs.jboss.org/hibernate/orm/6.5/userguide/html_single/Hibernate_User_Guide.html#_auto_flush_on_native_sql_query[this section of the Hibernate ORM documentation].
 * if Hibernate ORM somehow fails to automatically detect that pending changes impact a JPQL/HQL query; please report any such problem with a reproducer https://github.com/hibernate/hibernate-test-case-templates/blob/main/orm/hibernate-orm-6/src/test/java/org/hibernate/bugs/QuarkusLikeORMUnitTestCase.java[based on this template].
+
+== `@QuarkusTestResource` replaced by `@WithTestResource`
+
+The `@QuarkusTestResource` annotation has been replaced by `@WithTestResource`.
+
+The only difference between the two is the default value of `restrictToAnnotatedClass`: it used to be `false` and it is now `true` by default.
+
+`@QuarkusTestResource` has been deprecated and will be removed in a future Quarkus version.
