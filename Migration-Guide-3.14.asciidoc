@@ -6,3 +6,11 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
+
+== Dev Services
+
+Several Dev Services default images have been updated:
+
+- PostgreSQL from 14 to 16
+- MySQL from 8.0 to 8.4
+- MongoDB from 4.4 to 7.0
