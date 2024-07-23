@@ -83,7 +83,7 @@ The values you need to set on `quarkus.opentelemetry.tracer.sampler` are now:
 |`traceidratio`
 |`parentbased_traceidratio`
 |===
-====
+
 
 == Mailer with START TLS configuration
 
@@ -101,4 +101,4 @@ quarkus.mailer.tls=false # Required to use START_TLS
 quarkus.mailer.start-tls=REQUIRED 
 ```
 
-
+For named mailer, use `quarkus.mailer.<name>.tls=false`.
