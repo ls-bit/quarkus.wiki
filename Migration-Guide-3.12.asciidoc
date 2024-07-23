@@ -84,3 +84,21 @@ The values you need to set on `quarkus.opentelemetry.tracer.sampler` are now:
 |`parentbased_traceidratio`
 |===
 ====
+
+== Mailer with START TLS configuration
+
+In previous versions, configuring the mailer with START_TLS was ambiguous. In 3.12+, the configuration has been extended to avoid any ambiguity whether a TLS connection must be established to connect to the SMTP server or is later upgraded to TLS using the `START_TLS` command.
+
+You now need to explicitly configure `quarkus.mailer.tls` to `false` to make sure it does not establish a TLS connection to the SMTP server:
+
+```
+quarkus.mailer.from=...
+quarkus.mailer.host=...
+quarkus.mailer.port=...
+qauarkus.mailer.mock=false
+
+quarkus.mailer.tls=false # Required to use START_TLS
+quarkus.mailer.start-tls=REQUIRED 
+```
+
+
