@@ -85,3 +85,18 @@ The `@QuarkusTestResource` annotation has been replaced by `@WithTestResource`.
 The only difference between the two is the default value of `restrictToAnnotatedClass`: it used to be `false` and it is now `true` by default.
 
 `@QuarkusTestResource` has been deprecated and will be removed in a future Quarkus version.
+
+== Quarkus CLI
+
+The default behaviour of calling `quarkus config` is to display the help text for all subcommands instead of calling `set`.
+
+=== `config set`
+
+- The Options `name` and `value` are now Parameters. For instance, to set the configuration `foo=bar`, the previous command was `quarkus config set --name=foo --value=bar`. The new command is `quarkus config set foo bar`.
+- No longer removes the configuration if it exists from `application.properties` when the `value` parameter is omitted from the command. Now, there is a specific subcommand to remove configuration `quarkus config remove NAME`
+
+=== `config encrypt`
+
+- The Option `secret` is now a Parameter. For instance, to encrypt a value, the previous command was `quarkus config encrypt --secret=12345678`. The new command is `quarkus config encrypt 1234578`.
+
+
