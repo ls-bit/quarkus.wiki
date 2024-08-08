@@ -99,4 +99,21 @@ The default behaviour of calling `quarkus config` is to display the help text fo
 
 - The Option `secret` is now a Parameter. For instance, to encrypt a value, the previous command was `quarkus config encrypt --secret=12345678`. The new command is `quarkus config encrypt 1234578`.
 
+== Dev Services startup detection change
 
+The way we check if Dev Services should be started has changed.
+We used to check if a property was defined to know if we should start the Dev Services or not without expanding it but it was causing issues if in the end the property was empty when expanded.
+We now check that the expanded property is empty, which might lead to the Dev Services being started while they weren't in some cases.
+
+For instance, people using the `quarkus-test-oidc-server` component to mock the OIDC server will have to adjust their configuration due to https://github.com/quarkusio/quarkus/pull/41326[a change in how we check the presence of configuration property in the Dev Services startup code].
+
+If you have this in your `application.properties`:
+
+```
+%test.quarkus.oidc.auth-server-url=${keycloak.url}/realms/quarkus/
+```
+
+You should change it to this:
+```
+%test.quarkus.oidc.auth-server-url=${keycloak.url:replaced-by-test-resource}/realms/quarkus/
+```
