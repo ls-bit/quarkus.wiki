@@ -85,6 +85,12 @@ This is not the case anymore: the extension annotation processor builds a model 
 
 In your typical Quarkiverse extension, you would have to apply the following changes:
 
+- Set the version of the `quarkus-config-doc-maven-plugin` in the root POM `<pluginManagement>` section
+- Drop the copy of the generated doc in `docs/pom.xml`
+- Set up the `quarkus-config-doc-maven-plugin` in `docs/pom.xml`
+
+A typical diff would look like the following:
+
 [source,diff]
 ----
 diff --git a/docs/pom.xml b/docs/pom.xml
