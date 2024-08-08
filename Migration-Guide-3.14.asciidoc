@@ -15,7 +15,7 @@ Several Dev Services default images have been updated:
 - MySQL from 8.0 to 8.4
 - MongoDB from 4.4 to 7.0
 
-== Extension developers
+== For extension developers
 
 This paragraph only concerns people developing their own Quarkus extensions.
 
@@ -50,7 +50,7 @@ It is a lot more flexible but comes with some new constraints:
 +
 The important part is the added `compilerArgs` `-AlegacyConfigRoot=true`.
 +
-Note that this will result in a warning when compiling the test classes.
+Note that this will result in a warning when compiling the test classes (given you don't have config annotations in your test classes, the annotation processor will not be triggered and you will get a warning telling you the `legacyConfigRoot` parameter is unused).
 To alleviate this issue, it is recommended to only enable the annotation processor for the `default-compile` execution (which compiles the main classes):
 +
 [source,xml]
