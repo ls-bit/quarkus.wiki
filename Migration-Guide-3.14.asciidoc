@@ -7,6 +7,17 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
+== SmallRye Health
+
+Some configuration properties were incorrectly under the `quarkus.health` config root whereas they should have been under the `quarkus.smallrye-health` config root to be consistent.
+
+This includes:
+
+- `quarkus.health.extensions.enabled` -> `quarkus.smallrye-health.extensions.enabled`
+- `quarkus.health.openapi.included` -> `quarkus.smallrye-health.openapi.included`
+
+The old properties have been deprecated and will be removed at some point in the future.
+
 == Dev Services
 
 Several Dev Services default images have been updated:
