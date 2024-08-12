@@ -16,6 +16,10 @@ Discussions about the release planning in relation to the Quarkus Platform are t
 - Core Final on September 18st
 - Full Platform release (and official announcement) on September 25th
 
+## 3.8.6
+
+- Core and Platform release (and official announcement) on Aug 29th
+
 ## 3.14 (Proposal)
 
 - Core CR1 on August 14th - Feature freeze for next LTS
