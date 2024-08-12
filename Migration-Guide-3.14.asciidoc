@@ -50,6 +50,10 @@ Several Dev Services default images have been updated:
 - PostgreSQL from 14 to 16
 - MySQL from 8.0 to 8.4
 - MongoDB from 4.4 to 7.0
+- Elasticsearch from 8.13 to 8.15
+- OpenSearch from 2.13 to 2.16
+
+NOTE: You can configure Quarkus explicitly to use a specific image for each Dev Service, e.g. see https://quarkus.io/guides/elasticsearch-dev-services#configuring-the-image[here for Elasticsearch/OpenSearch].
 
 == For extension developers
 
