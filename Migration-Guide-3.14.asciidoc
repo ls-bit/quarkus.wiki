@@ -43,6 +43,10 @@ This includes:
 
 The old properties have been deprecated and will be removed at some point in the future.
 
+== MongoDB
+
+The MongoDB client has been upgraded from 4.11.1 to 5.1.3.
+
 == Dev Services
 
 Several Dev Services default images have been updated:
