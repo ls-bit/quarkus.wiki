@@ -350,6 +350,7 @@ record BeanParamClass(
 So, record parameter containers differ from class parameter containers this way:
 
 - They are not CDI beans (no bean annotation added automatically, no factory method created for them, not obtained via CDI)
+- As a result, we have an annotation transformer that removes `@BeanParam` that point to records, or that are located in records.
 - They are created (for endpoint method parameters) by `RecordBeanParamExtractor` which uses a `MethodHandle` to find its static facory method
 - They do not implement `ResteasyReactiveInjectionTarget`
 - They get a generated static factory method called `__quarkus_rest_inject(ctx)`
