@@ -219,8 +219,7 @@ Sadly, this only works for the most trivial cases.
 
 We generate a class that contains as many CDI producer methods as there are JAX-RS Resources that use JAX-RS params. If for example there was a single such JAX-RS resource looking like:
 
-[source,java]
-----
+```java
  @Path("/query")
  public class QueryParamResource {
 
@@ -236,12 +235,11 @@ We generate a class that contains as many CDI producer methods as there are JAX-
  	    // DO something
    }
  }
-----
+```
 
 Then the generated producer class would look like this:
 
-[source,java]
-----
+```java
   @Singleton
  public class ResourcesWithParamProducer {
 
@@ -275,7 +273,7 @@ Then the generated producer class would look like this:
       return CurrentRequestManager.get();
     }
  }
-----
+```
 
 NOTE: we should fix these, or remove support for it.
 
