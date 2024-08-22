@@ -82,7 +82,14 @@ Most applications should only experience performance improvements (better batchi
 
 The `@QuarkusTestResource` annotation has been replaced by `@WithTestResource`.
 
-The only difference between the two is the default value of `restrictToAnnotatedClass`: it used to be `false` and it is now `true` by default.
+Note that, while being very similar, the default behavior of the two annotations is completely different: `@WithTestResource` comes with `restrictToAnnotatedClass` set to `true` by default.
+
+It has several consequences:
+
+- Your test resource is started only for the annotated test and is only available in the context of this test.
+- Quarkus will have to be restarted for each test annotated with `@WithTestResource`, which means that your tests will be slower. Also, if you have a lot of tests, it might use a lot more memory due to some issues we are working on fixing (some resources are leaking on restart so if you have a lot of restarts, it might consume more and more memory).
+
+If you want to keep the same behavior as before and share the test resource with all your tests, please make sure to replace `@QuarkusTestResource` with `@WithTestResource(restrictToAnnotatedClass = false)`. That's what `quarkus update` will do for you if you use it to update your application.
 
 `@QuarkusTestResource` has been deprecated and will be removed in a future Quarkus version.
 
