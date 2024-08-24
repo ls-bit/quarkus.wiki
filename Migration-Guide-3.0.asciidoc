@@ -517,4 +517,7 @@ The `quarkus.quartz.start-mode` property is deprecated and should be replaced wi
 
 == MapStruct
 
-If you are using the CDI component model in MapStruct, update your `@Mapper(componentModel = "cdi")` annotations to `@Mapper(componentModel = "jakarta")`.
+If you are using the CDI component model in MapStruct, there are a few things you need to do:
+
+- Update to MapStruct 1.5+
+- Update your `@Mapper(componentModel = "cdi")` annotations to `@Mapper(componentModel = "jakarta")`.
