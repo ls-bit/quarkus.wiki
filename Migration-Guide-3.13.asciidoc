@@ -52,7 +52,7 @@ The transition period has now ended with the upgrade of the OpenTelemetry SDK to
 
 * Deprecated annotation for `io.opentelemetry.extension.annotations.WithSpan` has been removed. Please use the new `io.opentelemetry.instrumentation.annotations.WithSpan`, as previously announced.
 
-== Grafana LGTM (all-in-one) Observability Dev Service.
+== Grafana LGTM (all-in-one) Observability Dev Service
 
 The extension now detects which extensions (Otel, Micrometer OTLP registry) are being used and sets their properties accordingly.
 No need to configure the `application.properties` file for this anymore. The https://quarkus.io/version/main/guides/observability-devservices-lgtm[documentation] was also updated. 
