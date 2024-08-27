@@ -78,20 +78,13 @@ Most applications should only experience performance improvements (better batchi
 * if using native queries, which require specific care; see https://docs.jboss.org/hibernate/orm/6.5/userguide/html_single/Hibernate_User_Guide.html#_auto_flush_on_native_sql_query[this section of the Hibernate ORM documentation].
 * if Hibernate ORM somehow fails to automatically detect that pending changes impact a JPQL/HQL query; please report any such problem with a reproducer https://github.com/hibernate/hibernate-test-case-templates/blob/main/orm/hibernate-orm-6/src/test/java/org/hibernate/bugs/QuarkusLikeORMUnitTestCase.java[based on this template].
 
-== `@QuarkusTestResource` replaced by `@WithTestResource` :gear: :white_check_mark:
+== +++<s>@QuarkusTestResource replaced by @WithTestResource</s>+++
 
-The `@QuarkusTestResource` annotation has been replaced by `@WithTestResource`.
+While we initially planned replacing `@QuarkusTestResource` with `@WithTestResource`, some severe issues led us to reconsider this plan.
 
-Note that, while being very similar, the default behavior of the two annotations is completely different: `@WithTestResource` comes with `restrictToAnnotatedClass` set to `true` by default.
+Thus, while you will see that `@QuarkusTestResource` has been deprecated in 3.13, we will undeprecate it in 3.14 so please keep using it and don't move to `@WithTestResource`.
 
-It has several consequences:
-
-- Your test resource is started only for the annotated test and is only available in the context of this test.
-- Quarkus will have to be restarted for each test annotated with `@WithTestResource`, which means that your tests will be slower. Also, if you have a lot of tests, it might use a lot more memory due to some issues we are working on fixing (some resources are leaking on restart so if you have a lot of restarts, it might consume more and more memory).
-
-If you want to keep the same behavior as before and share the test resource with all your tests, please make sure to replace `@QuarkusTestResource` with `@WithTestResource(restrictToAnnotatedClass = false)`. That's what `quarkus update` will do for you if you use it to update your application.
-
-`@QuarkusTestResource` has been deprecated and will be removed in a future Quarkus version.
+You can have a look at https://groups.google.com/g/quarkus-dev/c/rS8-WN6b7XQ for more details.
 
 == Quarkus CLI
 
