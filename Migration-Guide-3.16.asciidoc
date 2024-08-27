@@ -15,14 +15,14 @@ One of the changes is the use of Prometheus client v1.x, however, Quarkus will k
 This requires no changes from users.
 
 However, is for some reason you are using the old dependency in some tests:
-```
+```xml
 <dependency>
     <groupId>io.micrometer</groupId>
     <artifactId>micrometer-registry-prometheus</artifactId>
 </dependency>
 ```
 the new one is:
-```
+```xml
 <dependency>
     <groupId>io.micrometer</groupId>
     <artifactId>micrometer-registry-prometheus-simpleclient</artifactId>
