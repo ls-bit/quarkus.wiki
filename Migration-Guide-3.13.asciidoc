@@ -106,6 +106,7 @@ We used to check if a property was defined to know if we should start the Dev Se
 We now check that the expanded property is empty, which might lead to the Dev Services being started while they weren't in some cases.
 
 For instance, people using the `quarkus-test-oidc-server` component to mock the OIDC server will have to adjust their configuration due to https://github.com/quarkusio/quarkus/pull/41326[a change in how we check the presence of configuration property in the Dev Services startup code].
+Note that this particular example that is quite common is handled by `quarkus update` :gear: :white_check_mark:.
 
 If you have this in your `application.properties`:
 
