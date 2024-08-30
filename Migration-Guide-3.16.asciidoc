@@ -28,3 +28,31 @@ the new one is:
     <artifactId>micrometer-registry-prometheus-simpleclient</artifactId>
 </dependency>
 ```
+*MeterFilters*
+
+Beware of using bean implementations of `MeterFilter` to return dynamic content like:
+```
+@Singleton
+public class MeterFilterProducer {
+
+    @Inject
+    RequestScopedHeader requestScopedHeader;
+
+    @Produces
+    @Singleton
+    public MeterFilter addTags() {
+        return new MeterFilter() {
+            @Override
+            public Meter.Id map(Meter.Id id) {
+                if (id.getName().startsWith("something")) {
+                    return id.withTag(Tag.of("my-header-tag", requestScopedHeader.getHeaderValue()));
+                } else {
+                    return id;
+                }
+            }
+        };
+    }
+}
+```
+It is supposed the returned content to be constant and not depend on runtime.
+There are meter caching changes on Micrometer 1.13+ that will break metrics depending on this code.
