@@ -56,3 +56,5 @@ public class MeterFilterProducer {
 ```
 It is supposed the returned content to be constant and not depend on runtime.
 There are meter caching changes on Micrometer 1.13+ that will break metrics depending on this code.
+
+In Quarkus, the recommended way to add tags containing data from HTTP requests is using the https://quarkus.io/guides/telemetry-micrometer#use-httpservermetricstagscontributor-for-server-http-requests[HttpServerMetricsTagsContributor].
