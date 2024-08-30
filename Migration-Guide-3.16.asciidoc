@@ -31,7 +31,7 @@ the new one is:
 *MeterFilters*
 
 Beware of using bean implementations of `MeterFilter` to return dynamic content like:
-```
+```java
 @Singleton
 public class MeterFilterProducer {
 
