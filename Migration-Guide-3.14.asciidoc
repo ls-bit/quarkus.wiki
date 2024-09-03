@@ -70,7 +70,7 @@ It is a lot more flexible but comes with some new constraints:
 
 - You cannot mix configuration using the legacy `@ConfigRoot` approach (i.e. without a corresponding `@ConfigMapping` annotation) and the new `@ConfigMapping` approach in the same module. This shouldn't be too much of a problem.
 - If you use the new `@ConfigMapping` approach, you don't need to configure anything. The change should be transparent for you.
-- If you use the legacy `@ConfigRoot` approach (i.e. without a corresponding `@ConfigMapping` annotation), you need to inform the annotation processor of it:
+- If you use the legacy `@ConfigRoot` class approach (i.e. without a corresponding `@ConfigMapping` annotation), you need to inform the annotation processor of it:
 +
 [source,xml]
 ----
@@ -120,6 +120,13 @@ To alleviate this issue, it is recommended to only enable the annotation process
                 </executions>
             </plugin>
 ----
++
+[NOTE]
+====
+While we encourage you to move to the new `@ConfigMapping` interface approach (see the doc https://quarkus.io/guides/writing-extensions#configuration[here] and https://quarkus.io/guides/config-mappings[here]), legacy `@ConfigRoot` classes will be supported for quite a while (they are still used in our core repository) so you don't need to rush the migration to the new `@ConfigMapping` approach for your extension.
+
+Once we have more precise plans about when the legacy `@ConfigRoot` classes support will be dropped, we will make a proper announcement sufficiently early so that you can migrate your extensions comfortably.
+====
 
 === Publishing the config documentation
 
