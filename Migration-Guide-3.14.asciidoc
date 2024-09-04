@@ -49,7 +49,7 @@ However, is for some reason you are using the old dependency in some tests:
 
 Please use the appropriate Quarkus extension instead:
 
-```
+```xml
 <dependency>
     <groupId>io.quarkus</groupId>
     <artifactId>quarkus-micrometer-registry-prometheus</artifactId>
