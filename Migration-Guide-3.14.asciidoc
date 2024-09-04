@@ -37,9 +37,9 @@ See the https://docs.jboss.org/hibernate/orm/6.6/migration-guide/migration-guide
 Micrometer has been upgraded from 1.12.5 to 1.13.3 in Quarkus **3.14.2**.
 One of the changes is the use of Prometheus client v1.x, however, Quarkus will keep using the old deprecated v0.x client for longer.
 
-This requires no changes from users.
+This usually requires no changes from users.
 
-However, is for some reason you are using the old dependency in some tests:
+However, if for some reason, you are using the old dependency in some tests:
 ```xml
 <dependency>
     <groupId>io.micrometer</groupId>
@@ -55,8 +55,9 @@ Please use the appropriate Quarkus extension instead:
     <artifactId>quarkus-micrometer-registry-prometheus</artifactId>
 </dependency>
 ```
+or some features won't work properly (for instance the `/q/metrics` endpoint won't work).
 
-The extension guarantees the use of the appropriate client (and it will transparently move you to `io.micrometer:micrometer-registry-prometheus-simpleclient`).
+The extension guarantees the use of the appropriate client and it will transparently adjust your application to use `io.micrometer:micrometer-registry-prometheus-simpleclient`.
 
 *MeterFilters*
 
