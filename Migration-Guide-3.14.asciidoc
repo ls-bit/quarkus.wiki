@@ -46,13 +46,18 @@ However, is for some reason you are using the old dependency in some tests:
     <artifactId>micrometer-registry-prometheus</artifactId>
 </dependency>
 ```
-the new one is:
-```xml
+
+Please use the appropriate Quarkus extension instead:
+
+```
 <dependency>
-    <groupId>io.micrometer</groupId>
-    <artifactId>micrometer-registry-prometheus-simpleclient</artifactId>
+    <groupId>io.quarkus</groupId>
+    <artifactId>quarkus-micrometer-registry-prometheus</artifactId>
 </dependency>
 ```
+
+The extension guarantees the use of the appropriate client (and it will transparently move you to `io.micrometer:micrometer-registry-prometheus-simpleclient`).
+
 *MeterFilters*
 
 Beware of using bean implementations of `MeterFilter` to return dynamic content like:
