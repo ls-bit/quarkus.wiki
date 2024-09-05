@@ -7,3 +7,6 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
+== WebSockets Next
+
+When an error occurs but no error handler can handle the failure, Quarkus uses the strategy specified by the `quarkus.websockets-next.server.unhandled-failure-strategy` configuration property. The default values changed. For server endpoints, the error message is logged and the connection is closed. For client endpoints, the error message is logged. Previously, for both server and client endpoints the connection was closed silently by default.
