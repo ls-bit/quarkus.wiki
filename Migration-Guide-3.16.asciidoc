@@ -15,7 +15,7 @@ We introduced relocations for the artifacts and also fallbacks for the configura
 
 In Quarkus 3.16, we dropped the relocations and the fallbacks for the configuration properties so you need to use the new artifacts and the new configuration properties.
 
-See https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.9#resteasy-reactive-extensions-renamed-to-quarkus-rest-gear-white_check_mark for more context.
+See [the Quarkus 3.9 migration guide](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.9#resteasy-reactive-extensions-renamed-to-quarkus-rest-gear-white_check_mark) for more context.
 
 == WebSockets Next
 
