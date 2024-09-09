@@ -1,0 +1,10 @@
+:toc:
+
+[NOTE]
+====
+We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus update`] to update to a new version of Quarkus.
+
+Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
+====
+
+Quarkus 3.15 is the direct continuation of 3.14 so we don't expect any changes requiring manual intervention in 3.15.
