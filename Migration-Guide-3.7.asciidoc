@@ -273,3 +273,16 @@ Use the `@io.quarkus.oidc.Tenant` annotation instead, which works both for RESTE
 === Deprecation of DeploymentConfig
 As now DeploymentConfig resource are deprecated in OpenShift the default deployment kind for Openshift is now Deployment.
 Applications that have been already deployed as DeploymentConfig that are redeployed will get a Deployment without having the old DeploymentConfig removed, leading to both new and old application to be deployed. Please ensure that the old (DeploymentConfig) is manually removed. Alternatively, you can explicitly set `quarkus.openshift.deployment-kind` to `DeploymentConfig` to retain the old behavior.
+
+==== Troubleshooting
+
+====== Field is immutable
+Moving from `DeploymentConfig` to `Deployment` has a potential sideffect related to labels and selectors. While `Deployment` config used pod selectors that are muttable, this is not the case for `Deployment`. This means that version numbers (added by default to labels and selectors) may mutate selectors preventing direct deployment of the generated resource. In this case the error message is similar to:
+
+```
+Deployment.apps "quarkus-app" is invalid: spec.selector: Invalid value: v1.LabelSelector{MatchLabels:map[string]string{"app.kubernetes.io/name":"quarkus-app", "app.kubernetes.io/version":"2.0.1"}, MatchExpressions:[]v1.LabelSelectorRequirement(nil)}: field is immutable.
+```
+To work around this issue the only solution is to delete the old `Deployemnt` before applying / deploying the new.
+To prevent this issue in the first place, it's a good idea to use `quarkus.openshift.add-version-to-label-selectors=false` before moving from `DeploymentConfig` to `Deployment`.
+
+
