@@ -99,6 +99,7 @@ Any application using JPQL/HQL/SQL strings for queries, or equivalent `Criteria`
 Breaking changes::
 Hibernate ORM 6 made a few changes to the HQL syntax:
 . The optional `from` keyword (`update from MyEntity e set e.attr = null`) https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#from-token-now-disallowed-for-update[is now disallowed for `update` queries].
+. Column names are no longer accepted in HQL queries: Hibernate ORM will only understand JPA attribute names (~Java field name), treating column names as unresolvable attributes.
 . Comparing entities directly to IDs is no longer allowed, be it https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#query-path-comparison[root entities] (`where myentity = :param`) or https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#association-comparisons[associations] (`where myentity.association = :param`).
 . `count()` in native queries https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#sql-bigintcount-mapping-changes[will now return a `Long` instead of a `BigInteger`].
 . Collection pseudo-attributes such as `.size`, `.elements`, `.indices`, `.index`, `.maxindex`, `.minindex`, `.maxelement`, `.minelement` https://github.com/hibernate/hibernate-orm/blob/6.0/migration-guide.adoc#collection-pseudo-attributes[are not longer supported].
@@ -106,6 +107,7 @@ Symptoms::
 Runtime exceptions, either while parsing the query (for no-longer-supported syntax elements) or when converting the result type (for `count()`).
 Actions::
 . Remove the `from` keyword from your `update` queries: `update from MyEntity e set e.attr = null` => `update MyEntity e set e.attr = null`.
+. If entities have attributes mapped to columns with a different name (e.g. attribute `myText` mapped to column `my_text`), make sure to use the attribute name in HQL queries and never the column name.
 . Reference identifiers explicitly instead of referencing entities where identifier comparisons are involved: `where myentity = :param` => `where myentity.id = :param`, `where myentity.association = :param` => `where myentity.association.id = :param`.
 . Adjust your native queries returning `count()` to expect a result of type `Long` instead of `BigInteger`.
 . Replace collection pseudo-attributes with the equivalent functions:
