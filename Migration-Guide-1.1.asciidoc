@@ -1,6 +1,4 @@
----
-date: 2019-12-23
----
+:date: 2019-12-23
 
 ## Hibernate Search + Elasticsearch (Preview)
 
