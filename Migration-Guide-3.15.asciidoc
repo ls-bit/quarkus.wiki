@@ -8,3 +8,19 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 ====
 
 Quarkus 3.15 is the direct continuation of 3.14 so we don't expect any changes requiring manual intervention in 3.15.
+
+
+== Hibernate ORM
+
+[[flush-mode-configuration]]
+=== Flush mode configuration
+
+Quarkus 3.13 https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.13#auto-flush-optimization[changed the default flush mode in Hibernate ORM] so that Hibernate ORM will only flush before queries if it detects relevant pending changes.
+
+Since that default may be problematic in some applications, Quarkus 3.15 introduces a new configuration property, allowing applications to pick their own default. To revert to the behavior of Quarkus 3.12, use this configuration:
+
+```properties
+quarkus.hibernate-orm.flush.mode = always
+```
+
+WARNING: The flush mode `always` may cause unnecessary flushes, impacting performance negatively. It is only useful if you need behavior identical to Quarkus pre-3.13.
