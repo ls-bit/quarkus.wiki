@@ -1,6 +1,11 @@
 :date: 2024-08-24
 :toc:
 
+---
+display_metadata: false
+date: 2024-08-24
+---
+
 [NOTE]
 ====
 We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus update`] to update to a new version of Quarkus.
