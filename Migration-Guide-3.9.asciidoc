@@ -367,7 +367,7 @@ Caused by: java.sql.SQLException: Failed to enlist. Check if a connection from a
         ...
 ```
 
-For more information, recommendations, and ways to change this behavior, see [this section of the documentation](https://quarkus.io/guides/datasource#datasource-multiple-single-transaction).
+For more information, recommendations, and ways to change this behavior, see https://quarkus.io/guides/datasource#datasource-multiple-single-transaction[this section of the documentation].
 
 == OpenTelemetry
 
