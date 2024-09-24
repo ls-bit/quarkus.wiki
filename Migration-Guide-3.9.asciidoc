@@ -349,6 +349,26 @@ dependencies {
 }
 ```
 
+
+== Datasources
+
+[[multiple-datasources-single-transaction]]
+=== Multiple non-XA datasources in the same transaction now trigger a failure
+
+Starting with Quarkus 3.9, attempting to access multiple non-XA datasources in the same transaction would result in an exception similar to the one below, due to a significant risk of non-transactional behavior:
+
+```
+...
+Caused by: java.sql.SQLException: Exception in association of connection to existing transaction
+        at io.agroal.narayana.NarayanaTransactionIntegration.associate(NarayanaTransactionIntegration.java:130)
+        ...
+Caused by: java.sql.SQLException: Failed to enlist. Check if a connection from another datasource is already enlisted to the same transaction
+        at io.agroal.narayana.NarayanaTransactionIntegration.associate(NarayanaTransactionIntegration.java:121)
+        ...
+```
+
+For more information, recommendations, and ways to change this behavior, see [this section of the documentation](https://quarkus.io/guides/datasource#datasource-multiple-single-transaction).
+
 == OpenTelemetry
 
 === Semantic convention changes
