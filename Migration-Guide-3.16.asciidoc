@@ -20,3 +20,9 @@ See https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.9#resteasy-react
 == WebSockets Next
 
 When an error occurs but no error handler can handle the failure, Quarkus uses the strategy specified by the `quarkus.websockets-next.server.unhandled-failure-strategy` configuration property. The default values changed. For server endpoints, the error message is logged and the connection is closed. For client endpoints, the error message is logged. Previously, for both server and client endpoints the connection was closed silently by default.
+
+== HTTP Compression
+
+If HTTP compression is enabled the https://quarkus.io/guides/all-config#quarkus-vertx-http_quarkus-http-compress-media-types[`quarkus.http.compress-media-types`] configuration property defines the list of media types compressed.
+The default value of this config property has changed.
+The newly compressed media types include `application/json` and `application/xhtml+xml`.
