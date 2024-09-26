@@ -40,7 +40,7 @@ Quarkus 3.13 https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.13#auto
 Since that default may be problematic in some applications, Quarkus 3.14.4 introduces a new configuration property, allowing applications to pick their own default. To revert to the behavior of Quarkus 3.12, use this configuration:
 
 ```properties
-quarkus.hibernate-orm.flush.mode = always
+quarkus.hibernate-orm.flush.mode=always
 ```
 
 WARNING: The flush mode `always` may cause unnecessary flushes, impacting performance negatively. It is only useful if you need behavior identical to Quarkus pre-3.13.
