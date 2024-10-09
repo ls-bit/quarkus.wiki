@@ -80,7 +80,7 @@ Most applications should only experience performance improvements (better batchi
 * if Hibernate ORM somehow fails to automatically detect that pending changes impact a JPQL/HQL query; please report any such problem with a reproducer https://github.com/hibernate/hibernate-test-case-templates/blob/main/orm/hibernate-orm-6/src/test/java/org/hibernate/bugs/QuarkusLikeORMUnitTestCase.java[based on this template].
 ** Note auto-flush doesn't currently flush query parameters -- see https://hibernate.atlassian.net/browse/HHH-18563 .
 
-TIP: If you want to revert to the old behavior, this is possible starting with Quarkus 3.15 through configuration property `quarkus.hibernate-orm.flush.mode`. See https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.15#flush-mode-configuration[this entry of the Quarkus 3.15 migration guide] for more information.
+TIP: If you want to revert to the old behavior, this is possible starting with Quarkus 3.14.4 through configuration property `quarkus.hibernate-orm.flush.mode`. See https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.14#flush-mode-configuration[this entry of the Quarkus 3.14 migration guide] for more information.
 
 == +++<s>@QuarkusTestResource replaced by @WithTestResource</s>+++
 
