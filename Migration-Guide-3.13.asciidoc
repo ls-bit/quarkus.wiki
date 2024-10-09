@@ -77,8 +77,7 @@ This optimization was https://docs.jboss.org/hibernate/orm/6.5/userguide/html_si
 Most applications should only experience performance improvements (better batching), but some might run into problems:
 
 * if using native queries, which require specific care; see https://docs.jboss.org/hibernate/orm/6.5/userguide/html_single/Hibernate_User_Guide.html#_auto_flush_on_native_sql_query[this section of the Hibernate ORM documentation].
-* if Hibernate ORM somehow fails to automatically detect that pending changes impact a JPQL/HQL query; please report any such problem with a reproducer https://github.com/hibernate/hibernate-test-case-templates/blob/main/orm/hibernate-orm-6/src/test/java/org/hibernate/bugs/QuarkusLikeORMUnitTestCase.java[based on this template].
-** Note auto-flush doesn't currently flush query parameters -- see https://hibernate.atlassian.net/browse/HHH-18563 .
+* if pending changes only impact the target of foreign keys used in the query, which will currently not trigger a flush (but https://github.com/hibernate/hibernate-orm/pull/8913[might do in a future version]).
 
 TIP: If you want to revert to the old behavior, this is possible starting with Quarkus 3.14.4 through configuration property `quarkus.hibernate-orm.flush.mode`. See https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.14#flush-mode-configuration[this entry of the Quarkus 3.14 migration guide] for more information.
 
