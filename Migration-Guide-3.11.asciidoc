@@ -19,7 +19,7 @@ The Quarkus extensions for Hibernate ORM was upgraded to Hibernate ORM 6.5.
 
 Hibernate ORM 6.5 is largely backwards-compatible with Hibernate ORM 6.4, but a few checks have been tightened, so applications with incorrect configuration, mapping, or queries may now throw exceptions where they used to experience only warnings and malfunctions.
 
-See the https://github.com/hibernate/hibernate-orm/blob/6.5/migration-guide.adoc[Hibernate ORM 6.5 migration guide] for more details.
+See the https://docs.jboss.org/hibernate/orm/6.5/migration-guide/migration-guide.html[Hibernate ORM 6.5 migration guide] for more details.
 
 [[elasticsearch-opensearch]]
 == Elasticsearch/OpenSearch
