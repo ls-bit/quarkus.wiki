@@ -17,18 +17,18 @@ Hibernate ORM 6.6 is largely backwards-compatible with Hibernate ORM 6.5,
 but a few checks have been tightened, so applications with incorrect configuration, mapping, or queries
 may now throw exceptions where they used to experience only warnings and malfunctions. In particular:
 
-* https://docs.jboss.org/hibernate/orm/6.6/migration-guide/migration-guide.html#merge-versioned-entity-when-row-is-deleted[Merging detects invalid creation attempts]:
+* https://docs.jboss.org/hibernate/orm/6.6/migration-guide/migration-guide.html#merge-versioned-deleted[Merging detects invalid creation attempts]:
 passing to `merge` an entity with a `@GeneratedValue` identifier or a `@Version` property set to a non-null value
 will now fail, whereas it used to (incorrectly) create the entity in database.
-* https://docs.jboss.org/hibernate/orm/6.6/migration-guide/migration-guide.html#explicit-validation-of-annotated-class-types[Applying both `@MappedSuperclass` and `@Embeddable` on the same type is no longer allowed].
+* https://docs.jboss.org/hibernate/orm/6.6/migration-guide/migration-guide.html#mapped-superclass-embeddable[Applying both `@MappedSuperclass` and `@Embeddable` on the same type is no longer allowed].
 
 Some features are also now enabled by default to avoid unexpected -- and arguably error-prone -- behavior:
 
-* https://docs.jboss.org/hibernate/orm/6.6/migration-guide/migration-guide.html#discriminator-based-embeddable-inheritance[Embeddables with `@Embeddable` annotated subtypes will now use discriminator-based inheritance by default].
+* https://docs.jboss.org/hibernate/orm/6.6/migration-guide/migration-guide.html#embeddable-inheritance[Embeddables with `@Embeddable` annotated subtypes will now use discriminator-based inheritance by default].
 
 Finally, behavior was altered in some cases to comply with the JPA specification:
 
-* https://docs.jboss.org/hibernate/orm/6.6/migration-guide/migration-guide.html#criteria-jakartapersistencecriteriaexpressionasclass[`jakarta.persistence.criteria.Expression#as(Class)` is now an unchecked cast]: use `org.hibernate.query.criteria.JpaExpression#cast(Class)` to perform a checked cast.
+* https://docs.jboss.org/hibernate/orm/6.6/migration-guide/migration-guide.html#criteria-query[`jakarta.persistence.criteria.Expression#as(Class)` is now an unchecked cast]: use `org.hibernate.query.criteria.JpaExpression#cast(Class)` to perform a checked cast.
 
 See the https://docs.jboss.org/hibernate/orm/6.6/migration-guide/migration-guide.html[Hibernate ORM 6.6 migration guide] for more details.
 
