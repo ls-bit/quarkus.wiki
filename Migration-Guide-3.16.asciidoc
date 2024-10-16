@@ -26,3 +26,17 @@ When an error occurs but no error handler can handle the failure, Quarkus uses t
 If HTTP compression is enabled the https://quarkus.io/guides/all-config#quarkus-vertx-http_quarkus-http-compress-media-types[`quarkus.http.compress-media-types`] configuration property defines the list of media types compressed.
 The default value of this config property has changed.
 The newly compressed media types include `application/json` and `application/xhtml+xml`.
+
+== SmallRye Fault Tolerance
+
+The configuration properties for `@Fallback.fallbackMethod()` and `@BeforeRetry.methodName()` are now resolved at build time and so cannot be changed at runtime.
+Specifically, the following configuration properties are affected:
+
+- `<class name>/<method name>/Fallback/fallbackMethod`
+- `<class name>/Fallback/fallbackMethod`
+- `Fallback/fallbackMethod`
+- `<class name>/<method name>/BeforeRetry/methodName`
+- `<class name>/BeforeRetry/methodName`
+- `BeforeRetry/methodName`
+
+This is to allow proper reflection configuration and native image compilation.
