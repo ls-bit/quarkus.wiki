@@ -40,3 +40,13 @@ Specifically, the following configuration properties are affected:
 - `BeforeRetry/methodName`
 
 This is to allow proper reflection configuration and native image compilation.
+
+== OpenTelemetry
+
+Configuration `quarkus.datasource.jdbc.tracing` was marked as deprecated for removal. This was a left over from the old, also deprecated OpenTracing based JDBC tracing. 
+Nowadays OpenTelementry, with this property should be used instead:
+```
+quarkus.datasource.jdbc.telemetry=true
+```
+For more details, please check:
+https://quarkus.io/guides/opentelemetry-tracing#jdbc
