@@ -68,7 +68,7 @@ See https://quarkus.io/guides/datasource#datasource-active for an example of suc
 
 Starting with this version of Quarkus, datasources that are deactivated or have no URL set will lead to a startup failure if Quarkus can detect a `Flyway` bean is used for that datasource.
 
-See the <<datasource-inactive-fail-fast,datasources,similar migration guide entry for datasources>> for more information.
+See the <<datasource-inactive-fail-fast,similar migration guide entry for datasources>> for more information.
 
 == Liquibase
 
@@ -77,4 +77,4 @@ See the <<datasource-inactive-fail-fast,datasources,similar migration guide entr
 
 Starting with this version of Quarkus, datasources that are deactivated or have no URL set will lead to a startup failure if Quarkus can detect a `LiquibaseFactory` bean is used for that datasource.
 
-See the <<datasource-inactive-fail-fast,datasources,similar migration guide entry for datasources>> for more information.
+See the <<datasource-inactive-fail-fast,similar migration guide entry for datasources>> for more information.
