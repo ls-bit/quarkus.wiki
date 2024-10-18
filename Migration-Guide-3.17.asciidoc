@@ -78,3 +78,7 @@ See the <<datasource-inactive-fail-fast,similar migration guide entry for dataso
 Starting with this version of Quarkus, datasources that are deactivated or have no URL set will lead to a startup failure if Quarkus can detect a `LiquibaseFactory` bean is used for that datasource.
 
 See the <<datasource-inactive-fail-fast,similar migration guide entry for datasources>> for more information.
+
+== OpenTracing
+
+OpenTracing has been completely removed from Quarkus, including OpenTracing dependencies from the Application BOM. If you are still using Opentracing, please move to OpenTelemetry by following the guide https://quarkus.io/guides/telemetry-opentracing-to-otel-tutorial#the-dependencies[Migrate from OpenTracing to OpenTelemetry tracing].
