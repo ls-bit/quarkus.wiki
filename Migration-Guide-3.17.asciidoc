@@ -82,3 +82,23 @@ See the <<datasource-inactive-fail-fast,similar migration guide entry for dataso
 == OpenTracing
 
 OpenTracing has been completely removed from Quarkus, including OpenTracing dependencies from the Application BOM. If you are still using Opentracing, please move to OpenTelemetry by following the guide https://quarkus.io/guides/telemetry-opentracing-to-otel-tutorial#the-dependencies[Migrate from OpenTracing to OpenTelemetry tracing].
+
+
+== REST Client
+
+=== Configuration
+
+The REST Client Configuration became more strict to reduce the number of lookups and combinations required to retrieve the configuration:
+
+- The MicroProfile Rest Client config style `[Simple Class Name]/mp-rest` does not work anymore. This style is not specified by the specification. The `FQN/mp-rest` style continues to as expected (as specified by MicroProfile Rest Client).
+- Only REST Clients discovered by Quarkus are loaded by the `RestClientsConfig` and `RestClientsBuildTimeConfig`.
+- The `RestClientsConfig#clients` and `RestClientsBuildTimeConfig#client` map always uses the FQN of the REST Client interface. Before, it would use all the keys found, even if related to the same REST Client duplicating (or more) entries.
+- Removed legacy configuration names `quarkus.rest.client.max-redirects` and `quarkus.rest.client.multipart-post-encoder-mode`
+
+=== MicroProfile REST Client 4.0
+
+- New overloaded `baseUri(String uri)` method so users don’t have to call URI.create()
+- New `header(String name, Object value)` method for adding headers to Client instances
+- Clarify specification CDI support (`@RestClient` qualifier is not optional)
+- Add multi-part processing example to specification.
+- Clarify the specification that when a client injected as a CDI bean falls out of scope, the client is closed
