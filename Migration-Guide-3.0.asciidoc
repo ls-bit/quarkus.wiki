@@ -342,7 +342,7 @@ If you really want to force the `inline` mockmaker:
               <artifactId>mockito-subclass</artifactId>
           </exclusion>
       </exclusions>
-  <dependency>
+  </dependency>
   ```
 . add `mockito-core` to your dependencies (note: the `mockito-inline` artifact was removed in Mockito 5.3)
 
