@@ -50,3 +50,11 @@ quarkus.datasource.jdbc.telemetry=true
 ```
 For more details, please check:
 https://quarkus.io/guides/opentelemetry-tracing#jdbc
+
+== MongoDB with Panache
+
+The handling of lists/arrays has slightly changed.
+Prior to 3.16, you had to include the square brackets yourselves in the query: `{'status':{$in: [?1]}}`.
+From 3.16, the square brackets are automatically added by the Panache layer which is a lot more consistent and your queries will look like `{'status':{$in: ?1}}`.
+
+This change was made as part of fixing some other issues related to escaping.
