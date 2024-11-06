@@ -58,3 +58,7 @@ Prior to 3.16, you had to include the square brackets yourselves in the query: `
 From 3.16, the square brackets are automatically added by the Panache layer which is a lot more consistent and your queries will look like `{'status':{$in: ?1}}`.
 
 This change was made as part of fixing some other issues related to escaping.
+
+== `@WithTestResource`
+
+Quarkus 3.15 shipped with a version of `@WithTestResource` that was fundamentally flawed and was thus not advertised. In Quarkus 3.16 the flaws have been fixed but that resulted in a breaking change, where the previous `restrictToAnnotatedClass` field was replaced by `scope`
