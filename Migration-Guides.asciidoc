@@ -1,5 +1,6 @@
- * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.17[main], will be 3.17
- * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.16[3.16] - CR1 released on Oct 16th 2024
+ * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.18[main], will be 3.18
+ * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.17[3.17] - released on Nov 27th 2024
+ * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.16[3.16] - released on Oct 30th 2024
  * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.15[3.15] **LTS** - released on Sep 26th 2024
  * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.14[3.14] - released on Aug 28th 2024
  * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.13[3.13] - released on Jul 31st 2024
