@@ -5,3 +5,7 @@
 In dev and test mode, the management interface will now listen on the `localhost` interface by default (instead of `0.0.0.0`) to be made consistent with the behavior of the main interface.
 
 Note that similarly to what has been done for the main interface, on Windows with WSL, it will continue to listen to `0.0.0.0`.
+
+== Qute
+
+For JSON templates the `"`, `\` and the control characters (`U+0000` through `U+001F`) are escaped by default if a corresponding template variant is set. In Quarkus, a variant is set automatically for templates located in the `src/main/resources/templates`. By default, the `java.net.URLConnection#getFileNameMap()` is used to determine the content-type of a template file. The additional map of suffixes to content types can be set via `quarkus.qute.content-types`. If you need to render the unescaped value use the `raw` or `safe` properties implemented as extension methods of the `java.lang.Object`, or wrap the `String` value in a `io.quarkus.qute.RawString`.
