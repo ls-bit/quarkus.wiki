@@ -10,7 +10,13 @@ Discussions about the release planning in relation to the Quarkus Platform are t
 > - The Core release is released first. It contains all the artifacts from the [Core repository](https://github.com/quarkusio/quarkus). Extension maintainers usually depend on this release.
 > - The [Quarkus Platform](https://github.com/quarkusio/quarkus-platform) is released one week after so that Platform members have the time to contribute updates to the Platform. The Platform release is what is consumed by end users (via `io.quarkus.platform:quarkus-bom`) and we announce the new Quarkus release only then.
 
-## 3.17 (Proposal)
+## 3.18 (Proposal)
+
+- Core CR1 on January 15th
+- Core Final on January 22th
+- Full Platform release (and official announcement) on January 29th
+
+## 3.17
 
 - Core CR1 on November 13th
 - Core Final on November 20th
