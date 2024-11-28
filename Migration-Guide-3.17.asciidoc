@@ -104,3 +104,11 @@ The REST Client Configuration became more strict to reduce the number of lookups
 - Only REST Clients discovered by Quarkus are loaded by the `RestClientsConfig` and `RestClientsBuildTimeConfig`.
 - The `RestClientsConfig#clients` and `RestClientsBuildTimeConfig#client` map always uses the FQCN of the REST Client interface. Before, it would use all the keys found, even if related to the same REST Client duplicating (or more) entries.
 - Removed legacy configuration names `quarkus.rest.client.max-redirects` and `quarkus.rest.client.multipart-post-encoder-mode`
+
+== Scheduler
+
+There is a behavior change for methods on `io.quarkus.scheduler.Scheduler` if the scheduler wasn't started:
+
+- Almost all methods will now throw `UnsupportedOperationException`.
+- Newly added method `Scheduler#isStarted()` can be used to verify this state.
+- This change affects scheduler instances coming from both Quarkus extensions (`scheduler` and `quartz`).
