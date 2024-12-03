@@ -22,3 +22,11 @@ This version technically does not contain any breaking changes, but:
 
 See the SmallRye Fault Tolerance 6.7.0 release announcement (https://smallrye.io/blog/fault-tolerance-6-7-0/) for more information, including links to the migration guides for the programmatic API and a description of the new configuration properties.
 The Quarkus guide for SmallRye Fault Tolerance includes a full reference of the new configuration properties as well.
+
+== Quarkus REST
+
+=== Empty query parameter values of type `String`
+
+Query parameters set to an empty value (for example: `?foo=`) used to produce an empty `String` value (`""`) when deserialised as `@RestQuery String foo` or a collection of size one with an empty string value when deserialised as `@RestQuery List<String> foo`.
+
+This has been changed in https://github.com/quarkusio/quarkus/pull/42468#issuecomment-2302312141 to produce a `null` value when deserialised as `@RestQuery String foo` and an empty collection when deserialised as `@RestQuery List<String> foo`.
