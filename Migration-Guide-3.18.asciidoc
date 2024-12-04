@@ -30,3 +30,9 @@ The Quarkus guide for SmallRye Fault Tolerance includes a full reference of the 
 Query parameters set to an empty value (for example: `?foo=`) used to produce an empty `String` value (`""`) when deserialised as `@RestQuery String foo` or a collection of size one with an empty string value when deserialised as `@RestQuery List<String> foo`.
 
 This has been changed in https://github.com/quarkusio/quarkus/pull/42468#issuecomment-2302312141 to produce a `null` value when deserialised as `@RestQuery String foo` and an empty collection when deserialised as `@RestQuery List<String> foo`.
+
+== Flyway
+
+=== `cleanOnValidationError` configuration removed
+
+This release is now updated to https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-engine[Flyway 11], which removes the `cleanOnValidationError` configuration. Because of that, the team decided to delete the configuration instead of deprecating it.
