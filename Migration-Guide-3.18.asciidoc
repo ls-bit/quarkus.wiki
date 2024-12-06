@@ -39,7 +39,7 @@ This release is now updated to https://documentation.red-gate.com/flyway/release
 
 == WebAuthn
 
-The `quarkus-security-webauthn` module has been reimplemented on top of [WebAuthn4J](https://github.com/webauthn4j/webauthn4j). As a result, it is not binary or source compatible with the previous versions, and you must update the following code:
+The `quarkus-security-webauthn` module has been reimplemented on top of https://github.com/webauthn4j/webauthn4j[WebAuthn4J]. As a result, it is not binary or source compatible with the previous versions, and you must update the following code:
 
 * The `Authenticator` type
 ** The `Authenticator` class (from Vert.x) is no longer used, and has been replaced functionally with `WebAuthnCredentialRecord`. It holds similar data to the previous class, but as it is a subtype of a WebAuthn4J type, accessing its content is slightly different.
@@ -87,6 +87,6 @@ The `quarkus-security-webauthn` module has been reimplemented on top of [WebAuth
 ** The constructor's `registerPath` has been renamed to `registerOptionsChallengePath` and has the default value `/q/webauthn/register-options-challenge`
 ** The constructor's `loginPath` has been renamed to `loginOptionsChallengePath` and has the default value `/q/webauthn/login-options-challenge`
 ** The constructor's `callbackPath` has been split into its two components `registerPath` (default value `/q/webauthn/register`) and `loginPath` (default value `/q/webauthn/login`
-** The constructor now accepts a `csrf` option of type `JsonObject` with two keys: `header` for the header name to use to add the CSRF token, and `value` for the CSRF token value. This is mostly useful when using [`quarkus-csrf`](https://quarkus.io/guides/security-csrf-prevention) and using custom endpoints that are protected by CSRF (unlike the default endpoints).
+** The constructor now accepts a `csrf` option of type `JsonObject` with two keys: `header` for the header name to use to add the CSRF token, and `value` for the CSRF token value. This is mostly useful when using https://quarkus.io/guides/security-csrf-prevention[`quarkus-csrf`] and using custom endpoints that are protected by CSRF (unlike the default endpoints).
 
 We have also downgraded its status from `preview` to `experimental` to allow extra bake time with those changes.
