@@ -90,3 +90,7 @@ The `quarkus-security-webauthn` module has been reimplemented on top of https://
 ** The constructor now accepts a `csrf` option of type `JsonObject` with two keys: `header` for the header name to use to add the CSRF token, and `value` for the CSRF token value. This is mostly useful when using https://quarkus.io/guides/security-csrf-prevention[`quarkus-csrf`] and using custom endpoints that are protected by CSRF (unlike the default endpoints).
 
 We have also downgraded its status from `preview` to `experimental` to allow extra bake time with those changes.
+
+== Testing
+
+Quarkus uses a specific JUnit `ClassOrderer` to reduce restarts of Quarkus, but it is also possible to set a custom one. In previous versions, to replace the Quarkus JUnit `ClassOrderer` it required excluding the dependency `io.quarkus:quarkus-junit5-properties` and setting one in `junit-platform.properties`. Now, to override the Quarkus JUnit `ClassOrderer`, set the FQCN in the configuration property `quarkus.test.class-orderer` in any configuration source. If the class cannot be found, it falls back to JUnit default behaviour, which does not set a `ClassOrderer`.
