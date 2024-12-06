@@ -41,52 +41,52 @@ This release is now updated to https://documentation.red-gate.com/flyway/release
 
 The `quarkus-security-webauthn` module has been reimplemented on top of [WebAuthn4J](https://github.com/webauthn4j/webauthn4j). As a result, it is not binary or source compatible with the previous versions, and you must update the following code:
 
-- The `Authenticator` type
-    - The `Authenticator` class (from Vert.x) is no longer used, and has been replaced functionally with `WebAuthnCredentialRecord`. It holds similar data to the previous class, but as it is a subtype of a WebAuthn4J type, accessing its content is slightly different.
-    - Its replacing type `WebAuthnCredentialRecord` now has a `getRequiredPersistedData()` method which returns a `RequiredPersistedData` record holding all the data you need to persist to your data source (database, or anything persistent), to make it easier.
-    - The static method `WebAuthnCredentialRecord.fromRequiredPersistedData(RequiredPersistedData)` allows you to turn your stored data into a `WebAuthnCredentialRecord` for the opposite operation.
-- If you had any JPA entities or database tables storing the old `Authenticator` format of data, you will need to update them to the new set of data. Open an issue if you need help for that.
-- The `WebAuthnUserProvider` type that you had to implement has been restructured:
-    - `findWebAuthnCredentialsByUserName()` was renamed to `findByUserName()`
-    - `findWebAuthnCredentialsByCredID()` was renamed to `findByCredentialId()`
-    - `updateOrStoreWebAuthnCredentials` was split into the two methods it represented: `update(String credentialId, long counter)` and `store(WebAuthnCredentialRecord credentialRecord)`
-- Default endpoints:
-    - `/q/webauthn/login` was renamed to `/q/webauthn/login-options-challenge`
-    - `/q/webauthn/register` was renamed to `/q/webauthn/register-options-challenge`
-    - `/q/webauthn/callback` was split into the two operations it represented: `/q/webauthn/login` and `/q/webauthn/register`. These endpoints are now disabled by default (for security reasons) and can be enabled using the `quarkus.webauthn.enable-registration-endpoint` and `quarkus.webauthn.enable-login-endpoint` configuration properties.
-    - `/q/webauthn/register` now requires a `username` query parameter.
-    - `/.well-known/webauthn` was added to return the list of allowed related origins
-    - The user name for `login` and `login-options-challenge` is now optional
-- `WebAuthnSecurity`
-    - Two methods have been added to `WebAuthnSecurity`: `getLoginOptionsChallenge()` and `getRegisterOptionsChallenge()` to make it easier to call and customise them.
-    - The user name parameter for `login()` and `loginOptionsChallenge()` is now optional
-    - The `register()` method now takes an additional `userName` parameter (due to the removal of the username cookie)
-- Configuration:
-    - The `quarkus.webauthn.require-resident-key` (boolean defaulting to `false`) setting has been replaced by the `quarkus.webauthn.resident-key` (enum defaulting to `REQUIRED`)
-    - The `quarkus.webauthn.challenge-username-cookie-name` setting has been removed along with its related cookie.
-    - The `quarkus.webauthn.load-metadata` (boolean defaulting to `false`) setting has been added to control loading of FIDO metadata.
-    - The `quarkus.webauthn.user-presence-required` (boolean defaulting to `true`) setting has been added to control the requirement of user presence.
-    - The `quarkus.webauthn.user-verification` setting has changed default from `DISCOURAGED` to `REQUIRED`.
-    - The `quarkus.webauthn.timeout` default has increased from `1 minute` to `5 minutes` as specified in the WebAuthn standard
-    - The `quarkus.webauthn.pub-key-cred-params` setting has been renamed to `quarkus.webauthn.public-key-credential-parameters`
-    - The `quarkus.webauthn.origin` setting has been renamed to `quarkus.webauthn.origins` (plural) and now allows more than one origin (as required by spec)
-    - The new `quarkus.webauthn.enable-registration-endpoint` boolean configuration (defaults to `false`) enables the default registration endpoint.
-    - The new `quarkus.webauthn.enable-login-endpoint` boolean configuration (defaults to `false`) enables the default login endpoint.
-- The verification of WebAuthn credential attestations may differ slightly for settings of `quarkus.security.webauthn.attestation` other than `NONE` (the default).
-- In the `quarkus-test-security-webauthn` test module:
-    - The `WebAuthnHardware` contructor now requires a `URL` to represent the location of your endpoints, you can obtain in your test classes it using `@TestHTTPResource URL url`
-    - The `WebAuthnEndpointHelper.invokeRegistration` method was renamed to `obtainRegistrationChallenge`
-    - The `WebAuthnEndpointHelper.invokeLogin` method was renamed to `obtainLoginChallenge`
-    - The `WebAuthnEndpointHelper.invokeCallback` method was split into the two operations it represented: `WebAuthnEndpointHelper.invokeRegistration` and `WebAuthnEndpointHelper.invokeLogin`
-    - The `WebAuthnEndpointHelper.invokeLogin` and `WebAuthnEndpointHelper.obtainLoginChallenge` user name parameter is now optional
-    - The `WebAuthnEndpointHelper.invokeRegistration` method now takes a `userName` parameter
-- JavaScript library:
-    - The `registerOnly` method has been renamed to `registerClientSteps`
-    - The `loginOnly` method has been renamed to `loginClientSteps`
-    - The `login` and `loginClientSteps` method's `user` parameter is now optional
-    - The constructor's `registerPath` has been renamed to `registerOptionsChallengePath` and has the default value `/q/webauthn/register-options-challenge`
-    - The constructor's `loginPath` has been renamed to `loginOptionsChallengePath` and has the default value `/q/webauthn/login-options-challenge`
-    - The constructor's `callbackPath` has been split into its two components `registerPath` (default value `/q/webauthn/register`) and `loginPath` (default value `/q/webauthn/login`
-    - The constructor now accepts a `csrf` option of type `JsonObject` with two keys: `header` for the header name to use to add the CSRF token, and `value` for the CSRF token value. This is mostly useful when using [`quarkus-csrf`](https://quarkus.io/guides/security-csrf-prevention) and using custom endpoints that are protected by CSRF (unlike the default endpoints).
+* The `Authenticator` type
+** The `Authenticator` class (from Vert.x) is no longer used, and has been replaced functionally with `WebAuthnCredentialRecord`. It holds similar data to the previous class, but as it is a subtype of a WebAuthn4J type, accessing its content is slightly different.
+** Its replacing type `WebAuthnCredentialRecord` now has a `getRequiredPersistedData()` method which returns a `RequiredPersistedData` record holding all the data you need to persist to your data source (database, or anything persistent), to make it easier.
+** The static method `WebAuthnCredentialRecord.fromRequiredPersistedData(RequiredPersistedData)` allows you to turn your stored data into a `WebAuthnCredentialRecord` for the opposite operation.
+** If you had any JPA entities or database tables storing the old `Authenticator` format of data, you will need to update them to the new set of data. Open an issue if you need help for that.
+* The `WebAuthnUserProvider` type that you had to implement has been restructured:
+** `findWebAuthnCredentialsByUserName()` was renamed to `findByUserName()`
+** `findWebAuthnCredentialsByCredID()` was renamed to `findByCredentialId()`
+** `updateOrStoreWebAuthnCredentials` was split into the two methods it represented: `update(String credentialId, long counter)` and `store(WebAuthnCredentialRecord credentialRecord)`
+* Default endpoints:
+** `/q/webauthn/login` was renamed to `/q/webauthn/login-options-challenge`
+** `/q/webauthn/register` was renamed to `/q/webauthn/register-options-challenge`
+** `/q/webauthn/callback` was split into the two operations it represented: `/q/webauthn/login` and `/q/webauthn/register`. These endpoints are now disabled by default (for security reasons) and can be enabled using the `quarkus.webauthn.enable-registration-endpoint` and `quarkus.webauthn.enable-login-endpoint` configuration properties.
+** `/q/webauthn/register` now requires a `username` query parameter.
+** `/.well-known/webauthn` was added to return the list of allowed related origins
+** The user name for `login` and `login-options-challenge` is now optional
+* `WebAuthnSecurity`
+** Two methods have been added to `WebAuthnSecurity`: `getLoginOptionsChallenge()` and `getRegisterOptionsChallenge()` to make it easier to call and customise them.
+** The user name parameter for `login()` and `loginOptionsChallenge()` is now optional
+** The `register()` method now takes an additional `userName` parameter (due to the removal of the username cookie)
+* Configuration:
+** The `quarkus.webauthn.require-resident-key` (boolean defaulting to `false`) setting has been replaced by the `quarkus.webauthn.resident-key` (enum defaulting to `REQUIRED`)
+** The `quarkus.webauthn.challenge-username-cookie-name` setting has been removed along with its related cookie.
+** The `quarkus.webauthn.load-metadata` (boolean defaulting to `false`) setting has been added to control loading of FIDO metadata.
+** The `quarkus.webauthn.user-presence-required` (boolean defaulting to `true`) setting has been added to control the requirement of user presence.
+** The `quarkus.webauthn.user-verification` setting has changed default from `DISCOURAGED` to `REQUIRED`.
+** The `quarkus.webauthn.timeout` default has increased from `1 minute` to `5 minutes` as specified in the WebAuthn standard
+** The `quarkus.webauthn.pub-key-cred-params` setting has been renamed to `quarkus.webauthn.public-key-credential-parameters`
+** The `quarkus.webauthn.origin` setting has been renamed to `quarkus.webauthn.origins` (plural) and now allows more than one origin (as required by spec)
+** The new `quarkus.webauthn.enable-registration-endpoint` boolean configuration (defaults to `false`) enables the default registration endpoint.
+** The new `quarkus.webauthn.enable-login-endpoint` boolean configuration (defaults to `false`) enables the default login endpoint.
+* The verification of WebAuthn credential attestations may differ slightly for settings of `quarkus.security.webauthn.attestation` other than `NONE` (the default).
+* In the `quarkus-test-security-webauthn` test module:
+** The `WebAuthnHardware` contructor now requires a `URL` to represent the location of your endpoints, you can obtain in your test classes it using `@TestHTTPResource URL url`
+** The `WebAuthnEndpointHelper.invokeRegistration` method was renamed to `obtainRegistrationChallenge`
+** The `WebAuthnEndpointHelper.invokeLogin` method was renamed to `obtainLoginChallenge`
+** The `WebAuthnEndpointHelper.invokeCallback` method was split into the two operations it represented: `WebAuthnEndpointHelper.invokeRegistration` and `WebAuthnEndpointHelper.invokeLogin`
+** The `WebAuthnEndpointHelper.invokeLogin` and `WebAuthnEndpointHelper.obtainLoginChallenge` user name parameter is now optional
+** The `WebAuthnEndpointHelper.invokeRegistration` method now takes a `userName` parameter
+* JavaScript library:
+** The `registerOnly` method has been renamed to `registerClientSteps`
+** The `loginOnly` method has been renamed to `loginClientSteps`
+** The `login` and `loginClientSteps` method's `user` parameter is now optional
+** The constructor's `registerPath` has been renamed to `registerOptionsChallengePath` and has the default value `/q/webauthn/register-options-challenge`
+** The constructor's `loginPath` has been renamed to `loginOptionsChallengePath` and has the default value `/q/webauthn/login-options-challenge`
+** The constructor's `callbackPath` has been split into its two components `registerPath` (default value `/q/webauthn/register`) and `loginPath` (default value `/q/webauthn/login`
+** The constructor now accepts a `csrf` option of type `JsonObject` with two keys: `header` for the header name to use to add the CSRF token, and `value` for the CSRF token value. This is mostly useful when using [`quarkus-csrf`](https://quarkus.io/guides/security-csrf-prevention) and using custom endpoints that are protected by CSRF (unlike the default endpoints).
 
 We have also downgraded its status from `preview` to `experimental` to allow extra bake time with those changes.
