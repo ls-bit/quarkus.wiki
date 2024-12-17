@@ -41,13 +41,14 @@ This release is now updated to https://documentation.red-gate.com/flyway/release
 
 The `quarkus-security-webauthn` module has been reimplemented on top of https://github.com/webauthn4j/webauthn4j[WebAuthn4J]. As a result, it is not binary or source compatible with the previous versions, and you must update the following code:
 
+* All `userName` references have been replaced with `username`
 * The `Authenticator` type
 ** The `Authenticator` class (from Vert.x) is no longer used, and has been replaced functionally with `WebAuthnCredentialRecord`. It holds similar data to the previous class, but as it is a subtype of a WebAuthn4J type, accessing its content is slightly different.
 ** Its replacing type `WebAuthnCredentialRecord` now has a `getRequiredPersistedData()` method which returns a `RequiredPersistedData` record holding all the data you need to persist to your data source (database, or anything persistent), to make it easier.
 ** The static method `WebAuthnCredentialRecord.fromRequiredPersistedData(RequiredPersistedData)` allows you to turn your stored data into a `WebAuthnCredentialRecord` for the opposite operation.
 ** If you had any JPA entities or database tables storing the old `Authenticator` format of data, you will need to update them to the new set of data. Open an issue if you need help for that.
 * The `WebAuthnUserProvider` type that you had to implement has been restructured:
-** `findWebAuthnCredentialsByUserName()` was renamed to `findByUserName()`
+** `findWebAuthnCredentialsByUserName()` was renamed to `findByUsername()`
 ** `findWebAuthnCredentialsByCredID()` was renamed to `findByCredentialId()`
 ** `updateOrStoreWebAuthnCredentials` was split into the two methods it represented: `update(String credentialId, long counter)` and `store(WebAuthnCredentialRecord credentialRecord)`
 * Default endpoints:
@@ -57,10 +58,11 @@ The `quarkus-security-webauthn` module has been reimplemented on top of https://
 ** `/q/webauthn/register` now requires a `username` query parameter.
 ** `/.well-known/webauthn` was added to return the list of allowed related origins
 ** The user name for `login` and `login-options-challenge` is now optional
+** The `/q/webauthn/login-options-challenge` and `/q/webauthn/register` endpoints moved from `POST` to `GET` methods and now take their parameters via query parameters instead of JSON bodies
 * `WebAuthnSecurity`
 ** Two methods have been added to `WebAuthnSecurity`: `getLoginOptionsChallenge()` and `getRegisterOptionsChallenge()` to make it easier to call and customise them.
 ** The user name parameter for `login()` and `loginOptionsChallenge()` is now optional
-** The `register()` method now takes an additional `userName` parameter (due to the removal of the username cookie)
+** The `register()` method now takes an additional `username` parameter (due to the removal of the username cookie)
 * Configuration:
 ** The `quarkus.webauthn.require-resident-key` (boolean defaulting to `false`) setting has been replaced by the `quarkus.webauthn.resident-key` (enum defaulting to `REQUIRED`)
 ** The `quarkus.webauthn.challenge-username-cookie-name` setting has been removed along with its related cookie.
@@ -79,7 +81,7 @@ The `quarkus-security-webauthn` module has been reimplemented on top of https://
 ** The `WebAuthnEndpointHelper.invokeLogin` method was renamed to `obtainLoginChallenge`
 ** The `WebAuthnEndpointHelper.invokeCallback` method was split into the two operations it represented: `WebAuthnEndpointHelper.invokeRegistration` and `WebAuthnEndpointHelper.invokeLogin`
 ** The `WebAuthnEndpointHelper.invokeLogin` and `WebAuthnEndpointHelper.obtainLoginChallenge` user name parameter is now optional
-** The `WebAuthnEndpointHelper.invokeRegistration` method now takes a `userName` parameter
+** The `WebAuthnEndpointHelper.invokeRegistration` method now takes a `username` parameter
 * JavaScript library:
 ** The `registerOnly` method has been renamed to `registerClientSteps`
 ** The `loginOnly` method has been renamed to `loginClientSteps`
