@@ -19,7 +19,13 @@ See https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.9#resteasy-react
 
 == WebSockets Next
 
+=== Improved default strategies for unhandled failures
+
 When an error occurs but no error handler can handle the failure, Quarkus uses the strategy specified by the `quarkus.websockets-next.server.unhandled-failure-strategy` configuration property. The default values changed. For server endpoints, the error message is logged and the connection is closed. For client endpoints, the error message is logged. Previously, for both server and client endpoints the connection was closed silently by default.
+
+=== `HttpUpgradeContext` constructor
+
+The `HttpUpgradeContext` now consumes `Uni<SecurityIdentity>` instead of `SecurityIdentity`. This aligns with the reactive model used in the core of the extension.
 
 == HTTP Compression
 
