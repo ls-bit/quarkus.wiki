@@ -15,6 +15,10 @@ We collect all the migration notes in our https://github.com/quarkusio/quarkus/w
 
 Release planning information (dates, rules, etc) is collected https://github.com/quarkusio/quarkus/wiki/Release-Planning[here].
 
+LTS maintenance releases have their own schedules:
+
+- https://github.com/quarkusio/quarkus/wiki/3.15-LTS-Release-Planning[3.15]
+
 ## Extension maintainers
 
 Looking for the maintainers of a particular extension? Here you go: https://github.com/quarkusio/quarkus/blob/master/MAINTAINERS.adoc .
