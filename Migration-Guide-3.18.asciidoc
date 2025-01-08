@@ -37,6 +37,22 @@ This has been changed in https://github.com/quarkusio/quarkus/pull/42468#issueco
 
 This release is now updated to https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-engine[Flyway 11], which removes the `cleanOnValidationError` configuration. Because of that, the team decided to delete the configuration instead of deprecating it.
 
+== Kubernetes Client (Fabric8)
+
+This release includes the version upgrade for the Fabric8 Kubernetes Client from version 6.13 to version 7.0.
+
+The client is used and exposed by the `quarkus-kubernetes-client` and `quarkus-openshift-client` extensions.
+And by the `quarkus-kubernetes` and `quarkus-openshift` extensions, however, for these no changes should be required.
+
+The complete and original upstream migration guide can be found at https://github.com/fabric8io/kubernetes-client/blob/main/doc/MIGRATION-v7.md[fabric8io/kubernetes-client/doc/MIGRATION-v7.md].
+
+With respect to Quarkus, the most important change is the removal of the `io.quarkus:quarkus-test-openshift-client` module.
+You should use instead the standard `io.quarkus:quarkus-test-kubernetes-client` which provides the same functionality.
+Please check the https://quarkus.io/guides/kubernetes-client#openshift-client[guide] for additional information.
+
+Additionally, some of the model classes have moved to different modules.
+Make sure to check the https://github.com/fabric8io/kubernetes-client/blob/main/doc/MIGRATION-v7.md[migration guide] to locate the new module in case a class is no longer found.
+
 == WebAuthn
 
 The `quarkus-security-webauthn` module has been reimplemented on top of https://github.com/webauthn4j/webauthn4j[WebAuthn4J]. As a result, it is not binary or source compatible with the previous versions, and you must update the following code:
