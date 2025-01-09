@@ -37,6 +37,10 @@ This has been changed in https://github.com/quarkusio/quarkus/pull/42468#issueco
 
 This release is now updated to https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-engine[Flyway 11], which removes the `cleanOnValidationError` configuration. Because of that, the team decided to delete the configuration instead of deprecating it.
 
+== Jackson
+
+With Quarkus 3.18, only `ObjectMapperCustomizer` beans that don't use any qualifiers are applied to the default `ObjectMapper` Quarkus creates. Previously all customizers beans - even ones with custom qualifers - were applied to the default `ObjectMapper`.
+
 == Kubernetes Client (Fabric8)
 
 This release includes the version upgrade for the Fabric8 Kubernetes Client from version 6.13 to version 7.0.
