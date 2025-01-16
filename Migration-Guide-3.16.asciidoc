@@ -68,3 +68,9 @@ This change was made as part of fixing some other issues related to escaping.
 == `@WithTestResource`
 
 Quarkus 3.15 shipped with a version of `@WithTestResource` that was fundamentally flawed and was thus not advertised. In Quarkus 3.16 the flaws have been fixed but that resulted in a breaking change, where the previous `restrictToAnnotatedClass` field was replaced by `scope`
+
+== OIDC Client and Dev Services
+
+When the OIDC Client is used and not configured to point to a specific URL, a Keycloak Dev Services will be started in dev mode.
+
+You can disable this behavior by setting the `quarkus.keycloak.devservices.enabled` property to true.
