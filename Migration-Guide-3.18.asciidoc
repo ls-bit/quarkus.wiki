@@ -116,3 +116,11 @@ We have also downgraded its status from `preview` to `experimental` to allow ext
 == Testing
 
 Quarkus uses a specific JUnit `ClassOrderer` to reduce restarts of Quarkus, but it is also possible to set a custom one. In previous versions, to replace the Quarkus JUnit `ClassOrderer` it required excluding the dependency `io.quarkus:quarkus-junit5-properties` and setting one in `junit-platform.properties`. Now, to override the Quarkus JUnit `ClassOrderer`, set the FQCN in the configuration property `quarkus.test.class-orderer` in any configuration source. If the class cannot be found, it falls back to JUnit default behaviour, which does not set a `ClassOrderer`.
+
+== OpenTelemetry and Metrics
+
+For a long time, the metrics and spans for technical endpoints such as `/q/arc` were reported as `/arc`.
+
+It has now been fixed and they are reported as `/q/arc`.
+
+Note that they will also be properly suppressed from the metrics if the suppression of non application URLs is enabled (which is the default).
