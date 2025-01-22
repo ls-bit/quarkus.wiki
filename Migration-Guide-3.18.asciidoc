@@ -119,8 +119,8 @@ Quarkus uses a specific JUnit `ClassOrderer` to reduce restarts of Quarkus, but 
 
 == OpenTelemetry and Metrics
 
-For a long time, the metrics and spans for technical endpoints such as `/q/arc` were reported as `/arc`.
+For a long time, the metrics and spans for non-application endpoints such as `/q/arc/` or `/q/openapi/` were reported without the `/q` prefix (e.g. `/arc/` or `openapi`).
 
-It has now been fixed and they are reported as `/q/arc`.
+It has now been fixed and they are properly reported with the `/q` prefix.
 
-Note that they will also be properly suppressed from the metrics if the suppression of non application URLs is enabled (which is the default).
+Note that they will also be properly suppressed from the metrics and spans if the suppression of non application URLs is enabled (which is the default).
