@@ -124,3 +124,7 @@ For a long time, the metrics and spans for non-application endpoints such as `/q
 It has now been fixed and they are properly reported with the `/q` prefix.
 
 Note that they will also be properly suppressed from the metrics and spans if the suppression of non application URLs is enabled (which is the default).
+
+== IBM Db2
+
+The driver and container image (used for Dev Services) were upgraded to version 12.
