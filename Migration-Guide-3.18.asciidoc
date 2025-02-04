@@ -130,3 +130,5 @@ Note that they will also be properly suppressed from the metrics and spans if th
 == IBM Db2
 
 The driver and container image (used for Dev Services) were upgraded to version 12.
+
+It comes with some changes on how to register your license. See https://www.ibm.com/support/pages/features-behavior-change-while-upgrading-db2connect-121-driver for more information.
