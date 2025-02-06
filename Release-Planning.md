@@ -12,21 +12,21 @@ Discussions about the release planning in relation to the Quarkus Platform are t
 
 # 3.26 (Proposal)
 
-- Core CR1 on 
-- Core Final on 
-- Full Platform release (and official announcement) on 
+- Core CR1 on Aug 13th
+- Core Final on Aug 20th
+- Full Platform release (and official announcement) on Aug 27th
 
 # 3.25 (Proposal)
 
-- Core CR1 on 
-- Core Final on 
-- Full Platform release (and official announcement) on 
+- Core CR1 on July 16th
+- Core Final on July 23th
+- Full Platform release (and official announcement) on July 30th
 
 # 3.24 (Proposal)
 
 - Core CR1 on June 11th
 - Core Final on June 18th
-- Full Platform release (and official announcement) on 25th
+- Full Platform release (and official announcement) on June 25th
 
 # 3.23 (Proposal)
 
