@@ -1,0 +1,19 @@
+:toc:
+
+== Config changes
+
+We migrated all the Quarkus config properties to the new `@ConfigMapping` based framework.
+
+If you develop extensions and are injecting some configuration classes into your extensions, be aware that they are now interfaces and using methods.
+For some very commonly consumed config classes, we kept a compatibility layer for common properties but these compatibility layers will disappear in the future.
+
+=== 
+
+=== Compatibility layers
+
+=== Other changes
+
+In passing, we made a few adjustments to some properties:
+
+- `` is deprecated and may be replaced with ``
+- `` is deprecated and may be replaced with ``
