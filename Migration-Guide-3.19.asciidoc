@@ -26,3 +26,9 @@ In passing, we made a few adjustments to some properties that were annoying when
 
 - In Vert.x HTTP, `quarkus.http.cors` is deprecated and may be replaced with `quarkus.http.cors.enabled`
 - In Logging JSON (the extension in Core), `quarkus.log.*.json` is deprecated and may be replaced with `quarkus.log.*.json.enabled`
+
+== Testing
+
+=== Mockino inline strategy
+
+When the `quarkus-junit5-mockito` dependency, Mockito is now configured to used the (default) `inline` stategy as opposed to the `subclass` strategy that previously being employed.
