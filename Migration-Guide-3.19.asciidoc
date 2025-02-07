@@ -29,6 +29,6 @@ In passing, we made a few adjustments to some properties that were annoying when
 
 == Testing
 
-=== Mockino inline strategy
+=== Mockito inline strategy
 
 When the `quarkus-junit5-mockito` dependency, Mockito is now configured to used the (default) `inline` stategy as opposed to the `subclass` strategy that previously being employed.
