@@ -1,5 +1,12 @@
 :toc:
 
+[NOTE]
+====
+We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus update`] to update to a new version of Quarkus.
+
+Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
+====
+
 == Management interface
 
 In dev and test mode, the management interface will now listen on the `localhost` interface by default (instead of `0.0.0.0`) to be made consistent with the behavior of the main interface.
