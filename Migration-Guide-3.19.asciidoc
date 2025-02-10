@@ -39,3 +39,24 @@ In passing, we made a few adjustments to some properties that were annoying when
 === Mockito inline strategy
 
 When the `quarkus-junit5-mockito` dependency, Mockito is now configured to used the (default) `inline` stategy as opposed to the `subclass` strategy that previously being employed.
+
+== UBI 9
+
+Starting with Quarkus 3.19, the builder and runtime base images use https://catalog.redhat.com/software/containers/ubi9/ubi/615bcf606feffc5384e8452e[UBI 9] by default, instead of UBI 8. 
+
+UBI 8 is approaching its end of support, which will raise security concerns in the future.
+
+**IMPORTANT**: If you compile your native executable using an _in-container_ (using `-Dquarkus.native.container-build=true` build with a UBI 9-based builder image (which is the default starting with Quarkus 3.19), you must use a UBI 9-based runtime image. 
+
+To switch back to UBI 8:
+
+- For builder images, set `-Dquarkus.native.container-build=true -Dquarkus.native.builder-image=quay.io/quarkus/ubi-quarkus-mandrel-builder-image:23.1.5.0-Final-java21` 
+- For runtime image, in JVM mode, use `registry.access.redhat.com/ubi8/openjdk-21-runtime:1.21` as the base image of your container.
+- For runtime image, in native mode, use either `registry.access.redhat.com/ubi8-minimal:8.10` if you want to use UBI minimal or `quay.io/quarkus/quarkus-micro-image:2.0` for the Quarkus micro image as the base image of your container.
+
+To update to UBI 9:
+
+- For builder images, it will be done automatically. However, you can specify the builder image using: `-Dquarkus.native.container-build=true -Dquarkus.native.builder-image=quay.io/quarkus/ubi9-quarkus-mandrel-builder-image:23.1.5.0-Final-java21` 
+- For runtime image, in JVM mode, use `registry.access.redhat.com/ubi9/openjdk-21-runtime:1.21` as the base image of your container
+- For runtime image, in native mode, use either `registry.access.redhat.com/ubi9-minimal:9.5` if you want to use UBI minimal or `quay.io/quarkus/ubi9-quarkus-micro-image:2.0` for the Quarkus micro image as the base image of your container.
+
