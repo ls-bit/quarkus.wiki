@@ -7,4 +7,4 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
-Quarkus 3.20 is the direct continuation of 3.19 so we don't expect any changes requiring manual intervention in 3.20.
+Quarkus 3.20 LTS is the direct continuation of 3.19 so we don't expect any changes requiring manual intervention in 3.20.
