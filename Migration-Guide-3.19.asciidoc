@@ -34,6 +34,15 @@ In passing, we made a few adjustments to some properties that were annoying when
 - In Vert.x HTTP, `quarkus.http.cors` is deprecated and may be replaced with `quarkus.http.cors.enabled`
 - In Logging JSON (the extension in Core), `quarkus.log.\*.json` is deprecated and may be replaced with `quarkus.log.*.json.enabled`
 
+== Hibernate ORM
+
+=== Bean Validation integration
+
+Bean Validation integration changes its default behavior and now considers validation constraints while generating DDL. 
+To preserve the previous behaviour, use `quarkus.hibernate-orm.validation.mode=callback`. 
+
+`quarkus.hibernate-orm.validation.enabled` is deprecated. To disable the Bean Validation integration, set `quarkus.hibernate-orm.validation.mode=none` instead.
+
 == Testing
 
 === Mockito inline strategy
