@@ -21,7 +21,7 @@ If your application needs to target localhost for one of its datasources, set `q
 [[datasource-no-health-check-if-no-url]]
 === Datasources without a URL no longer contribute a health check
 
-In previous versions of Quarkus, when dev services were disabled, or when running in production mode, and when `quarkus.datasource.reactive.url`/`quarkus.datasource."datasource-name".reactive.url` was not set, a health check would be contributed for the corresponding datasource regardless, resulting in unreliable health checks that would either always succeed (JDBC datasource) or (almost) always fail (reactive datasources).
+In previous versions of Quarkus, when dev services were disabled, or when running in production mode, and when `quarkus.datasource.jdbc.url`/`quarkus.datasource."datasource-name".jdbc.url`/`quarkus.datasource.reactive.url`/`quarkus.datasource."datasource-name".reactive.url` was not set, a health check would be contributed for the corresponding datasource regardless, resulting in unreliable health checks that would either always succeed (JDBC datasource) or (almost) always fail (reactive datasources).
 
 Starting with this version of Quarkus, datasources without a URL will no longer contribute a health check.
 
