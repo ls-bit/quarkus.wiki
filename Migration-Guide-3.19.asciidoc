@@ -34,6 +34,10 @@ In passing, we made a few adjustments to some properties that were annoying when
 - In Vert.x HTTP, `quarkus.http.cors` is deprecated and may be replaced with `quarkus.http.cors.enabled`
 - In Logging JSON (the extension in Core), `quarkus.log.\*.json` is deprecated and may be replaced with `quarkus.log.*.json.enabled`
 
+=== Quarkiverse Micrometer Registry
+
+If you are using the https://github.com/quarkiverse/quarkus-micrometer-registry[Quarkiverse Micrometer Registry extensions], make sure you update to `3.3.0`.
+
 == Hibernate ORM
 
 === Bean Validation integration
