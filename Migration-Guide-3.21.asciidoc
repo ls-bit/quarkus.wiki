@@ -6,3 +6,8 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
+
+== TLS Registry 
+
+The TLS registry extension has been reorganized to follow the structure proposed in https://github.com/quarkusio/quarkus/discussions/43130 and avoid split packages. Thus, the `io.quarkus.tls.TlsRegistryBuildItem` class has been renamed to `io.quarkus.tls.deployment.spi.TlsRegistryBuildItem`.
+
