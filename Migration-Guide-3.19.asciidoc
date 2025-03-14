@@ -82,3 +82,7 @@ This release uses OpenTelemetry SDK 1.44.1 and the `opentelemetry-proto` 1.3.2-a
 === Breaking changes from the OpenTelemetry project
 
 * Database incubating values have been stabilised and their package moved.
+
+== Native mode image processing (ImageIO, AWT)
+
+Server-side headless image processing, enabled by the AWT extension (e.g., for PDF document processing), is not supported on Linux aarch64 when using GraalVM/Mandrel JDK 24. Support is restored with GraalVM/Mandrel for JDK 25. Linux amd64 is unaffected.
