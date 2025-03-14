@@ -63,7 +63,7 @@ UBI 8 is approaching its end of support, which will raise security concerns in t
 
 To switch back to UBI 8:
 
-- For builder images, set `-Dquarkus.native.container-build=true -Dquarkus.native.builder-image=quay.io/quarkus/ubi9-quarkus-mandrel-builder-image:jdk-21` 
+- For builder images, set `-Dquarkus.native.container-build=true -Dquarkus.native.builder-image=quay.io/quarkus/ubi-quarkus-mandrel-builder-image:jdk-21` 
 - For runtime image, in JVM mode, use `registry.access.redhat.com/ubi8/openjdk-21-runtime:1.21` as the base image of your container.
 - For runtime image, in native mode, use either `registry.access.redhat.com/ubi8-minimal:8.10` if you want to use UBI minimal or `quay.io/quarkus/quarkus-micro-image:2.0` for the Quarkus micro image as the base image of your container.
 
