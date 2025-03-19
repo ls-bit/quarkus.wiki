@@ -46,3 +46,7 @@ public RestResponse<User> create(@JsonView(Views.Public.class) User user) {
 The behaviour changed, so that now the deserialization is only influenced by the method parameter jsonview. The serialization is now always only influenced by the method (or class level) jsonview.
 For (1), the `user` parameter does not use any JsonView anymore.
 For (2), this means that the `user` parameter correctly uses Views.Public for deserialization, and for serialization Views.Private gets used
+
+== Jakarta REST resources with Panache
+
+The REST Data Panache modules (`quarkus-hibernate-orm-rest-data-panache`, `quarkus-hibernate-reactive-rest-data-panache` and `quarkus-mongodb-rest-data-panache`) no longer work in combination with `quarkus-resteasy*` modules, only with `quarkus-rest*` modules.
