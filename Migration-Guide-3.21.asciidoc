@@ -13,9 +13,9 @@ The TLS registry extension has been reorganized to follow the structure proposed
 
 == Quarkus REST
 
-=== JsonView Deserialization changes
+=== JSON view Deserialization changes
 
-With this version, the deserialization support for jsonviews gets documented and slightly changed.
+With this version, the deserialization support for JSON views gets documented and slightly changed.
 
 For example:
 ```
@@ -43,13 +43,9 @@ public RestResponse<User> create(@JsonView(Views.Public.class) User user) {
 (2) The method parameter `user` was most likely to correctly use the expected `Views.Public` view for deserialization. For Serialization however, the `Views.Public` was also used, although the method is annoted with the `Views.Private` view.
  
 
-The behaviour changed, so that now the deserialization is only influenced by the method parameter jsonview. The serialization is now always only influenced by the method (or class level) jsonview.
-For (1), the `user` parameter does not use any JsonView anymore.
+The behaviour changed, so that now the deserialization is only influenced by the method parameter `@JsonView`. The serialization is now always only influenced by the method (or class level) `@JsonView`.
+For (1), the `user` parameter does not use any JSON view anymore.
 For (2), this means that the `user` parameter correctly uses Views.Public for deserialization, and for serialization Views.Private gets used
-
-== Jakarta REST resources with Panache
-
-The REST Data Panache modules (`quarkus-hibernate-orm-rest-data-panache`, `quarkus-hibernate-reactive-rest-data-panache`, `quarkus-mongodb-rest-data-panache` and `spring-data-rest`) no longer work in combination with `quarkus-resteasy*` modules, only with `quarkus-rest*` modules.
 
 == gRPC
 
