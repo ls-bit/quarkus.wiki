@@ -50,3 +50,18 @@ For (2), this means that the `user` parameter correctly uses Views.Public for de
 == Jakarta REST resources with Panache
 
 The REST Data Panache modules (`quarkus-hibernate-orm-rest-data-panache`, `quarkus-hibernate-reactive-rest-data-panache` and `quarkus-mongodb-rest-data-panache`) no longer work in combination with `quarkus-resteasy*` modules, only with `quarkus-rest*` modules.
+
+== gRPC
+
+=== Kotlin code generation
+
+As Quarkus now supports Kotlin code generation when `quarkus-kotlin` and `quarkus-grpc` are used together, users now have to include:
+
+```xml
+   <dependency>
+       <groupId>com.google.protobuf</groupId>
+       <artifactId>protobuf-kotlin</artifactId>
+   </dependency>
+```
+
+as a dependency of the project
