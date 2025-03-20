@@ -1,2 +1,12 @@
 :toc:
 
+[NOTE]
+====
+We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus update`] to update to a new version of Quarkus.
+
+Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
+====
+
+== Jakarta REST resources with Panache
+
+The REST Data Panache modules (`quarkus-hibernate-orm-rest-data-panache`, `quarkus-hibernate-reactive-rest-data-panache`, `quarkus-mongodb-rest-data-panache` and `spring-data-rest`) no longer work in combination with `quarkus-resteasy*` modules, only with `quarkus-rest*` modules.
