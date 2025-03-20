@@ -49,7 +49,7 @@ For (2), this means that the `user` parameter correctly uses Views.Public for de
 
 == Jakarta REST resources with Panache
 
-The REST Data Panache modules (`quarkus-hibernate-orm-rest-data-panache`, `quarkus-hibernate-reactive-rest-data-panache` and `quarkus-mongodb-rest-data-panache`) no longer work in combination with `quarkus-resteasy*` modules, only with `quarkus-rest*` modules.
+The REST Data Panache modules (`quarkus-hibernate-orm-rest-data-panache`, `quarkus-hibernate-reactive-rest-data-panache`, `quarkus-mongodb-rest-data-panache` and `spring-data-rest`) no longer work in combination with `quarkus-resteasy*` modules, only with `quarkus-rest*` modules.
 
 == gRPC
 
