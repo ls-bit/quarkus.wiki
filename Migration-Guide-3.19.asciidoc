@@ -92,7 +92,7 @@ Server-side headless image processing, enabled by the AWT extension (e.g., for P
 == BouncyCastle
 
 This release uses BouncyCastle version `1.80`.
-It may require projects that currently work with older BouncyCastle versions such as `1.78` add the `bcutil` dependency to avoid issues related to some of the BouncyCastle related package updates:
+It may require projects that currently work with older BouncyCastle versions such as `1.78.1` to add the `bcutil` dependency to work around issues related to some of the BouncyCastle related package updates:
 
 [source,xml]
 ----
