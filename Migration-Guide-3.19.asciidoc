@@ -88,3 +88,16 @@ This change might require manual intervention if you use manual instrumentation.
 == Native mode image processing (ImageIO, AWT)
 
 Server-side headless image processing, enabled by the AWT extension (e.g., for PDF document processing), is not supported on Linux aarch64 when using GraalVM/Mandrel JDK 24. Support is restored with GraalVM/Mandrel for JDK 25. Linux amd64 is unaffected.
+
+== BouncyCastle
+
+This release uses BouncyCastle version `1.80`.
+It may require projects that currently work with older BouncyCastle versions such as `1.78` add the `bcutil` dependency to avoid issues related to some of the BouncyCastle related package updates:
+
+[source,xml]
+----
+<dependency>
+    <groupId>org.bouncycastle</groupId>
+    <artifactId>bcutil-jdk18on</artifactId>
+</dependency>
+----
