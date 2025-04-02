@@ -34,3 +34,7 @@ Quarkus will carry the gross hack for a few more releases, but it will be remove
 
 If you use the same approach as above, just replace `@BuildStep(onlyIf = IsDevelopment.class)` with `@BuildStep`.
 If you use a more complex approach, it is typically possible to extract the production of `JsonRPCProvidersBuildItem` into a separate build step that can be executed always, while the original build step remains dev-only.
+
+== `org.eclipse.jgit` dependency is no longer managed in `quarkus-bom`
+
+Because the JGit dependency `org.eclipse.jgit:org.eclipse.jgit` conflicts with the version provided in `quarkus-jgit`, we have decided to remove the JGit dependency from the `quarkus-bom` (https://github.com/quarkusio/quarkus/pull/47137). If your application uses JGit, ensure you're using the `quarkus-jgit` extension, as it will support native compilation and is up-to-date with recent JGit releases.
