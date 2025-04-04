@@ -38,3 +38,7 @@ If you use a more complex approach, it is typically possible to extract the prod
 == `org.eclipse.jgit` dependency is no longer managed in `quarkus-bom`
 
 Because the JGit dependency `org.eclipse.jgit:org.eclipse.jgit` conflicts with the version provided in `quarkus-jgit`, we have decided to remove the JGit dependency from the `quarkus-bom` (https://github.com/quarkusio/quarkus/pull/47137). If your application uses JGit, ensure you're using the `quarkus-jgit` extension, as it will support native compilation and is up-to-date with recent JGit releases.
+
+== `ContextResolver` use with a lambda in REST Client
+
+Using a lambda to define a `ContextResolver` in a REST Client nows throws an `IllegalArgumentException`. This is done because the Quarkus unable to detetmine the generic type that is meant to be used (whereas previous versions fell back to using `Object`).
