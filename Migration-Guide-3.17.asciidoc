@@ -79,15 +79,15 @@ Starting with this version of Quarkus, datasources that are deactivated or have 
 
 See the <<datasource-inactive-fail-fast,similar migration guide entry for datasources>> for more information.
 
-== Locales
+== Locales and native executables
 
-Starting with this version of Quarkus, if neither `quarkus.locales` nor `quarkus.default-locale` is set, the Quarkus applications will default to English (`en_US`) at run-time. Till this version, the default locale was the build systems locale.
+When building native executables, starting with this version of Quarkus, if neither `quarkus.locales` nor `quarkus.default-locale` is set, the Quarkus applications will default to English (`en_US`) at run-time. Until this version, the default runtime locale when running a native executable was the build system locale.
 
-Similarly, if `quarkus.locales` is set but `quarkus.default-locale` is not set, then Quarkus will include only the locales from `quarkus.locales` and default to English at run-time. That means that no matter the `quarkus.locales` configuration, the `en_US` locale will always get embed in the native executable.
+Similarly, if `quarkus.locales` is set but `quarkus.default-locale` is not set, then Quarkus will include in the native executable only the locales from `quarkus.locales` and default to English at run-time. That means that no matter the `quarkus.locales` configuration, the `en_US` locale will always get embedded in the native executable.
 
-This is to ensure that the default locale is consistent across all Quarkus applications, regardless of the build system locale.
+This is to ensure that the default locale is consistent across all Quarkus native executables, regardless of the build system locale.
 
-Furthermore, starting with this version and in combination with GraalVM for JDK 24 and later (which is not yet released), native executables will be able to pick up the default locale at run-time from the system properties `user.language` and `user.country` and override the `quarkus.default-locale` if set. If the locales picked up at run-time are not present in the `quarkus.locales` configuration, the `en_US` locale will be used.
+Furthermore, starting with this version and in combination with GraalVM for JDK 24 and later (which is not yet released), native executables will be able to pick up the default locale at runtime from the system properties `user.language` and `user.country` and override the `quarkus.default-locale` if set. If the locales picked up at runtime are not present in the `quarkus.locales` configuration, the `en_US` locale will be used.
 
 == OpenTracing
 
