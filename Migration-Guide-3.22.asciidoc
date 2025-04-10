@@ -54,5 +54,17 @@ We have also added a `getStatus()` method for fine-grained use cases.
 In the CDI strict compatibility mode (`quarkus.arc.strict-compatibility=true`), the `@Singleton` annotation is no longer treated as a bean defining annotation.
 This fixes a bug in CDI specification compatibility, because CDI specifies that pseudo-scope annotations are not bean defining annotations, except `@Dependent`.
 
+If you use the strict compatibility mode and still want your `@Singleton` beans to be discovered, the easiest way is to define a stereotype:
+
+```java
+@Stereotype
+@Singleton
+@Retention(RUNTIME)
+public @interface SingletonScoped {
+}
+```
+
+Stereotype annotations are always bean defining annotations, so you can just replace `@Singleton` with `@SingletonScoped` and everything will work as before.
+
 If you don't use the strict compatibility mode, this doesn't affect you.
 In the default mode, `@Singleton` is still treated as a bean defining annotation, just because it makes sense.
