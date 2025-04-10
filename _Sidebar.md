@@ -4,8 +4,8 @@
 
 ### LTS versions
 
-- [Migration Guide 3.20](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.20)
-- [Migration Guide 3.15](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.15)
+- [Migration Guide 3.20 LTS](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.20)
+- [Migration Guide 3.15 LTS](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.15)
 
 ### Next version in `main`
 
