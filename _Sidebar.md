@@ -12,3 +12,5 @@
 ### Next version in `main`
 
 - [3.22](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.22)
+
+---
