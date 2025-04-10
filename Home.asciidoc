@@ -20,7 +20,7 @@ Release planning information (dates, rules, etc) is collected https://github.com
 LTS release are a bit specific.
 Here https://github.com/quarkusio/quarkus/wiki/Releasing-LTS[is some guidance] on how to release an LTS (including guidelines for preparing the LTS branch prior to the release).
 
-LTS maintenance releases have their own schedules:
+LTS maintenance releases have https://github.com/quarkusio/quarkus/wiki/LTS-Release-Process[their own process] and their own schedules:
 
 - https://github.com/quarkusio/quarkus/wiki/3.15-LTS-Release-Planning[3.15]
 
