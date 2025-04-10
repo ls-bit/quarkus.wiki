@@ -1,3 +1,8 @@
+> [!WARNING]
+> We are experimenting with a new regular release cadence for our next LTS releases.
+>
+> This process might be subject to change.
+
 > [!NOTE]
 > **Definitions**
 > Date | Action
