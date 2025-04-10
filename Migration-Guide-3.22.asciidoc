@@ -48,23 +48,3 @@ Using a lambda to define a `ContextResolver` in a REST Client nows throws an `Il
 The `QuarkusTransaction.isActive()` method now checks if the transaction is in the `Status.ACTIVE_STATUS` state, changing the original behavior that returned `true` if the status of the current transaction was everything but not in a transaction. 
 
 We have also added a `getStatus()` method for fine-grained use cases. 
-
-== `@Singleton` is no longer a bean defining annotation _in strict mode_
-
-In the CDI strict compatibility mode (`quarkus.arc.strict-compatibility=true`), the `@Singleton` annotation is no longer treated as a bean defining annotation.
-This fixes a bug in CDI specification compatibility, because CDI specifies that pseudo-scope annotations are not bean defining annotations, except `@Dependent`.
-
-If you use the strict compatibility mode and still want your `@Singleton` beans to be discovered, the easiest way is to define a stereotype:
-
-```java
-@Stereotype
-@Singleton
-@Retention(RUNTIME)
-public @interface SingletonScoped {
-}
-```
-
-Stereotype annotations are always bean defining annotations, so you can just replace `@Singleton` with `@SingletonScoped` and everything will work as before.
-
-If you don't use the strict compatibility mode, this doesn't affect you.
-In the default mode, `@Singleton` is still treated as a bean defining annotation, just because it makes sense.
