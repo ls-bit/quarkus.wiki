@@ -32,7 +32,7 @@ To ease the transition, the following configuration classes have been kept aroun
 In passing, we made a few adjustments to some properties that were annoying when using YAML:
 
 - In Vert.x HTTP, `quarkus.http.cors` is deprecated and may be replaced with `quarkus.http.cors.enabled`
-- In Logging JSON (the extension in Core), `quarkus.log.\*.json` is deprecated and may be replaced with `quarkus.log.*.json.enabled`
+- In Logging JSON (the extension in Core), `quarkus.log.\*.json` is deprecated and may be replaced with `quarkus.log.*.json.enabled`. It concerns all the following properties: `quarkus.log.console.json`, `quarkus.log.file.json`, `quarkus.log.syslog.json`, and `quarkus.log.socket.json`.
 
 === Quarkiverse Micrometer Registry
 
