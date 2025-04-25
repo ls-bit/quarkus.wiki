@@ -51,6 +51,6 @@ We have also added a `getStatus()` method for fine-grained use cases.
 
 == Deprecated `HttpAuthenticationMechanism` `getCredentialTransport` method removed
 
-Synchronous `HttpAuthenticationMechanism` 'getCredentialTransport()' method which was deprecated and marked for removal since Quarkus 2.8 has now been removed.
+Synchronous `HttpAuthenticationMechanism` `getCredentialTransport()` method which was deprecated and marked for removal since Quarkus 2.8 has now been removed.
 
 Implement `Uni<HttpCredentialTransport> getCredentialTransport(RoutingContext context)`, for example, `return Uni.createFrom().item(myHttpCredentialTransport);`
