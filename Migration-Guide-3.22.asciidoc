@@ -47,4 +47,10 @@ Using a lambda to define a `ContextResolver` in a REST Client nows throws an `Il
 
 The `QuarkusTransaction.isActive()` method now checks if the transaction is in the `Status.ACTIVE_STATUS` state, changing the original behavior that returned `true` if the status of the current transaction was everything but not in a transaction. 
 
-We have also added a `getStatus()` method for fine-grained use cases. 
+We have also added a `getStatus()` method for fine-grained use cases.
+
+== Deprecated `HttpAuthenticationMechanism` `getCredentialTransport` method removed
+
+Synchronous `HttpAuthenticationMechanism` 'getCredentialTransport()' method which was deprecated and marked for removal since Quarkus 2.8 has now been removed.
+
+Implement `Uni<HttpCredentialTransport> getCredentialTransport(RoutingContext context)`, for example, `return Uni.createFrom().item(myHttpCredentialTransport);`
