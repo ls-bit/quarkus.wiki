@@ -47,11 +47,11 @@ If you are using Stork and the REST Client, you will need to add an explicit dep
 
 Using a lambda to define a `ContextResolver` in a REST Client nows throws an `IllegalArgumentException`. This is done because the Quarkus unable to detetmine the generic type that is meant to be used (whereas previous versions fell back to using `Object`).
 
-== `QuarkusTransaction.isActive()` now checks if the transaction is in the active state
+== `QuarkusTransaction.isActive()` deprecated
 
-The `QuarkusTransaction.isActive()` method now checks if the transaction is in the `Status.ACTIVE_STATUS` state, changing the original behavior that returned `true` if the status of the current transaction was everything but not in a transaction. 
+The `QuarkusTransaction.isActive()` method is now deprecated as its semantic wasn't clear. 
 
-We have also added a `getStatus()` method for fine-grained use cases.
+We added a `getStatus()` method that should be used instead.
 
 == Deprecated `HttpAuthenticationMechanism` `getCredentialTransport` method removed
 
