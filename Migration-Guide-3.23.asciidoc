@@ -9,7 +9,7 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 
 == Hibernate ORM
 
-=== Schema management :gear: :white_check_mark:
+=== Schema management configuration properties :gear: :white_check_mark:
 
 Some properties were renamed to simplify YAML configuration and prepare for future changes:
 
