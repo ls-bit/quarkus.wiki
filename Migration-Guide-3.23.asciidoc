@@ -1,0 +1,20 @@
+:toc:
+
+[NOTE]
+====
+We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus update`] to update to a new version of Quarkus.
+
+Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
+====
+
+== Hibernate ORM
+
+=== Schema management :gear: :white_check_mark:
+
+Some properties were renamed to simplify YAML configuration and prepare for future changes:
+
+- `quarkus.hibernate-orm.database.generation` -> `quarkus.hibernate-orm.schema-management.strategy`
+- `quarkus.hibernate-orm.database.generation.create-schemas` -> `quarkus.hibernate-orm.schema-management.create-schemas`
+- `quarkus.hibernate-orm.database.generation.halt-on-error` -> `quarkus.hibernate-orm.schema-management.halt-on-error`
+
+The old properties are deprecated but will be honored for a few versions before being dropped. We recommend moving to the new ones when you upgrade.
