@@ -18,6 +18,8 @@ Discussions about the release planning in relation to the Quarkus Platform are t
 
 ## 3.26 (Proposal)
 
+**Feature freeze for 3.27 LTS**
+
 - Core CR1 on Aug 13th
 - Core Final on Aug 20th
 - Full Platform release (and official announcement) on Aug 27th
