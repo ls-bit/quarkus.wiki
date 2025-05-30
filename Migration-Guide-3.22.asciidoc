@@ -58,3 +58,7 @@ We added a `getStatus()` method that should be used instead.
 Synchronous `HttpAuthenticationMechanism` `getCredentialTransport()` method which was deprecated and marked for removal since Quarkus 2.8 has now been removed.
 
 Implement `Uni<HttpCredentialTransport> getCredentialTransport(RoutingContext context)`, for example, `return Uni.createFrom().item(myHttpCredentialTransport);`
+
+== Gradle
+
+The gradle tasks `testNative` and `quarkusIntTest` both no longer depend on the `test` task. These tasks now only execute native and integration tests, respectively.
